@@ -1,4 +1,5 @@
 import { style } from '@vanilla-extract/css';
+import { header2, subtitle2, title3 } from '../../styles/typography.css';
 
 export const screen = style({
   position: 'relative',
@@ -38,11 +39,13 @@ export const centeredSubPageHeader = style({
   textAlign: 'center',
 });
 
-export const subPageTitle = style({
-  fontSize: '1.02rem',
-  fontWeight: 800,
-  letterSpacing: '-0.04em',
-});
+export const subPageTitle = style([
+  subtitle2,
+  {
+    fontSize: '1.7rem',
+    textAlign: 'center',
+  },
+]);
 
 export const subPageSpacer = style({
   width: '44px',

@@ -6,14 +6,14 @@ globalStyle('html, body, #root', {
   minHeight: '100%',
 });
 
+globalStyle('html', {
+  fontSize: '62.5%',
+});
+
 globalStyle('body', {
   minHeight: '100vh',
   color: semanticVars.color.textPrimary,
-  background: [
-    `radial-gradient(circle at 0% 0%, rgba(157, 124, 255, 0.08), transparent 22%)`,
-    `radial-gradient(circle at 100% 20%, rgba(89, 201, 255, 0.07), transparent 20%)`,
-    semanticVars.color.pageBackground,
-  ].join(', '),
+  background: semanticVars.color.pageBackground,
   lineHeight: 1.5,
   fontWeight: 400,
   WebkitFontSmoothing: 'antialiased',
@@ -27,6 +27,7 @@ globalStyle('*, *::before, *::after', {
 
 globalStyle('body, button, input, textarea', {
   fontFamily: semanticVars.font.body,
+  letterSpacing: semanticVars.font.letterTight,
 });
 
 globalStyle('button, input, textarea', {

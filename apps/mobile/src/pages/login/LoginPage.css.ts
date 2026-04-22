@@ -1,6 +1,7 @@
 import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
+import { body1, body2, body4, caption1, header1, title1 } from '../../shared/styles/typography.css';
 
 export const root = style({
   position: 'relative',
@@ -24,33 +25,38 @@ export const top = style({
   gap: '18px',
 });
 
-export const brandBadge = style({
-  width: 'fit-content',
-  padding: '10px 14px',
-  border: `1px solid rgba(101, 54, 248, 0.12)`,
-  borderRadius: vars.radius.round,
-  background: 'rgba(255, 255, 255, 0.72)',
-  color: semanticVars.color.accentPrimary,
-  fontSize: '0.86rem',
-  fontWeight: 700,
-  letterSpacing: '0.02em',
-  boxShadow: '0 10px 24px rgba(117, 100, 194, 0.08)',
-});
+export const brandBadge = style([
+  caption1,
+  {
+    width: 'fit-content',
+    padding: '10px 14px',
+    border: `1px solid rgba(106, 54, 255, 0.12)`,
+    borderRadius: vars.radius.round,
+    background: 'rgba(255, 255, 255, 0.72)',
+    color: semanticVars.color.accentPrimary,
+    boxShadow: '0 10px 24px rgba(106, 54, 255, 0.08)',
+  },
+]);
 
-export const title = style({
-  margin: 0,
-  fontSize: 'clamp(2.6rem, 11vw, 4.5rem)',
-  lineHeight: 0.95,
-  letterSpacing: '-0.05em',
-  wordBreak: 'keep-all',
-});
+export const title = style([
+  header1,
+  {
+    margin: 0,
+    fontSize: 'clamp(2.6rem, 11vw, 4.5rem)',
+    lineHeight: 0.95,
+    letterSpacing: '-0.05em',
+    wordBreak: 'keep-all',
+  },
+]);
 
-export const copy = style({
-  margin: 0,
-  maxWidth: '31ch',
-  color: semanticVars.color.textSecondary,
-  fontSize: '1.02rem',
-});
+export const copy = style([
+  body1,
+  {
+    margin: 0,
+    maxWidth: '31ch',
+    color: semanticVars.color.textSecondary,
+  },
+]);
 
 export const previewGrid = style({
   display: 'grid',
@@ -92,26 +98,32 @@ export const previewEyebrow = style({
   position: 'relative',
   zIndex: 1,
   display: 'block',
-  fontSize: '0.84rem',
+  fontSize: vars.font.sizeCaption1,
+  fontWeight: vars.font.weightMedium,
   opacity: 0.8,
 });
 
-export const previewValue = style({
-  position: 'relative',
-  zIndex: 1,
-  display: 'block',
-  marginTop: '14px',
-  fontSize: '2rem',
-  lineHeight: 1,
-});
+export const previewValue = style([
+  title1,
+  {
+    position: 'relative',
+    zIndex: 1,
+    display: 'block',
+    marginTop: '14px',
+    fontSize: '2rem',
+    lineHeight: 1,
+  },
+]);
 
-export const previewMeta = style({
-  position: 'relative',
-  zIndex: 1,
-  margin: '12px 0 0',
-  opacity: 0.88,
-  fontSize: '0.88rem',
-});
+export const previewMeta = style([
+  caption1,
+  {
+    position: 'relative',
+    zIndex: 1,
+    margin: '12px 0 0',
+    opacity: 0.88,
+  },
+]);
 
 export const panel = style({
   padding: '24px',
@@ -124,16 +136,22 @@ export const panel = style({
 
 export const panelHead = style({});
 
-export const panelTitle = style({
-  margin: 0,
-  fontSize: '1.45rem',
-  letterSpacing: '-0.06em',
-});
+export const panelTitle = style([
+  title1,
+  {
+    margin: 0,
+    fontSize: '1.45rem',
+    letterSpacing: '-0.06em',
+  },
+]);
 
-export const panelCopy = style({
-  margin: '8px 0 0',
-  color: semanticVars.color.textSecondary,
-});
+export const panelCopy = style([
+  body2,
+  {
+    margin: '8px 0 0',
+    color: semanticVars.color.textSecondary,
+  },
+]);
 
 export const field = style({
   display: 'grid',
@@ -141,11 +159,13 @@ export const field = style({
   marginTop: '18px',
 });
 
-export const fieldLabel = style({
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.94rem',
-  fontWeight: 700,
-});
+export const fieldLabel = style([
+  body4,
+  {
+    color: semanticVars.color.textSecondary,
+    fontWeight: vars.font.weightBold,
+  },
+]);
 
 export const input = style({
   padding: '16px 18px',
