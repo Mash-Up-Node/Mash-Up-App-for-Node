@@ -140,12 +140,11 @@ export type CarrotRankingEntry = {
 };
 
 export type CarrotRankingSnapshot = {
-  roundLabel: string;
-  rangeLabel: string;
-  daysLeft: number;
   motto: string;
-  myRank: number;
-  myScore: number;
+  myRank: number | null;
+  myScore: number | null;
+  myPlatformRank: number | null;
+  myPlatformScore: number | null;
   crew: CarrotRankingEntry[];
   platform: CarrotRankingEntry[];
 };

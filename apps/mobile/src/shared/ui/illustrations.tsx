@@ -1,3 +1,4 @@
+import carrotIcon from './assets/icon/carrot.svg';
 import * as styles from './illustrations.css';
 
 export function MascotHeroArt() {
@@ -175,23 +176,7 @@ export function ScheduleMapArt() {
 }
 
 export function CarrotHeroArt() {
-  return (
-    <svg viewBox="0 0 220 220" class={styles.carrotHeroArt} aria-hidden="true">
-      <path
-        d="M144 44c13-14 30-13 35-5 5 9 0 21-12 31l-23-26Z"
-        fill="#1eb36c"
-      />
-      <path
-        d="M131 40c8-18 23-25 31-22 9 3 11 17 4 34L131 40Z"
-        fill="#1ba960"
-      />
-      <path
-        d="M92 54c35-13 75 11 88 54 9 32-1 70-30 101-11 12-31 5-31-12V150l-26-6c-22-5-44-26-52-55-11-41 7-75 51-90Z"
-        fill="#ff8b4d"
-      />
-      <path d="M91 94l25 25M118 83l17 17M85 129l22 22" stroke="#ef6c1f" stroke-width="12" stroke-linecap="round" />
-    </svg>
-  );
+  return <img src={carrotIcon} class={styles.carrotHeroArt} alt="" aria-hidden="true" />;
 }
 
 export function MascotRoomArt() {

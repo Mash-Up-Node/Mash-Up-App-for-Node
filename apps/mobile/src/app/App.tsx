@@ -233,10 +233,6 @@ export function App() {
     showFlash('info', '출석 현황 페이지는 다음 단계에서 이어서 구현할게요.');
   };
 
-  const openCarrotHelp = () => {
-    showFlash('info', '2주 동안 모은 당근 수로 개인과 플랫폼 팀 랭킹을 비교하는 화면이에요.');
-  };
-
   const confirmMascotIntro = () => {
     setMascotIntroOpen(false);
   };
@@ -362,7 +358,6 @@ export function App() {
                     tab={carrotTab()}
                     onBack={backFromSubPage}
                     onTabChange={setCarrotTab}
-                    onHelp={openCarrotHelp}
                   />
                 </Match>
                 <Match when={screen() === 'birthday'}>

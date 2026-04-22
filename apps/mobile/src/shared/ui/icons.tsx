@@ -1,4 +1,5 @@
 import type { ActivityTone } from '../../app/types';
+import carrotIcon from './assets/icon/carrot.svg';
 import { faceIcon } from './icon-styles.css';
 
 type IconProps = {
@@ -219,20 +220,7 @@ export function IconCake(props: IconProps) {
 }
 
 export function IconCarrot(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
-      <path
-        d="M13.8 5.2 10.5 2M15.8 6.2 19 3.5M15 7.5c1.8 1.8 2.4 4.5 1.1 7.3-1.1 2.5-3.8 5.2-7.4 7.1-.7.4-1.5-.2-1.4-1 1-4 2.8-7.2 5.1-8.9 2.4-1.7 5.2-1.9 7.6-.5Z"
-        fill="currentColor"
-      />
-      <path
-        d="M11 14.5l2.2 2.2M13 11.5l2.1 2.1"
-        stroke="#d95f12"
-        stroke-width="1.8"
-        stroke-linecap="round"
-      />
-    </svg>
-  );
+  return <img src={carrotIcon} class={props.class} alt="" aria-hidden="true" />;
 }
 
 export function IconQuestion(props: IconProps) {

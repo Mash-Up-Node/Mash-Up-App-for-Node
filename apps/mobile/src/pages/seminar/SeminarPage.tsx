@@ -32,7 +32,13 @@ export function SeminarPage(props: SeminarPageProps) {
           </h1>
         </div>
 
-        <IconButton type="button" tone="plain" size="lg" onClick={props.onOpenMore} aria-label="메뉴 열기">
+        <IconButton
+          type="button"
+          tone="plain"
+          size="lg"
+          onClick={props.onOpenMore}
+          aria-label="메뉴 열기"
+        >
           <IconMenu class={icon24} />
         </IconButton>
       </header>
@@ -40,14 +46,20 @@ export function SeminarPage(props: SeminarPageProps) {
       <div class={styles.tabRow}>
         <button
           type="button"
-          class={cx(styles.tabButton, styles.tabButtonState[props.tab === 'week' ? 'active' : 'inactive'])}
+          class={cx(
+            styles.tabButton,
+            styles.tabButtonState[props.tab === 'week' ? 'active' : 'inactive'],
+          )}
           onClick={() => props.onTabChange('week')}
         >
           이번 주 일정
         </button>
         <button
           type="button"
-          class={cx(styles.tabButton, styles.tabButtonState[props.tab === 'all' ? 'active' : 'inactive'])}
+          class={cx(
+            styles.tabButton,
+            styles.tabButtonState[props.tab === 'all' ? 'active' : 'inactive'],
+          )}
           onClick={() => props.onTabChange('all')}
         >
           전체 일정
@@ -82,7 +94,12 @@ export function SeminarPage(props: SeminarPageProps) {
                 <h2 class={styles.freeTitle}>이번주는 자유다..!</h2>
 
                 <div class={styles.freeButtonWrap}>
-                  <Button type="button" tone="gradient" size="hero" onClick={props.onFeedMascot}>
+                  <Button
+                    type="button"
+                    tone="gradient"
+                    size="hero"
+                    onClick={props.onFeedMascot}
+                  >
                     매숑이 밥주러 가기
                   </Button>
                 </div>

@@ -28,8 +28,10 @@ test('opens the more page and carrot ranking flow', async ({ page }) => {
 
   await page.getByRole('button', { name: '당근 흔들기' }).click();
 
-  await expect(page.getByText('2주의 당근 랭킹')).toBeVisible();
+  await expect(page.getByText('내 랭킹 85위')).toBeVisible();
   await expect(page.getByRole('button', { name: '플랫폼 팀' })).toBeVisible();
+  await page.getByRole('button', { name: '도움말 보기' }).click();
+  await expect(page.getByText('핸드폰을 쥐고 흔들면')).toBeVisible();
 });
 
 test('opens the birthday empty state page from more', async ({ page }) => {

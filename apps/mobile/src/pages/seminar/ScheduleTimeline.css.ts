@@ -5,7 +5,6 @@ import {
   body1,
   body4,
   title1,
-  title3,
 } from '../../shared/styles/typography.css';
 
 export const root = style({

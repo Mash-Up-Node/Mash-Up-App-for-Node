@@ -1,5 +1,5 @@
 import { style } from '@vanilla-extract/css';
-import { header2, subtitle2, title3 } from '../../styles/typography.css';
+import { subtitle2 } from '../../styles/typography.css';
 
 export const screen = style({
   position: 'relative',

@@ -1,111 +1,161 @@
-import { style, styleVariants } from '@vanilla-extract/css';
+import {
+  globalStyle,
+  keyframes,
+  style,
+  styleVariants,
+} from '@vanilla-extract/css';
+import {
+  body1,
+  body3,
+  body4,
+  subtitle1,
+  subtitle2,
+  title3,
+} from '../../shared/styles/typography.css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
 import { subScreen } from '../../shared/ui/layout/PageLayout.css';
 
+const carrotRain = keyframes({
+  '0%': {
+    opacity: 0,
+    transform: 'translateY(-4rem) scale(0.72)',
+  },
+  '15%': {
+    opacity: 1,
+  },
+  '100%': {
+    opacity: 0,
+    transform: 'translateY(22rem) scale(1)',
+  },
+});
+
 export const root = style([
   subScreen,
   {
+    position: 'relative',
     display: 'grid',
-    gap: '16px',
+    gap: '0',
+    paddingBottom: '0',
+    background: semanticVars.color.pageBackground,
+    overflow: 'hidden',
   },
 ]);
 
-export const heroWrap = style({
+export const header = style({
+  zIndex: 3,
+  marginBottom: '0.4rem',
+});
+
+export const heroSection = style({
+  position: 'relative',
+  margin: '0 -2.4rem',
+  padding: '0 2.4rem 0',
+  background: semanticVars.color.pageBackground,
+});
+
+export const heroStage = style({
   display: 'grid',
   placeItems: 'center',
-  paddingTop: '10px',
+  minHeight: '46rem',
+  paddingTop: '2.6rem',
 });
 
-export const motto = style({
-  width: 'fit-content',
-  margin: '0 auto',
-  padding: '11px 18px',
-  borderRadius: vars.radius.round,
-  background: 'rgba(231, 236, 247, 0.76)',
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.95rem',
+export const heroArtFrame = style({
+  width: '24.6rem',
+  height: '24.6rem',
 });
 
-export const rankingPanel = style({
-  display: 'grid',
-  justifyItems: 'center',
-  gap: '12px',
-  marginTop: '12px',
-  paddingTop: '32px',
-  borderTop: '8px solid rgba(238, 241, 248, 0.88)',
-  textAlign: 'center',
+export const carrotRainLayer = style({
+  position: 'absolute',
+  inset: 0,
+  pointerEvents: 'none',
+  zIndex: 4,
+  overflow: 'hidden',
 });
 
-export const sectionTitle = style({
-  margin: 0,
-  fontSize: '1.65rem',
-  letterSpacing: '-0.06em',
-  wordBreak: 'keep-all',
+export const carrotParticle = style({
+  position: 'absolute',
+  width: '6rem',
+  height: '6rem',
+  opacity: 0,
+  animation: `${carrotRain} 1.2s ease-out forwards`,
 });
 
-export const roundLabel = style({
-  color: semanticVars.color.accentPrimary,
-  fontSize: '2.35rem',
-  lineHeight: 1,
-  letterSpacing: '-0.07em',
+globalStyle(`${heroArtFrame} > *`, {
+  width: '100%',
+  height: '100%',
+  objectFit: 'contain',
 });
 
-export const rangePill = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '8px',
-  padding: '13px 18px',
-  borderRadius: '16px',
-  background: 'rgba(231, 236, 247, 0.88)',
-  color: '#97a0b4',
-  fontSize: '0.98rem',
-  fontWeight: 800,
+globalStyle(`${carrotParticle} > *`, {
+  width: '100%',
+  height: '100%',
+  objectFit: 'contain',
 });
 
-export const countdown = style({
-  margin: 0,
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.95rem',
-});
+export const motto = style([
+  body4,
+  {
+    position: 'relative',
+    zIndex: 2,
+    width: 'fit-content',
+    margin: '0 auto 1.8rem',
+    padding: '1.1rem 2.4rem',
+    borderRadius: vars.radius.round,
+    background: semanticVars.color.badgeSurface,
+    color: semanticVars.color.textSecondary,
+  },
+]);
 
-export const countdownStrong = style({
+export const rankingSection = style({
+  margin: '0 -2.4rem -4.4rem',
+  padding: '3.2rem 2.4rem 4rem',
+  background: semanticVars.color.pageBackground,
   color: semanticVars.color.textPrimary,
-  fontSize: '1.2em',
+  borderTop: `0.1rem solid ${semanticVars.border.subtle}`,
+  touchAction: 'pan-y',
 });
+
+export const sectionTitle = style([
+  body1,
+  {
+    margin: '0 0 3.8rem',
+    color: semanticVars.color.textPrimary,
+    fontSize: '2.4rem',
+    fontWeight: vars.font.weightBold,
+  },
+]);
 
 export const tabRow = style({
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  gap: '16px',
-  marginTop: '6px',
-  borderBottom: '2px solid rgba(40, 45, 55, 0.1)',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '3rem',
+  marginBottom: '3.4rem',
 });
 
-export const tabButton = style({
-  position: 'relative',
-  padding: '14px 0 18px',
-  color: '#c6cedc',
-  fontSize: '1.05rem',
-  fontWeight: 900,
-  letterSpacing: '-0.06em',
-});
+export const tabButton = style([
+  subtitle1,
+  {
+    position: 'relative',
+    padding: '0 0 1.2rem',
+    color: semanticVars.color.textMuted,
+    transition: 'color 160ms ease',
+  },
+]);
 
-export const tabState = styleVariants({
-  inactive: {},
-  active: {
-    color: semanticVars.color.textPrimary,
-    selectors: {
-      '&::after': {
-        content: '""',
-        position: 'absolute',
-        right: 0,
-        bottom: '-2px',
-        left: 0,
-        height: '4px',
-        borderRadius: vars.radius.round,
-        background: semanticVars.color.textPrimary,
-      },
+export const tabActive = style({
+  color: semanticVars.color.textPrimary,
+  selectors: {
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      right: 0,
+      bottom: '-0.2rem',
+      left: 0,
+      height: '0.2rem',
+      borderRadius: vars.radius.round,
+      background: semanticVars.color.textPrimary,
     },
   },
 });
@@ -114,71 +164,233 @@ export const myRankCard = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  gap: '16px',
-  padding: '20px 18px',
-  borderRadius: '20px',
-  background: 'rgba(162, 130, 255, 0.18)',
-  fontSize: '0.98rem',
-  fontWeight: 900,
+  gap: '1.2rem',
+  marginBottom: '2.4rem',
+  padding: '1.5rem 1.8rem',
+  borderRadius: '1.2rem',
+  background: vars.color.brand100,
 });
 
-export const myRankText = style({
-  color: semanticVars.color.textPrimary,
-  letterSpacing: '-0.04em',
+export const myRankText = style([
+  body1,
+  {
+    color: semanticVars.color.textPrimary,
+  },
+]);
+
+export const myRankAccent = style({
+  color: semanticVars.color.accentPrimary,
 });
 
-export const score = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '6px',
-  color: semanticVars.color.textPrimary,
-  fontWeight: 900,
+export const score = style([
+  body1,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+    color: semanticVars.color.textPrimary,
+    flexShrink: 0,
+  },
+]);
+
+export const rankList = style({
+  display: 'grid',
+  gap: '1rem',
 });
 
 export const list = style({
   display: 'grid',
-  gap: '18px',
 });
 
 export const item = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  gap: '18px',
+  gap: '1.6rem',
+  height: '3.6rem',
 });
 
 export const profile = style({
   display: 'flex',
   alignItems: 'center',
-  gap: '14px',
+  gap: '1.2rem',
+  minWidth: 0,
+  flex: 1,
 });
 
 export const badge = style({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: '40px',
-  height: '40px',
+  width: '2.4rem',
+  height: '2.4rem',
   borderRadius: '50%',
   color: semanticVars.color.textInverse,
-  fontSize: '1rem',
-  fontWeight: 900,
-  boxShadow: '0 12px 20px rgba(127, 149, 240, 0.18)',
+  fontSize: '1.4rem',
+  fontWeight: vars.font.weightBold,
+  flexShrink: 0,
 });
 
 export const badgeTone = styleVariants({
-  default: {
-    background: 'linear-gradient(145deg, #79a8ff 0%, #93f0d1 100%)',
+  first: {
+    background: 'linear-gradient(145deg, #7b6df3 0%, #8be5ff 100%)',
   },
   second: {
-    background: 'linear-gradient(145deg, #f08ce9 0%, #ffb38c 100%)',
+    background: 'linear-gradient(145deg, #f37bd2 0%, #ff9f7f 100%)',
   },
   third: {
-    background: 'linear-gradient(145deg, #d88eff 0%, #7db8ff 100%)',
+    background: 'linear-gradient(145deg, #9b95c9 0%, #7180d6 100%)',
   },
 });
 
-export const profileName = style({
-  fontSize: '0.98rem',
-  letterSpacing: '-0.05em',
+export const rankNumber = style([
+  body3,
+  {
+    width: '2.3rem',
+    textAlign: 'center',
+    color: semanticVars.color.textMuted,
+    flexShrink: 0,
+  },
+]);
+
+export const profileName = style([
+  body3,
+  {
+    color: semanticVars.color.textPrimary,
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+]);
+
+export const placeholderName = style({
+  color: semanticVars.color.textMuted,
 });
+
+export const nameTone = styleVariants({
+  first: {
+    background: 'linear-gradient(90deg, #7b6df3 0%, #8be5ff 100%)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  second: {
+    background: 'linear-gradient(90deg, #f37bd2 0%, #ff9f7f 100%)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  third: {
+    background: 'linear-gradient(90deg, #8f90c8 0%, #6f82d9 100%)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+});
+
+export const rankDivider = style({
+  height: '0.8rem',
+  margin: '0.5rem 0 0',
+  borderTop: `0.1rem dashed ${semanticVars.border.subtle}`,
+});
+
+export const listCaption = style([
+  body4,
+  {
+    margin: '4rem 0 0',
+    color: semanticVars.color.textSecondary,
+    textAlign: 'center',
+    lineHeight: 1.55,
+  },
+]);
+
+export const ctaButton = style([
+  subtitle2,
+  {
+    width: '100%',
+    margin: '3rem 0 2rem 0',
+    padding: '1.9rem 2rem',
+    borderRadius: '2rem',
+    background: semanticVars.gradient.brandPrimary,
+    color: semanticVars.color.textInverse,
+  },
+]);
+
+export const emptyPanel = style({
+  display: 'grid',
+  placeItems: 'center',
+  minHeight: '30rem',
+  padding: '9rem 2.4rem 2rem',
+});
+
+export const emptyCopy = style([
+  body4,
+  {
+    margin: 0,
+    color: semanticVars.color.textMuted,
+    textAlign: 'center',
+    whiteSpace: 'pre-line',
+    lineHeight: 1.5,
+  },
+]);
+
+export const helpOverlay = style({
+  position: 'absolute',
+  inset: 0,
+  zIndex: 20,
+  display: 'grid',
+  alignItems: 'center',
+  justifyItems: 'center',
+});
+
+export const helpBackdrop = style({
+  position: 'absolute',
+  inset: 0,
+  background: 'rgba(0, 0, 0, 0.58)',
+});
+
+export const helpContent = style({
+  position: 'relative',
+  zIndex: 1,
+  width: 'min(100%, 34rem)',
+  display: 'grid',
+  justifyItems: 'center',
+  gap: '2rem',
+  padding: '3.2rem 2.4rem 2.8rem',
+  textAlign: 'center',
+});
+
+export const guideArt = style({
+  width: '22rem',
+  height: '18rem',
+  overflow: 'visible',
+});
+
+export const helpCopy = style({
+  display: 'grid',
+  gap: '0.8rem',
+});
+
+export const helpTitle = style([
+  title3,
+  {
+    margin: 0,
+    color: semanticVars.color.textInverse,
+  },
+]);
+
+export const helpDescription = style([
+  body1,
+  {
+    margin: 0,
+    color: semanticVars.color.textInverse,
+  },
+]);
+
+export const helpButton = style([
+  subtitle2,
+  {
+    minWidth: '12rem',
+    padding: '1.6rem 2.4rem',
+    borderRadius: vars.radius.md,
+    background: semanticVars.gradient.brandPrimary,
+    color: semanticVars.color.textInverse,
+  },
+]);

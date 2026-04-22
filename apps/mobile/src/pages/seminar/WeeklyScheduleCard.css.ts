@@ -7,7 +7,6 @@ import {
   caption1,
   header1,
   subtitle1,
-  title1,
 } from '../../shared/styles/typography.css';
 
 export const cardButton = style({
@@ -16,7 +15,7 @@ export const cardButton = style({
   width: '100%',
   padding: '20px 20px 18px',
   borderRadius: vars.radius.lg,
-  border: `1px solid ${semanticVars.border.subtle}`,
+  border: `0.5px solid ${semanticVars.border.subtle}`,
   textAlign: 'left',
   boxShadow: semanticVars.shadow.card,
 });
