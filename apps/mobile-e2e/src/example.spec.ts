@@ -1,0 +1,63 @@
+import { test, expect } from '@playwright/test';
+
+test('shows the login flow entry screen', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('h1')).toContainText('서버 스터디용 테스트');
+  await expect(page.locator('h1')).toContainText('모바일 웹');
+  await expect(page.getByRole('button', { name: '테스트 시작하기' })).toBeVisible();
+});
+
+test('opens the more page and carrot ranking flow', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: '메뉴 열기' }).click();
+
+  await expect(page.getByText('더 보기')).toBeVisible();
+
+  await page.getByRole('button', { name: '당근 흔들기' }).click();
+
+  await expect(page.getByText('2주의 당근 랭킹')).toBeVisible();
+  await expect(page.getByRole('button', { name: '플랫폼 팀' })).toBeVisible();
+});
+
+test('opens the birthday empty state page from more', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: '메뉴 열기' }).click();
+  await page.getByRole('button', { name: '생일 축하' }).click();
+
+  await expect(page.getByText('다가오는 생일이 없어요')).toBeVisible();
+  await expect(page.getByText('축하받을 사람이 언제 나타날까..')).toBeVisible();
+});
+
+test('opens the mascot flow and mission page', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: '메뉴 열기' }).click();
+  await page.getByRole('button', { name: '매숑이 키우기' }).click();
+
+  await expect(page.getByText('하루에 4번 매숑이를 만나러 와주세요!')).toBeVisible();
+  await page.getByRole('button', { name: '확인' }).click();
+
+  await expect(page.getByText('유치원 매숑')).toBeVisible();
+  await page.getByRole('button', { name: '팝콘 먹이기' }).click();
+
+  await expect(page.getByRole('heading', { name: '매일 미션' })).toBeVisible();
+  await expect(page.getByText('튀길 수 있는 팝콘이 79알 있어요!')).toBeVisible();
+});
+
+test('opens a schedule detail from the all schedule list', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: '전체 일정' }).click();
+  await page.getByRole('button', { name: /OT/ }).click();
+
+  await expect(page.getByText('상세 스케줄')).toBeVisible();
+  await expect(page.getByRole('button', { name: '주소 복사하기' })).toBeVisible();
+  await expect(page.getByText('Mash-Up 16기 활동 및 플랫폼 소개')).toBeVisible();
+});
