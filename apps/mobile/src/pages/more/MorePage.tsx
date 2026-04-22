@@ -32,7 +32,13 @@ export function MorePage(props: MorePageProps) {
   return (
     <section class={styles.root}>
       <header class={cx(layout.subPageHeader, layout.centeredSubPageHeader)}>
-        <IconButton type="button" tone="plain" size="md" onClick={props.onBack} aria-label="이전 화면으로 돌아가기">
+        <IconButton
+          type="button"
+          tone="plain"
+          size="md"
+          onClick={props.onBack}
+          aria-label="이전 화면으로 돌아가기"
+        >
           <IconArrowLeft class={icon26} />
         </IconButton>
         <strong class={layout.subPageTitle}>더 보기</strong>

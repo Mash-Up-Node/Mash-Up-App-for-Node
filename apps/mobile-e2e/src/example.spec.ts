@@ -8,6 +8,16 @@ test('shows the login flow entry screen', async ({ page }) => {
   await expect(page.getByRole('button', { name: '테스트 시작하기' })).toBeVisible();
 });
 
+test('shows the seminar weekly card after entering the demo', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+
+  await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
+  await expect(page.getByText('홍길동님의 현재 출석현황이에요')).toBeVisible();
+  await expect(page.getByText('상세 스케줄 보러가기')).toBeVisible();
+});
+
 test('opens the more page and carrot ranking flow', async ({ page }) => {
   await page.goto('/');
 
@@ -55,9 +65,29 @@ test('opens a schedule detail from the all schedule list', async ({ page }) => {
 
   await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: '전체 일정' }).click();
-  await page.getByRole('button', { name: /OT/ }).click();
+  await page.getByRole('button', { name: /프로덕트 디자인팀 세미나/ }).first().click();
 
   await expect(page.getByText('상세 스케줄')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '프로덕트 디자인팀 세미나' })).toBeVisible();
   await expect(page.getByRole('button', { name: '주소 복사하기' })).toBeVisible();
-  await expect(page.getByText('Mash-Up 16기 활동 및 플랫폼 소개')).toBeVisible();
+  await expect(page.getByText('공지')).toBeVisible();
+});
+
+test('returns to the weekly tab after opening a weekly schedule detail', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await expect(page.getByRole('button', { name: '이번 주 일정' })).toBeVisible();
+  await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
+
+  await page.getByRole('button', { name: /1차 정기 세미나 - \(OT\)/ }).click();
+
+  await expect(page.getByText('상세 스케줄')).toBeVisible();
+
+  await page.getByRole('button', { name: '이전 화면으로 돌아가기' }).click();
+
+  await expect(page.getByRole('button', { name: '이번 주 일정' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '전체 일정' })).toBeVisible();
+  await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
+  await expect(page.getByText('2024년 5월')).toHaveCount(0);
 });

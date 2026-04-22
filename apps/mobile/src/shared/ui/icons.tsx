@@ -142,6 +142,29 @@ export function IconArrowLeft(props: IconProps) {
   );
 }
 
+export function IconCalendar(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
+      <rect
+        x="4"
+        y="6"
+        width="16"
+        height="14"
+        rx="3"
+        stroke="currentColor"
+        stroke-width="2.1"
+        fill="none"
+      />
+      <path
+        d="M8 4.5v4M16 4.5v4M4 10.5h16"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+      />
+    </svg>
+  );
+}
+
 export function IconCopy(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
@@ -345,6 +368,18 @@ export function IconBook(props: IconProps) {
       />
       <path d="M9.2 8.2h5.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
       <path d="M9.2 11.3h4.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  );
+}
+
+export function IconFlowerMark(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
+      <circle cx="9" cy="9" r="3.1" fill="currentColor" />
+      <circle cx="15" cy="9" r="3.1" fill="currentColor" />
+      <circle cx="9" cy="15" r="3.1" fill="currentColor" />
+      <circle cx="15" cy="15" r="3.1" fill="currentColor" />
+      <circle cx="12" cy="12" r="2.2" fill="#ffffff" />
     </svg>
   );
 }

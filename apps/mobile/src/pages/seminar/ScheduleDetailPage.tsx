@@ -1,12 +1,13 @@
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
 import type { ScheduleDetail } from '../../app/types';
 import { Button } from '../../shared/ui/button/Button';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
 import { icon16, icon24 } from '../../shared/ui/icon-styles.css';
-import { IconArrowLeft, IconClock, IconCopy, IconPin } from '../../shared/ui/icons';
+import { IconArrowLeft, IconCalendar, IconClock, IconCopy, IconPin } from '../../shared/ui/icons';
 import * as layout from '../../shared/ui/layout/PageLayout.css';
 import { ScheduleMapArt } from '../../shared/ui/illustrations';
 import { cx } from '../../shared/utils/cx';
+import { SeminarAssetImage, seminarAssetPaths } from './seminarAssets';
 import * as styles from './ScheduleDetailPage.css';
 
 type ScheduleDetailPageProps = {
@@ -33,7 +34,7 @@ export function ScheduleDetailPage(props: ScheduleDetailPageProps) {
         <div class={styles.metaList}>
           <div class={styles.metaItem}>
             <span class={styles.metaIconWrap}>
-              <IconClock class={icon24} />
+              <IconCalendar class={icon24} />
             </span>
             <div>
               <strong class={styles.metaTextStrong}>{props.detail.dateLabel}</strong>
@@ -56,57 +57,83 @@ export function ScheduleDetailPage(props: ScheduleDetailPageProps) {
             <div class={styles.locationCopy}>
               <div>
                 <strong class={styles.metaTextStrong}>{props.detail.location}</strong>
-                <p class={styles.metaText}>{props.detail.address}</p>
+                <Show when={props.detail.address}>
+                  <p class={styles.metaText}>{props.detail.address}</p>
+                </Show>
               </div>
-              <Button type="button" tone="outline" size="compact" fullWidth={false} onClick={props.onCopyAddress}>
-                <IconCopy class={icon16} />
-                <span>주소 복사하기</span>
-              </Button>
+              <Show when={props.detail.address}>
+                <Button
+                  type="button"
+                  tone="outline"
+                  size="compact"
+                  fullWidth={false}
+                  class={styles.copyButton}
+                  onClick={props.onCopyAddress}
+                >
+                  <IconCopy class={icon16} />
+                  <span>주소 복사하기</span>
+                </Button>
+              </Show>
             </div>
           </div>
         </div>
       </div>
 
       <div class={styles.mapCard}>
-        <ScheduleMapArt />
+        <SeminarAssetImage
+          src={seminarAssetPaths.detailMap}
+          class={styles.mapImage}
+          fallback={<div class={styles.mapFallback}><ScheduleMapArt /></div>}
+        />
       </div>
 
-      <section class={styles.notice}>
-        <h2 class={styles.sectionTitle}>공지</h2>
-        <p class={styles.noticeText}>{props.detail.notice}</p>
-      </section>
+      <Show when={props.detail.notice}>
+        <section class={styles.section}>
+          <h2 class={styles.sectionTitle}>공지</h2>
+          <p class={styles.noticeText}>{props.detail.notice}</p>
+        </section>
+      </Show>
 
-      <div class={styles.agendaList}>
-        <For each={props.detail.agenda}>
-          {(group) => (
-            <section class={styles.agendaGroup}>
-              <div class={styles.agendaHead}>
-                <h2 class={styles.sectionTitle}>{group.label}</h2>
-                <span class={styles.agendaTimePill}>{group.timeRange}</span>
-              </div>
+      <Show when={props.detail.agenda.length > 0}>
+        <div class={styles.agendaList}>
+          <For each={props.detail.agenda}>
+            {(group) => (
+              <section class={styles.agendaGroup}>
+                <div class={styles.agendaHead}>
+                  <h2 class={styles.sectionTitle}>{group.label}</h2>
+                  <span class={styles.agendaTimePill}>{group.timeRange}</span>
+                </div>
 
-              <div class={styles.agendaItems}>
-                <For each={group.items}>
-                  {(item) => (
-                    <article class={styles.agendaItem}>
-                      <span class={styles.agendaOrder}>{item.order}</span>
-                      <div class={styles.agendaCopy}>
-                        <div class={styles.agendaTitleRow}>
-                          <strong class={styles.agendaTitle}>{item.title}</strong>
-                          <span class={styles.agendaStart}>{item.startTime}</span>
+                <div class={styles.agendaItems}>
+                  <For each={group.items}>
+                    {(item) => (
+                      <article class={styles.agendaItem}>
+                        <span class={styles.agendaOrder}>{item.order}</span>
+                        <div class={styles.agendaCopy}>
+                          <div class={styles.agendaTitleRow}>
+                            <strong class={styles.agendaTitle}>{item.title}</strong>
+                            <span class={styles.agendaStart}>{item.startTime}</span>
+                          </div>
+                          <Show when={item.description}>
+                            <p class={styles.noticeText}>{item.description}</p>
+                          </Show>
                         </div>
-                        <p class={styles.noticeText}>{item.description}</p>
-                      </div>
-                    </article>
-                  )}
-                </For>
-              </div>
-            </section>
-          )}
-        </For>
-      </div>
+                      </article>
+                    )}
+                  </For>
+                </div>
+              </section>
+            )}
+          </For>
+        </div>
+      </Show>
 
-      <Button type="button" tone="softAccent" onClick={props.onOpenAttendance}>
+      <Button
+        type="button"
+        tone="softAccent"
+        class={styles.ctaButton}
+        onClick={props.onOpenAttendance}
+      >
         {props.detail.attendanceLabel}
       </Button>
     </section>

@@ -1,13 +1,15 @@
 import { style } from '@vanilla-extract/css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
+import { body1, body2, body4, subtitle1, title1 } from '../../shared/styles/typography.css';
 import { subScreen } from '../../shared/ui/layout/PageLayout.css';
 
 export const root = style([
   subScreen,
   {
     display: 'grid',
-    gap: '20px',
+    gap: '22px',
+    paddingTop: '26px',
   },
 ]);
 
@@ -16,97 +18,124 @@ export const hero = style({
   gap: '18px',
 });
 
-export const title = style({
-  margin: 0,
-  fontSize: 'clamp(2rem, 9.4vw, 3.15rem)',
-  lineHeight: 1.06,
-  letterSpacing: '-0.08em',
-  wordBreak: 'keep-all',
-});
+export const title = style([
+  title1,
+  {
+    margin: '8px 0 0',
+    fontSize: '2.6rem',
+    lineHeight: 1.12,
+    letterSpacing: '-0.08em',
+    wordBreak: 'keep-all',
+  },
+]);
 
 export const metaList = style({
   display: 'grid',
-  gap: '14px',
+  gap: '10px',
 });
 
-export const metaItem = style({
-  display: 'grid',
-  gridTemplateColumns: 'auto 1fr',
-  gap: '14px',
-  alignItems: 'center',
-  color: semanticVars.color.textSecondary,
-});
+export const metaItem = style([
+  body1,
+  {
+    display: 'grid',
+    gridTemplateColumns: 'auto minmax(0, 1fr)',
+    gap: '10px',
+    alignItems: 'center',
+    color: semanticVars.color.textSecondary,
+    lineHeight: 1.25,
+  },
+]);
 
 export const metaItemAlignStart = style({
   alignItems: 'start',
-});
-
-export const metaTextStrong = style({
-  display: 'block',
-  color: semanticVars.color.textPrimary,
-  fontSize: '1rem',
-  letterSpacing: '-0.04em',
-});
-
-export const metaText = style({
-  margin: '4px 0 0',
-  color: semanticVars.color.textTertiary,
 });
 
 export const metaIconWrap = style({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: '40px',
-  height: '40px',
-  borderRadius: vars.radius.sm,
-  color: '#c8ceda',
-  background: 'rgba(241, 244, 252, 0.9)',
+  width: '22px',
+  height: '22px',
+  color: vars.color.gray300,
 });
+
+export const metaTextStrong = style([
+  body1,
+  {
+    display: 'block',
+    color: semanticVars.color.textPrimary,
+    wordBreak: 'keep-all',
+  },
+]);
+
+export const metaText = style([
+  body4,
+  {
+    margin: '3px 0 0',
+    color: semanticVars.color.textMuted,
+    lineHeight: 1.35,
+  },
+]);
 
 export const locationCopy = style({
   display: 'grid',
-  gridTemplateColumns: '1fr auto',
-  gap: '12px',
+  gridTemplateColumns: 'minmax(0, 1fr) auto',
+  gap: '10px',
   alignItems: 'start',
   minWidth: 0,
   '@media': {
-    'screen and (max-width: 480px)': {
+    'screen and (max-width: 380px)': {
       gridTemplateColumns: '1fr',
     },
   },
 });
 
-export const mapCard = style({
-  overflow: 'hidden',
-  border: `1px solid rgba(235, 238, 247, 0.92)`,
-  borderRadius: vars.radius.xl,
-  background: 'rgba(255, 255, 255, 0.9)',
-  boxShadow: '0 8px 20px rgba(120, 130, 165, 0.06)',
+export const copyButton = style({
+  minWidth: '86px',
+  marginTop: '1px',
 });
 
-export const notice = style({
+export const mapCard = style({
+  overflow: 'hidden',
+  borderRadius: '18px',
+});
+
+export const mapImage = style({
+  display: 'block',
+  width: '100%',
+  objectFit: 'cover',
+});
+
+export const mapFallback = style({
+  width: '100%',
+});
+
+export const section = style({
   display: 'grid',
   gap: '10px',
 });
 
-export const sectionTitle = style({
-  margin: 0,
-  fontSize: '1.65rem',
-  letterSpacing: '-0.06em',
-  wordBreak: 'keep-all',
-});
+export const sectionTitle = style([
+  subtitle1,
+  {
+    margin: 0,
+    wordBreak: 'keep-all',
+  },
+]);
 
-export const noticeText = style({
-  margin: 0,
-  color: semanticVars.color.textSecondary,
-  fontSize: '1rem',
-  lineHeight: 1.5,
-});
+export const noticeText = style([
+  body2,
+  {
+    margin: 0,
+    color: semanticVars.color.textSecondary,
+    lineHeight: 1.55,
+    whiteSpace: 'pre-line',
+  },
+]);
 
 export const agendaList = style({
   display: 'grid',
-  gap: '28px',
+  gap: '30px',
 });
 
 export const agendaGroup = style({
@@ -115,21 +144,22 @@ export const agendaGroup = style({
 });
 
 export const agendaHead = style({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
+  display: 'grid',
+  gridTemplateColumns: 'auto 1fr',
   gap: '12px',
+  alignItems: 'center',
 });
 
 export const agendaTimePill = style({
+  justifySelf: 'end',
   display: 'inline-flex',
   alignItems: 'center',
-  padding: '10px 14px',
+  padding: '8px 14px',
   borderRadius: vars.radius.round,
-  background: 'rgba(126, 89, 255, 0.1)',
+  background: semanticVars.color.accentSurface,
   color: semanticVars.color.accentPrimary,
-  fontSize: '0.95rem',
-  fontWeight: 800,
+  fontSize: vars.font.sizeBody4,
+  fontWeight: vars.font.weightBold,
 });
 
 export const agendaItems = style({
@@ -139,49 +169,52 @@ export const agendaItems = style({
 
 export const agendaItem = style({
   display: 'grid',
-  gridTemplateColumns: 'auto 1fr',
+  gridTemplateColumns: 'auto minmax(0, 1fr)',
   gap: '14px',
   alignItems: 'start',
-  padding: '0 0 20px',
-  borderBottom: '1px solid rgba(229, 233, 244, 0.9)',
+  paddingBottom: '18px',
+  borderBottom: '1px solid rgba(229, 233, 244, 0.94)',
 });
 
 export const agendaOrder = style({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: '34px',
-  height: '34px',
+  width: '28px',
+  height: '28px',
   borderRadius: '50%',
-  background: 'rgba(241, 244, 252, 0.94)',
-  color: '#98a2b5',
-  fontWeight: 800,
+  background: semanticVars.color.fieldSurface,
+  color: semanticVars.color.textMuted,
+  fontWeight: vars.font.weightBold,
+  fontSize: vars.font.sizeBody4,
 });
 
 export const agendaCopy = style({
   display: 'grid',
-  gap: '8px',
+  gap: '5px',
 });
 
 export const agendaTitleRow = style({
-  display: 'flex',
-  alignItems: 'baseline',
-  justifyContent: 'space-between',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) auto',
   gap: '12px',
+  alignItems: 'baseline',
 });
 
-export const agendaTitle = style({
-  fontSize: '1rem',
-  letterSpacing: '-0.05em',
-  wordBreak: 'keep-all',
-});
+export const agendaTitle = style([
+  body1,
+  {
+    fontWeight: vars.font.weightBold,
+    wordBreak: 'keep-all',
+  },
+]);
 
 export const agendaStart = style({
-  color: '#b0b8c7',
-  fontWeight: 700,
+  color: semanticVars.color.textMuted,
+  fontWeight: vars.font.weightBold,
+  fontSize: vars.font.sizeBody4,
 });
 
-export const agendaDescription = style({
-  margin: 0,
-  color: semanticVars.color.textSecondary,
+export const ctaButton = style({
+  marginTop: '8px',
 });

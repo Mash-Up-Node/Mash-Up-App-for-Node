@@ -1,6 +1,6 @@
-import { For, Show } from 'solid-js';
+import { Show, type Accessor } from 'solid-js';
 import type { ScheduleTab } from '../../app/types';
-import { weekHighlights } from '../../shared/mocks/demo-data';
+import { weeklySchedule } from '../../shared/mocks/demo-data';
 import { Button } from '../../shared/ui/button/Button';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
 import { icon24 } from '../../shared/ui/icon-styles.css';
@@ -8,7 +8,9 @@ import { IconMenu } from '../../shared/ui/icons';
 import { MascotHeroArt } from '../../shared/ui/illustrations';
 import { cx } from '../../shared/utils/cx';
 import { ScheduleTimeline } from './ScheduleTimeline';
+import { SeminarAssetImage, seminarAssetPaths } from './seminarAssets';
 import * as styles from './SeminarPage.css';
+import { WeeklyScheduleCard } from './WeeklyScheduleCard';
 
 type SeminarPageProps = {
   tab: ScheduleTab;
@@ -54,31 +56,46 @@ export function SeminarPage(props: SeminarPageProps) {
 
       <Show
         when={props.tab === 'week'}
-        fallback={<ScheduleTimeline onSelectSchedule={props.onOpenScheduleDetail} />}
+        fallback={
+          <div class={styles.allPanel}>
+            <ScheduleTimeline onSelectSchedule={props.onOpenScheduleDetail} />
+          </div>
+        }
       >
         <section class={styles.weekPanel}>
-          <div class={styles.heroArtWrap}>
-            <MascotHeroArt />
-          </div>
+          <Show
+            when={weeklySchedule}
+            fallback={
+              <div class={styles.freeState}>
+                <div class={styles.freeIllustrationFrame}>
+                  <SeminarAssetImage
+                    src={seminarAssetPaths.weeklyFree}
+                    class={styles.freeIllustration}
+                    fallback={
+                      <div class={styles.freeIllustrationFallback}>
+                        <MascotHeroArt />
+                      </div>
+                    }
+                  />
+                </div>
 
-          <h2 class={styles.heroCaption}>이번주는 자유다..!</h2>
+                <h2 class={styles.freeTitle}>이번주는 자유다..!</h2>
 
-          <Button type="button" tone="gradient" onClick={props.onFeedMascot}>
-            매송이 밥주러 가기
-          </Button>
-
-          <div class={styles.highlightList}>
-            <For each={weekHighlights}>
-              {(item) => (
-                <article class={styles.highlightCard}>
-                  <span class={styles.highlightBadge}>{item.badge}</span>
-                  <strong class={styles.highlightTitle}>{item.title}</strong>
-                  <p class={styles.highlightBody}>{item.time}</p>
-                  <small class={styles.highlightBody}>{item.location}</small>
-                </article>
-              )}
-            </For>
-          </div>
+                <div class={styles.freeButtonWrap}>
+                  <Button type="button" tone="gradient" size="hero" onClick={props.onFeedMascot}>
+                    매숑이 밥주러 가기
+                  </Button>
+                </div>
+              </div>
+            }
+          >
+            {(schedule: Accessor<NonNullable<typeof weeklySchedule>>) => (
+              <WeeklyScheduleCard
+                schedule={schedule()}
+                onOpen={props.onOpenScheduleDetail}
+              />
+            )}
+          </Show>
         </section>
       </Show>
     </section>

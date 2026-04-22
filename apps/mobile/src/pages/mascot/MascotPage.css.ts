@@ -185,7 +185,7 @@ export const introBackdrop = style({
 });
 
 export const introSheet = style({
-  width: 'min(100%, 430px)',
+  width: 'min(100%, 380px)',
   padding: '12px 22px 26px',
   borderRadius: '34px 34px 0 0',
   background: 'rgba(255, 255, 255, 0.98)',

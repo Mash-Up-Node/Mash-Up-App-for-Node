@@ -1,10 +1,16 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
-import { screen, pageHeader } from '../../shared/ui/layout/PageLayout.css';
-import { surfaceCard } from '../../shared/ui/surface/surface.css';
+import { body1, title1 } from '../../shared/styles/typography.css';
+import { pageHeader, screen } from '../../shared/ui/layout/PageLayout.css';
 
-export const root = style([screen]);
+export const root = style([
+  screen,
+  {
+    paddingTop: '28px',
+    background: semanticVars.color.shellBackground,
+  },
+]);
 
 export const heroHeader = style([
   pageHeader,
@@ -15,16 +21,17 @@ export const heroHeader = style([
 
 export const heroHeaderCopy = style({
   minWidth: 0,
-  maxWidth: 'min(304px, calc(100% - 64px))',
+  maxWidth: 'calc(100% - 60px)',
 });
 
 export const heroTitle = style({
   margin: 0,
-  fontSize: 'clamp(2.25rem, 8.8vw, 3.6rem)',
+  fontFamily: semanticVars.font.body,
+  fontSize: '2.4rem',
+  fontWeight: vars.font.weightBold,
   lineHeight: 1.08,
-  letterSpacing: '-0.075em',
+  letterSpacing: '-0.08em',
   wordBreak: 'keep-all',
-  overflowWrap: 'break-word',
 });
 
 export const heroAccent = style({
@@ -32,33 +39,40 @@ export const heroAccent = style({
 });
 
 export const tabRow = style({
+  position: 'sticky',
+  top: 0,
+  zIndex: 12,
   display: 'grid',
   gridTemplateColumns: '1fr 1fr',
-  margin: '30px -24px 0',
+  margin: '26px -24px 0',
   padding: '0 24px',
-  borderBottom: '1px solid rgba(40, 45, 55, 0.18)',
+  borderBottom: `1px solid ${semanticVars.border.subtle}`,
+  background: semanticVars.color.shellBackground,
 });
 
-export const tabButton = style({
-  position: 'relative',
-  padding: '18px 8px 18px',
-  color: semanticVars.color.textPrimary,
-  fontSize: '1rem',
-  fontWeight: 800,
-  letterSpacing: '-0.04em',
-});
+export const tabButton = style([
+  body1,
+  {
+    position: 'relative',
+    padding: '14px 8px 16px',
+    color: semanticVars.color.textMuted,
+    fontWeight: vars.font.weightBold,
+  },
+]);
 
 export const tabButtonState = styleVariants({
   inactive: {},
   active: {
+    color: semanticVars.color.textPrimary,
+    fontWeight: vars.font.weightBold,
     selectors: {
       '&::after': {
         content: '""',
         position: 'absolute',
-        right: '18px',
+        right: '8px',
         bottom: '-1px',
-        left: '18px',
-        height: '4px',
+        left: '8px',
+        height: '3px',
         borderRadius: vars.radius.round,
         background: semanticVars.color.textPrimary,
       },
@@ -69,61 +83,54 @@ export const tabButtonState = styleVariants({
 export const weekPanel = style({
   display: 'grid',
   gap: '20px',
-  paddingTop: '30px',
+  paddingTop: '24px',
 });
 
-export const heroArtWrap = style({
+export const freeState = style({
   display: 'grid',
-  placeItems: 'center',
-  padding: '10px 0 0',
+  justifyItems: 'center',
+  gap: '22px',
+  padding: '12px 0 6px',
 });
 
-export const heroCaption = style({
-  margin: '2px 0 0',
-  color: '#4b2db8',
-  fontSize: 'clamp(1.85rem, 6.8vw, 2.5rem)',
-  textAlign: 'center',
-  fontWeight: 800,
-  letterSpacing: '-0.07em',
-  wordBreak: 'keep-all',
-});
-
-export const highlightList = style({
+export const freeIllustrationFrame = style({
+  width: '100%',
+  maxWidth: '304px',
   display: 'grid',
-  gap: '12px',
-  marginTop: '8px',
+  justifyItems: 'center',
 });
 
-export const highlightCard = style([
-  surfaceCard,
+export const freeIllustration = style({
+  width: '100%',
+  objectFit: 'contain',
+});
+
+export const freeIllustrationFallback = style({
+  width: '100%',
+  maxWidth: '304px',
+  transform: 'scale(0.92)',
+  transformOrigin: 'center top',
+});
+
+export const freeTitle = style([
+  title1,
   {
-    padding: '18px 18px 16px',
-    borderRadius: vars.radius.lg,
+    margin: 0,
+    fontSize: '2.35rem',
+    lineHeight: 1.12,
+    letterSpacing: '-0.08em',
+    textAlign: 'center',
+    wordBreak: 'keep-all',
   },
 ]);
 
-export const highlightBadge = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  padding: '7px 11px',
-  borderRadius: vars.radius.round,
-  background: semanticVars.color.accentSurface,
-  color: semanticVars.color.accentPrimary,
-  fontSize: '0.78rem',
-  fontWeight: 800,
+export const freeButtonWrap = style({
+  width: '100%',
+  maxWidth: '256px',
 });
 
-export const highlightTitle = style({
-  display: 'block',
-  marginTop: '12px',
-  fontSize: '1.02rem',
-  lineHeight: 1.3,
-  letterSpacing: '-0.04em',
-  wordBreak: 'keep-all',
-});
-
-export const highlightBody = style({
-  display: 'block',
-  marginTop: '6px',
-  color: semanticVars.color.textSecondary,
+export const allPanel = style({
+  margin: '0 -24px -136px',
+  padding: '24px 24px 136px',
+  background: semanticVars.color.pageBackground,
 });

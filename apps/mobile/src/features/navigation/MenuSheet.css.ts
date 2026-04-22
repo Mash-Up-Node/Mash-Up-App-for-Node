@@ -1,12 +1,13 @@
 import { style } from '@vanilla-extract/css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
+import { subtitle1 } from '../../shared/styles/typography.css';
 
 export const backdrop = style({
   position: 'fixed',
   inset: 0,
   zIndex: 14,
-  background: 'rgba(34, 38, 49, 0.2)',
+  background: semanticVars.color.overlay,
 });
 
 export const sheet = style({
@@ -25,19 +26,21 @@ export const sheet = style({
   backdropFilter: 'blur(18px)',
 });
 
-export const action = style({
-  width: '100%',
-  padding: '14px 16px',
-  borderRadius: '16px',
-  textAlign: 'left',
-  fontWeight: 700,
-  selectors: {
-    '&:hover': {
-      background: 'rgba(242, 245, 252, 0.96)',
+export const action = style([
+  subtitle1,
+  {
+    width: '100%',
+    padding: '14px 16px',
+    borderRadius: '16px',
+    textAlign: 'left',
+    selectors: {
+      '&:hover': {
+        background: semanticVars.color.fieldSurface,
+      },
     },
   },
-});
+]);
 
 export const danger = style({
-  color: '#e0516d',
+  color: semanticVars.color.error,
 });

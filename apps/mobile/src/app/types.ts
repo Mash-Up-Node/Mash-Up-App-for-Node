@@ -23,11 +23,55 @@ export type CameraCapture = {
   source: CameraCaptureSource;
 };
 
-export type WeekHighlight = {
-  badge: string;
+export type SeminarBadgeTone = 'sky' | 'violet';
+
+export type WeeklyScheduleStatusTone = 'attend' | 'late' | 'absent' | 'inactive';
+
+export type WeeklyScheduleStep = {
+  stageLabel: string;
+  statusLabel: string;
+  timeLabel: string;
+  tone: WeeklyScheduleStatusTone;
+};
+
+export type WeeklySchedulePlaceholder = {
+  variant: 'preparing' | 'waiting';
   title: string;
-  time: string;
-  location: string;
+  subtitle: string;
+};
+
+export type WeeklyScheduleAttendancePanel = {
+  kind: 'attendance';
+  message: string;
+  steps: WeeklyScheduleStep[];
+};
+
+export type WeeklySchedulePlaceholderPanel = {
+  kind: 'placeholder';
+  placeholder: WeeklySchedulePlaceholder;
+};
+
+export type WeeklyScheduleNoticePanel = {
+  kind: 'notice';
+  title: string;
+  emptyLabel: string;
+};
+
+export type WeeklySchedulePanel =
+  | WeeklyScheduleAttendancePanel
+  | WeeklySchedulePlaceholderPanel
+  | WeeklyScheduleNoticePanel;
+
+export type WeeklyScheduleCard = {
+  id: string;
+  badgeLabel: string;
+  badgeTone: SeminarBadgeTone;
+  title: string;
+  dateLabel: string;
+  timeLabel: string;
+  locationLabel: string;
+  panel: WeeklySchedulePanel;
+  ctaLabel?: string;
 };
 
 export type ScheduleItem = {
@@ -37,6 +81,7 @@ export type ScheduleItem = {
   title: string;
   time: string;
   location: string;
+  highlighted?: boolean;
 };
 
 export type ScheduleGroup = {
@@ -64,7 +109,7 @@ export type ScheduleDetail = {
   timeLabel: string;
   location: string;
   address: string;
-  notice: string;
+  notice?: string;
   attendanceLabel: string;
   agenda: ScheduleAgendaGroup[];
 };

@@ -1,38 +1,39 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
+import { caption2 } from '../../shared/styles/typography.css';
 
 export const root = style({
   position: 'fixed',
-  right: '50%',
-  bottom: '18px',
+  left: '50%',
+  bottom: 0,
   zIndex: 20,
   display: 'grid',
   gridTemplateColumns: '1fr auto 1fr',
-  alignItems: 'end',
-  width: 'min(calc(100% - 24px), 406px)',
-  padding: '12px 22px calc(12px + env(safe-area-inset-bottom))',
-  borderRadius: '30px',
+  alignItems: 'center',
+  width: 'min(100%, 380px)',
+  padding: '12px 28px calc(12px + env(safe-area-inset-bottom))',
+  borderTop: `1px solid ${semanticVars.border.subtle}`,
   background: 'rgba(255, 255, 255, 0.98)',
-  boxShadow: '0 8px 28px rgba(112, 120, 155, 0.12)',
-  transform: 'translateX(50%)',
-  backdropFilter: 'blur(12px)',
+  boxShadow: '0 -8px 24px rgba(77, 83, 94, 0.06)',
+  transform: 'translateX(-50%)',
+  backdropFilter: 'blur(16px)',
   '@media': {
     'screen and (max-width: 480px)': {
-      width: 'calc(100% - 24px)',
+      width: '100%',
     },
   },
 });
 
-export const navItem = style({
-  display: 'grid',
-  justifyItems: 'center',
-  gap: '6px',
-  color: '#a6afbf',
-  fontSize: '0.82rem',
-  fontWeight: 700,
-  letterSpacing: '-0.03em',
-});
+export const navItem = style([
+  caption2,
+  {
+    display: 'grid',
+    justifyItems: 'center',
+    gap: '6px',
+    color: semanticVars.color.textMuted,
+  },
+]);
 
 export const navItemState = styleVariants({
   inactive: {},
@@ -44,11 +45,12 @@ export const navItemState = styleVariants({
 export const navFab = style({
   display: 'grid',
   placeItems: 'center',
-  width: '70px',
-  height: '70px',
-  margin: '-24px auto 0',
+  width: '64px',
+  height: '64px',
+  margin: '-30px auto 0',
   borderRadius: '50%',
-  background: 'linear-gradient(145deg, #7e4fff 0%, #5b31ee 100%)',
+  background: semanticVars.gradient.brandPrimary,
+  border: `4px solid ${semanticVars.color.shellBackground}`,
   color: semanticVars.color.textInverse,
   boxShadow: vars.shadow.fab,
 });

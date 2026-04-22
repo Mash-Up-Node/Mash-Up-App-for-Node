@@ -2,6 +2,7 @@ import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import {
+  type Accessor,
   Match,
   Show,
   Switch,
@@ -25,6 +26,7 @@ import {
   activityHistory,
   upcomingBirthdays,
   carrotRankingSnapshot,
+  defaultScheduleId,
   defaultProfile,
   mascotMissionGroups,
   mascotSnapshot,
@@ -67,8 +69,7 @@ async function copyText(value: string) {
 export function App() {
   const [screen, setScreen] = createSignal<Screen>('login');
   const [scheduleTab, setScheduleTab] = createSignal<ScheduleTab>('week');
-  const [selectedScheduleId, setSelectedScheduleId] =
-    createSignal<keyof typeof scheduleDetails>('ot');
+  const [selectedScheduleId, setSelectedScheduleId] = createSignal(defaultScheduleId);
   const [carrotTab, setCarrotTab] = createSignal<CarrotTab>('crew');
   const [mascotIntroOpen, setMascotIntroOpen] = createSignal(true);
   const [moreEntryScreen, setMoreEntryScreen] = createSignal<RootScreen>('seminar');
@@ -77,7 +78,7 @@ export function App() {
   const [nickname, setNickname] = createSignal(defaultProfile.nickname);
   const [platform, setPlatform] = createSignal(defaultProfile.platform);
   const [studyKey, setStudyKey] = createSignal(defaultProfile.studyKey);
-  let flashTimer: ReturnType<typeof window.setTimeout> | undefined;
+  let flashTimer: number | undefined;
 
   const currentScreen = createMemo<RootScreen>(() =>
     screen() === 'mypage' ? 'mypage' : 'seminar',
@@ -91,7 +92,9 @@ export function App() {
     activityHistory.reduce((sum, item) => sum + item.points, 0),
   );
   const selectedScheduleDetail = createMemo<ScheduleDetail>(
-    () => scheduleDetails[selectedScheduleId()] ?? scheduleDetails.ot,
+    () =>
+      scheduleDetails[selectedScheduleId()] ??
+      scheduleDetails[defaultScheduleId],
   );
 
   const navigate = (nextScreen: RootScreen) => {
@@ -172,8 +175,7 @@ export function App() {
       return;
     }
 
-    setSelectedScheduleId(scheduleId as keyof typeof scheduleDetails);
-    setScheduleTab('all');
+    setSelectedScheduleId(scheduleId);
     setScreen('schedule-detail');
   };
 
@@ -181,7 +183,6 @@ export function App() {
     switch (screen()) {
       case 'schedule-detail':
         setScreen('seminar');
-        setScheduleTab('all');
         return;
       case 'carrot':
       case 'birthday':
@@ -307,7 +308,7 @@ export function App() {
     <div class={styles.appRoot}>
       <div class={cx(styles.phoneShell, screen() === 'login' && styles.phoneShellLogin)}>
         <Show when={flash()}>
-          {(currentFlash) => (
+          {(currentFlash: Accessor<{ tone: FlashTone; text: string }>) => (
             <div
               class={cx(styles.flashToast, styles.flashTone[currentFlash().tone])}
               role="status"

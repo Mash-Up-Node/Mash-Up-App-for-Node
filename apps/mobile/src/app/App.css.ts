@@ -1,6 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 import { vars } from '../shared/styles/tokens.css';
 import { semanticVars } from '../shared/styles/semantic-tokens.css';
+import { body4 } from '../shared/styles/typography.css';
 
 export const appRoot = style({
   display: 'flex',
@@ -16,13 +17,10 @@ export const appRoot = style({
 
 export const phoneShell = style({
   position: 'relative',
-  width: 'min(100%, 430px)',
+  width: 'min(100%, 380px)',
   minHeight: '100vh',
-  overflow: 'hidden',
-  background: [
-    `linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 250, 253, 0.99))`,
-    semanticVars.color.shellBackground,
-  ].join(', '),
+  overflow: 'visible',
+  background: semanticVars.color.shellBackground,
   boxShadow: semanticVars.shadow.shell,
   selectors: {
     '&::before': {
@@ -33,8 +31,8 @@ export const phoneShell = style({
       height: '240px',
       pointerEvents: 'none',
       background: [
-        `radial-gradient(circle at 0% 0%, rgba(150, 119, 255, 0.08), transparent 34%)`,
-        `radial-gradient(circle at 100% 0%, rgba(82, 197, 255, 0.08), transparent 30%)`,
+        `radial-gradient(circle at 0% 0%, rgba(106, 54, 255, 0.08), transparent 34%)`,
+        `radial-gradient(circle at 100% 0%, rgba(49, 193, 255, 0.08), transparent 30%)`,
       ].join(', '),
     },
   },
@@ -48,28 +46,29 @@ export const phoneShell = style({
 
 export const phoneShellLogin = style({
   background: [
-    `linear-gradient(180deg, rgba(248, 244, 255, 0.98), rgba(245, 247, 252, 0.98))`,
+    `linear-gradient(180deg, rgba(245, 241, 255, 0.92), rgba(248, 247, 252, 0.96))`,
     semanticVars.color.shellBackground,
   ].join(', '),
 });
 
-export const flashToast = style({
-  position: 'fixed',
-  top: 'calc(18px + env(safe-area-inset-top))',
-  left: '50%',
-  zIndex: 34,
-  width: 'min(calc(100% - 36px), 394px)',
-  padding: '14px 18px',
-  border: `1px solid rgba(255, 255, 255, 0.8)`,
-  borderRadius: vars.radius.md,
-  color: semanticVars.color.textInverse,
-  fontSize: '0.94rem',
-  fontWeight: 700,
-  backdropFilter: 'blur(14px)',
-  boxShadow: semanticVars.shadow.toast,
-  transform: 'translateX(-50%)',
-  pointerEvents: 'none',
-});
+export const flashToast = style([
+  body4,
+  {
+    position: 'fixed',
+    top: 'calc(18px + env(safe-area-inset-top))',
+    left: '50%',
+    zIndex: 34,
+    width: 'min(calc(100% - 36px), 394px)',
+    padding: '14px 18px',
+    border: `1px solid rgba(255, 255, 255, 0.8)`,
+    borderRadius: vars.radius.md,
+    color: semanticVars.color.textInverse,
+    backdropFilter: 'blur(14px)',
+    boxShadow: semanticVars.shadow.toast,
+    transform: 'translateX(-50%)',
+    pointerEvents: 'none',
+  },
+]);
 
 export const flashTone = styleVariants({
   success: {

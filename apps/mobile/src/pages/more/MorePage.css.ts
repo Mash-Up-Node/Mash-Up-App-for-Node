@@ -17,15 +17,14 @@ export const list = style({
 export const item = style({
   display: 'grid',
   gridTemplateColumns: 'auto 1fr',
-  gap: '16px',
+  gap: '8px',
   alignItems: 'center',
   width: '100%',
   padding: '26px 24px',
   borderBottom: '1px solid rgba(229, 233, 244, 0.95)',
   textAlign: 'left',
-  fontSize: '0.98rem',
-  fontWeight: 800,
-  letterSpacing: '-0.04em',
+  fontSize: '1.6rem',
+  fontWeight: 600,
 });
 
 export const iconWrap = style({

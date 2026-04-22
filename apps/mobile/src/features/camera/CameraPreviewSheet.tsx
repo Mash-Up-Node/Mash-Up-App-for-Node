@@ -1,4 +1,4 @@
-import { Show } from 'solid-js';
+import { Show, type Accessor } from 'solid-js';
 import type { CameraCapture } from '../../app/types';
 import { Button } from '../../shared/ui/button/Button';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
@@ -15,7 +15,7 @@ type CameraPreviewSheetProps = {
 export function CameraPreviewSheet(props: CameraPreviewSheetProps) {
   return (
     <Show when={props.capture}>
-      {(capture) => (
+      {(capture: Accessor<CameraCapture>) => (
         <section class={styles.root} aria-label="카메라 결과 미리보기">
           <div class={styles.header}>
             <IconButton type="button" tone="subtle" size="camera" onClick={props.onClose} aria-label="이전 화면으로 돌아가기">
