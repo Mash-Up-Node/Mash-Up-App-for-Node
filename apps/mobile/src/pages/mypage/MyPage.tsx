@@ -1,96 +1,150 @@
-import { For } from 'solid-js';
-import { activityHistory } from '../../shared/mocks/demo-data';
+import { For, Show } from 'solid-js';
+import type { ActivityCardSnapshot, ActivityEntry, MyPageSnapshot } from '../../app/types';
 import { Button } from '../../shared/ui/button/Button';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
-import { icon24 } from '../../shared/ui/icon-styles.css';
-import { IconGear, StatusFace } from '../../shared/ui/icons';
-import { ActivityCardArt } from '../../shared/ui/illustrations';
-import { cx } from '../../shared/utils/cx';
+import { icon16, icon24 } from '../../shared/ui/icon-styles.css';
+import { IconCake, IconGear } from '../../shared/ui/icons';
+import { ActivityProfileCard } from './ActivityProfileCard';
+import { ActivityHistoryBadge, InlineLinkIcon } from './MyPageArt';
 import * as styles from './MyPage.css';
+import { cx } from '../../shared/utils/cx';
 
 type MyPageProps = {
+  snapshot: MyPageSnapshot;
   nickname: string;
-  platform: string;
-  score: number;
+  cards: ActivityCardSnapshot[];
+  activeCardIndex: number;
+  history: ActivityEntry[];
   onOpenSettings: () => void;
+  onOpenActivityCard: () => void;
+  onSelectActivityCard: (index: number) => void;
+  onEditIntro: () => void;
 };
 
 export function MyPage(props: MyPageProps) {
+  const activeCard = () => props.cards[props.activeCardIndex] ?? props.cards[0];
+  const intro = () => props.snapshot.intro;
+  const isIntroEmpty = () => !intro().bio && intro().chips.length === 0;
+
   return (
     <section class={styles.root}>
       <header class={styles.header}>
-        <div>
-          <h1 class={styles.profileTitle}>{props.nickname}</h1>
-        </div>
+        <h1 class={styles.profileTitle}>{props.nickname}</h1>
         <IconButton type="button" tone="plain" size="lg" aria-label="설정" onClick={props.onOpenSettings}>
           <IconGear class={icon24} />
         </IconButton>
       </header>
 
-      <section class={styles.introBlock}>
-        <div>
+      <section class={styles.introSection}>
+        <div class={styles.introHeader}>
           <h2 class={styles.sectionTitle}>내 소개</h2>
-          <p class={styles.introText}>아직 소개글이 없어요</p>
+          <Button
+            type="button"
+            tone="subtle"
+            size="compact"
+            fullWidth={false}
+            class={styles.editButton}
+            onClick={props.onEditIntro}
+          >
+            편집
+          </Button>
         </div>
-        <Button type="button" tone="subtle" size="compact" fullWidth={false}>
-          편집
-        </Button>
+
+        <Show
+          when={!isIntroEmpty()}
+          fallback={<p class={styles.introEmpty}>아직 소개글이 없어요</p>}
+        >
+          <div class={styles.introContent}>
+            <Show when={intro().birthLabel}>
+              <div class={styles.birthRow}>
+                <IconCake class={styles.inlineIcon} />
+                <span>{intro().birthLabel}</span>
+              </div>
+            </Show>
+            <Show when={intro().bio}>
+              <p class={styles.bio}>{intro().bio}</p>
+            </Show>
+            <div class={styles.chipList}>
+              <For each={intro().chips}>
+                {(chip) => (
+                  <span class={styles.chip}>
+                    <Show when={chip.icon === 'cake'}>
+                      <IconCake class={cx(styles.inlineIcon, icon16)} />
+                    </Show>
+                    <Show when={chip.icon === 'link'}>
+                      <InlineLinkIcon class={cx(styles.inlineIcon, icon16)} />
+                    </Show>
+                    <span>{chip.label}</span>
+                  </span>
+                )}
+              </For>
+            </div>
+          </div>
+        </Show>
       </section>
 
-      <section class={styles.scorePanel}>
-        <span class={styles.scoreLabel}>활동 점수</span>
-        <strong class={styles.scoreValue}>{props.score}점</strong>
+      <section class={styles.scoreSection}>
+        <h2 class={styles.sectionTitle}>활동 점수</h2>
+        <div class={styles.scorePanel}>
+          <span class={styles.scoreLabel}>활동 점수</span>
+          <strong class={styles.scoreValue}>{props.snapshot.score}점</strong>
+        </div>
       </section>
 
       <section class={styles.activitySection}>
         <h2 class={styles.sectionTitle}>활동 카드</h2>
-        <article class={styles.activityCard}>
-          <div class={styles.activityCardHead}>
-            <span>16기</span>
-            <span>활동 중</span>
-          </div>
+        <button
+          type="button"
+          class={styles.cardButton}
+          aria-label={`${activeCard().generationLabel} 활동 카드 보기`}
+          onClick={props.onOpenActivityCard}
+        >
+          <ActivityProfileCard card={activeCard()} nickname={props.nickname} compact />
+        </button>
 
-          <div class={styles.activityArt}>
-            <ActivityCardArt />
-          </div>
-
-          <strong class={styles.activityName}>{props.nickname}</strong>
-          <span class={styles.activityPlatform}>{props.platform}</span>
-        </article>
-
-        <div class={styles.activityIndicator} aria-hidden="true" />
+        <div class={styles.activityDots} aria-label="활동 카드 선택">
+          <For each={props.cards}>
+            {(_card, index) => (
+              <button
+                type="button"
+                class={cx(styles.dotButton, props.activeCardIndex === index() && styles.dotActive)}
+                aria-label={`활동 카드 ${index() + 1} 보기`}
+                onClick={() => props.onSelectActivityCard(index())}
+              />
+            )}
+          </For>
+        </div>
       </section>
 
       <section class={styles.historySection}>
         <h2 class={styles.sectionTitle}>활동 히스토리</h2>
-        <div class={styles.historyChip}>16기</div>
+        <div class={styles.generationChip}>{props.snapshot.historyGenerationLabel}</div>
 
         <div class={styles.historyList}>
-          <For each={activityHistory}>
-            {(entry) => (
-              <article class={styles.historyItem}>
-                <div class={cx(styles.historyIcon, styles.historyIconTone[entry.tone])}>
-                  <StatusFace tone={entry.tone} />
-                </div>
+          <For each={props.history}>
+            {(entry) => {
+              const deltaTone = () =>
+                entry.points > 0 ? 'positive' : entry.points < 0 ? 'negative' : 'neutral';
+              const deltaLabel = () => (entry.points > 0 ? `+${entry.points}점` : `${entry.points}점`);
 
-                <div class={styles.historyCopy}>
-                  <strong class={styles.historyTitle}>{entry.title}</strong>
-                  <p class={styles.historySubtitle}>{entry.subtitle}</p>
-                </div>
+              return (
+                <article class={styles.historyItem}>
+                  <ActivityHistoryBadge icon={entry.icon} class={styles.historyIcon} />
 
-                <div class={styles.historyPoints}>
-                  <strong
-                    class={cx(
-                      styles.historyPointsValue,
-                      styles.historyPointsTone[entry.points > 0 ? 'positive' : 'muted'],
-                    )}
-                  >
-                    {entry.points > 0 ? `+${entry.points}점` : `${entry.points}점`}
-                  </strong>
-                  <span class={styles.historyPointsTotal}>{entry.total}</span>
-                </div>
-              </article>
-            )}
+                  <div class={styles.historyContent}>
+                    <strong class={styles.historyTitle}>{entry.title}</strong>
+                    <span class={styles.historySubtitle}>{entry.subtitle}</span>
+                  </div>
+
+                  <div class={styles.historyScore}>
+                    <strong class={cx(styles.historyDelta, styles.historyDeltaTone[deltaTone()])}>
+                      {deltaLabel()}
+                    </strong>
+                    <span class={styles.historyTotal}>{entry.total}</span>
+                  </div>
+                </article>
+              );
+            }}
           </For>
         </div>
       </section>

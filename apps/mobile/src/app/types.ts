@@ -2,6 +2,8 @@ export type Screen =
   | 'login'
   | 'seminar'
   | 'mypage'
+  | 'mypage-card'
+  | 'mypage-card-edit'
   | 'more'
   | 'carrot'
   | 'schedule-detail'
@@ -116,12 +118,74 @@ export type ScheduleDetail = {
 
 export type ActivityTone = 'miss' | 'attend' | 'bonus';
 
+export type ActivityHistoryIcon =
+  | 'attend'
+  | 'absent'
+  | 'late'
+  | 'crown'
+  | 'crown-muted'
+  | 'medal-gold'
+  | 'medal-purple'
+  | 'staff'
+  | 'devil'
+  | 'ruler'
+  | 'star-book'
+  | 'rocket-success'
+  | 'rocket-fail';
+
 export type ActivityEntry = {
   title: string;
   subtitle: string;
   points: number;
   total: string;
   tone: ActivityTone;
+  icon: ActivityHistoryIcon;
+};
+
+export type ProfileChip = {
+  label: string;
+  icon?: 'cake' | 'link';
+};
+
+export type ProfileIntro = {
+  birthLabel?: string;
+  bio?: string;
+  chips: ProfileChip[];
+};
+
+export type ActivityCardTheme = 'violet' | 'crimson' | 'gold' | 'teal' | 'green' | 'blue';
+
+export type ActivityCardArtVariant =
+  | 'sunglasses'
+  | 'apple'
+  | 'creature'
+  | 'leaf-cap'
+  | 'frog-hat'
+  | 'goggle';
+
+export type ActivityCardSnapshot = {
+  id: string;
+  generationLabel: string;
+  statusLabel: string;
+  theme: ActivityCardTheme;
+  artVariant: ActivityCardArtVariant;
+  chips: string[];
+};
+
+export type ActivityCardDraft = {
+  generationLabel: string;
+  platformLabel: string;
+  projectTeamLabel: string | null;
+  roleLabel: string | null;
+};
+
+export type MyPageSnapshot = {
+  nickname: string;
+  intro: ProfileIntro;
+  score: number;
+  historyGenerationLabel: string;
+  activityCards: ActivityCardSnapshot[];
+  editableCard: ActivityCardDraft;
 };
 
 export type MoreMenuKey = 'birthday' | 'mascot' | 'carrot' | 'notifications' | 'settings';

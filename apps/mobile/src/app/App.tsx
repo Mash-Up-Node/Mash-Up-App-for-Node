@@ -19,6 +19,8 @@ import { LoginPage } from '../pages/login/LoginPage';
 import { MascotMissionPage } from '../pages/mascot/MascotMissionPage';
 import { MascotPage } from '../pages/mascot/MascotPage';
 import { MorePage } from '../pages/more/MorePage';
+import { ActivityCardEditPage } from '../pages/mypage/ActivityCardEditPage';
+import { ActivityCardPreviewPage } from '../pages/mypage/ActivityCardPreviewPage';
 import { MyPage } from '../pages/mypage/MyPage';
 import { ScheduleDetailPage } from '../pages/seminar/ScheduleDetailPage';
 import { SeminarPage } from '../pages/seminar/SeminarPage';
@@ -30,6 +32,7 @@ import {
   defaultProfile,
   mascotMissionGroups,
   mascotSnapshot,
+  myPageSnapshot,
   moreMenuItems,
   scheduleDetails,
 } from '../shared/mocks/demo-data';
@@ -45,10 +48,18 @@ import type {
   ScheduleDetail,
   ScheduleTab,
   Screen,
+  ActivityCardDraft,
+  ActivityCardSnapshot,
 } from './types';
 import * as styles from './App.css';
 
 const CAMERA_HISTORY_KEY = '__mashupCameraPreview';
+const CARD_EDIT_OPTIONS: Record<keyof ActivityCardDraft, Array<string | null>> = {
+  generationLabel: ['12기', '13기'],
+  platformLabel: ['Product Designer', 'Web'],
+  projectTeamLabel: [null, 'Branding Team'],
+  roleLabel: [null, 'Branding Team 부팀장'],
+};
 
 async function copyText(value: string) {
   if (navigator.clipboard?.writeText) {
@@ -78,6 +89,10 @@ export function App() {
   const [nickname, setNickname] = createSignal(defaultProfile.nickname);
   const [platform, setPlatform] = createSignal(defaultProfile.platform);
   const [studyKey, setStudyKey] = createSignal(defaultProfile.studyKey);
+  const [activityCardIndex, setActivityCardIndex] = createSignal(0);
+  const [activityCardDraft, setActivityCardDraft] = createSignal<ActivityCardDraft>(
+    myPageSnapshot.editableCard,
+  );
   let flashTimer: number | undefined;
 
   const currentScreen = createMemo<RootScreen>(() =>
@@ -87,14 +102,51 @@ export function App() {
     () => screen() === 'seminar' || screen() === 'mypage',
   );
   const displayName = createMemo(() => nickname().trim() || defaultProfile.nickname);
-  const displayPlatform = createMemo(() => platform().trim() || defaultProfile.platform);
-  const activityScore = createMemo(() =>
-    activityHistory.reduce((sum, item) => sum + item.points, 0),
-  );
   const selectedScheduleDetail = createMemo<ScheduleDetail>(
     () =>
       scheduleDetails[selectedScheduleId()] ??
       scheduleDetails[defaultScheduleId],
+  );
+  const activityCards = createMemo<ActivityCardSnapshot[]>(() => {
+    const draft = activityCardDraft();
+
+    return myPageSnapshot.activityCards.map((card, index) => {
+      const chips = card.chips.map((chip) => {
+        if (chip === 'Platform' || chip === 'Product Design') {
+          return draft.platformLabel;
+        }
+        if (chip === 'Project Team') {
+          return draft.projectTeamLabel ?? 'Project Team';
+        }
+        if (chip === 'Role') {
+          return draft.roleLabel ?? 'Role';
+        }
+
+        return chip;
+      });
+
+      if (index === 0) {
+        return {
+          ...card,
+          generationLabel: draft.generationLabel,
+          chips: [draft.platformLabel, draft.projectTeamLabel, draft.roleLabel].filter(
+            (value): value is string => Boolean(value),
+          ),
+        };
+      }
+
+      return {
+        ...card,
+        generationLabel: draft.generationLabel,
+        chips,
+      };
+    });
+  });
+  const activeActivityCard = createMemo<ActivityCardSnapshot>(
+    () => activityCards()[activityCardIndex()] ?? activityCards()[0],
+  );
+  const canSaveActivityCard = createMemo(
+    () => Boolean(activityCardDraft().projectTeamLabel && activityCardDraft().roleLabel),
   );
 
   const navigate = (nextScreen: RootScreen) => {
@@ -179,10 +231,52 @@ export function App() {
     setScreen('schedule-detail');
   };
 
+  const openActivityCardPreview = () => {
+    setScreen('mypage-card');
+  };
+
+  const openActivityCardEdit = () => {
+    setScreen('mypage-card-edit');
+  };
+
+  const cycleActivityCardField = (field: keyof ActivityCardDraft) => {
+    const options = CARD_EDIT_OPTIONS[field];
+    const current = activityCardDraft()[field];
+    const nextIndex = (options.findIndex((option) => option === current) + 1) % options.length;
+
+    setActivityCardDraft((draft) => ({
+      ...draft,
+      [field]: options[nextIndex],
+    }));
+  };
+
+  const saveActivityCard = () => {
+    if (!canSaveActivityCard()) {
+      return;
+    }
+
+    setScreen('mypage-card');
+    showFlash('success', '저장 완료!');
+  };
+
+  const downloadActivityCard = () => {
+    showFlash('info', '다운로드 기능은 다음 단계에서 이어서 연결할게요.');
+  };
+
+  const editIntro = () => {
+    showFlash('info', '소개 편집은 다음 단계에서 이어서 연결할게요.');
+  };
+
   const backFromSubPage = () => {
     switch (screen()) {
       case 'schedule-detail':
         setScreen('seminar');
+        return;
+      case 'mypage-card':
+        setScreen('mypage');
+        return;
+      case 'mypage-card-edit':
+        setScreen('mypage-card');
         return;
       case 'carrot':
       case 'birthday':
@@ -331,10 +425,33 @@ export function App() {
                 </Match>
                 <Match when={screen() === 'mypage'}>
                   <MyPage
+                    snapshot={myPageSnapshot}
                     nickname={displayName()}
-                    platform={displayPlatform()}
-                    score={activityScore()}
+                    cards={activityCards()}
+                    activeCardIndex={activityCardIndex()}
+                    history={activityHistory}
                     onOpenSettings={() => openMore('mypage')}
+                    onOpenActivityCard={openActivityCardPreview}
+                    onSelectActivityCard={setActivityCardIndex}
+                    onEditIntro={editIntro}
+                  />
+                </Match>
+                <Match when={screen() === 'mypage-card'}>
+                  <ActivityCardPreviewPage
+                    card={activeActivityCard()}
+                    nickname={displayName()}
+                    onBack={backFromSubPage}
+                    onDownload={downloadActivityCard}
+                    onEdit={openActivityCardEdit}
+                  />
+                </Match>
+                <Match when={screen() === 'mypage-card-edit'}>
+                  <ActivityCardEditPage
+                    draft={activityCardDraft()}
+                    canSave={canSaveActivityCard()}
+                    onBack={backFromSubPage}
+                    onCycleField={cycleActivityCardField}
+                    onSave={saveActivityCard}
                   />
                 </Match>
                 <Match when={screen() === 'schedule-detail'}>

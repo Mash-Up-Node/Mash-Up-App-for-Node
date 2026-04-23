@@ -62,6 +62,30 @@ test('opens the mascot flow and mission page', async ({ page }) => {
   await expect(page.getByText('튀길 수 있는 팝콘이 79알 있어요!')).toBeVisible();
 });
 
+test('opens and edits the mypage activity card flow', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: '마이페이지' }).click();
+
+  await expect(page.getByText('활동 카드')).toBeVisible();
+  await page.getByRole('button', { name: '13기 활동 카드 보기' }).click();
+
+  await expect(page.getByRole('heading', { name: '활동 카드' })).toBeVisible();
+  await page.getByRole('button', { name: '편집' }).click();
+
+  await expect(page.getByRole('heading', { name: '활동 카드' })).toBeVisible();
+  await page.getByRole('button', { name: /프로젝트 팀/ }).click();
+  await page.getByRole('button', { name: /스태프/ }).click();
+
+  await expect(page.getByRole('heading', { name: '활동 카드 편집' })).toBeVisible();
+  await page.getByRole('button', { name: '저장' }).click();
+
+  await expect(page.getByText('저장 완료!')).toBeVisible();
+  await expect(page.getByText('Branding Team', { exact: true })).toBeVisible();
+  await expect(page.getByText('Branding Team 부팀장')).toBeVisible();
+});
+
 test('opens a schedule detail from the all schedule list', async ({ page }) => {
   await page.goto('/');
 

@@ -1,210 +1,269 @@
 import { style, styleVariants } from '@vanilla-extract/css';
+import {
+  body1,
+  body4,
+  body5,
+  header1,
+  header2,
+  subtitle2,
+  title3,
+} from '../../shared/styles/typography.css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
-import { screen, pageHeader } from '../../shared/ui/layout/PageLayout.css';
+import { pageHeader, screen } from '../../shared/ui/layout/PageLayout.css';
 
 export const root = style([screen]);
-
 export const header = style([pageHeader]);
 
-export const profileTitle = style({
-  margin: 0,
-  fontSize: 'clamp(2.35rem, 8.8vw, 3.3rem)',
-  lineHeight: 1.04,
-  letterSpacing: '-0.075em',
-  wordBreak: 'keep-all',
-  overflowWrap: 'break-word',
+export const profileTitle = style([
+  header1,
+  {
+    margin: 0,
+    color: semanticVars.color.textPrimary,
+  },
+]);
+
+export const section = style({
+  paddingBottom: '2rem',
+  borderBottom: `0.1rem solid ${semanticVars.border.subtle}`,
 });
 
-export const introBlock = style({
+export const introSection = style([
+  section,
+  {
+    marginTop: '2.8rem',
+  },
+]);
+
+export const sectionTitle = style([
+  title3,
+  {
+    margin: 0,
+    color: semanticVars.color.textPrimary,
+  },
+]);
+
+export const introHeader = style({
   display: 'flex',
   alignItems: 'flex-start',
   justifyContent: 'space-between',
-  gap: '20px',
-  marginTop: '34px',
-  paddingBottom: '22px',
-  borderBottom: `1px solid ${semanticVars.border.subtle}`,
+  gap: '1.6rem',
 });
 
-export const sectionTitle = style({
-  margin: 0,
-  fontSize: '1.65rem',
-  letterSpacing: '-0.06em',
-  wordBreak: 'keep-all',
+export const editButton = style({
+  minWidth: '5.6rem',
+  marginTop: '-0.2rem',
 });
 
-export const introText = style({
-  margin: '12px 0 0',
-  color: '#c0c7d6',
-  fontSize: '1rem',
-  letterSpacing: '-0.04em',
+export const introEmpty = style([
+  body1,
+  {
+    margin: '1.2rem 0 0',
+    color: semanticVars.color.textMuted,
+  },
+]);
+
+export const introContent = style({
+  marginTop: '1.2rem',
 });
+
+export const birthRow = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '0.6rem',
+  color: semanticVars.color.textSecondary,
+});
+
+export const inlineIcon = style({
+  width: '1.4rem',
+  height: '1.4rem',
+  color: vars.color.brand300,
+  flexShrink: 0,
+});
+
+export const bio = style([
+  body4,
+  {
+    margin: '0.4rem 0 0',
+    color: semanticVars.color.textPrimary,
+  },
+]);
+
+export const chipList = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '0.8rem',
+  marginTop: '1.2rem',
+});
+
+export const chip = style([
+  body5,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.6rem',
+    minHeight: '3.2rem',
+    padding: '0.6rem 1.2rem',
+    borderRadius: vars.radius.round,
+    border: `0.1rem solid ${vars.color.gray300}`,
+    color: semanticVars.color.textSecondary,
+    background: vars.color.white,
+  },
+]);
+
+export const scoreSection = style([
+  section,
+  {
+    marginTop: '2rem',
+  },
+]);
 
 export const scorePanel = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  marginTop: '28px',
-  padding: '28px 18px',
-  borderRadius: vars.radius.xl,
-  background: 'rgba(242, 246, 255, 0.9)',
+  marginTop: '2rem',
+  padding: '2rem 1.6rem',
+  borderRadius: '1.6rem',
+  background: 'rgba(239, 244, 255, 0.96)',
 });
 
-export const scoreLabel = style({
-  color: '#51596b',
-  fontSize: '1rem',
-  fontWeight: 800,
+export const scoreLabel = style([
+  body4,
+  {
+    color: semanticVars.color.textPrimary,
+  },
+]);
+
+export const scoreValue = style([
+  header2,
+  {
+    color: semanticVars.color.accentPrimary,
+  },
+]);
+
+export const activitySection = style([
+  section,
+  {
+    marginTop: '2rem',
+  },
+]);
+
+export const cardButton = style({
+  width: '100%',
+  marginTop: '1.6rem',
+  background: 'transparent',
+  border: 0,
+  padding: 0,
+  textAlign: 'left',
 });
 
-export const scoreValue = style({
-  color: semanticVars.color.accentPrimary,
-  fontSize: '1.95rem',
-  letterSpacing: '-0.06em',
-});
-
-export const activitySection = style({
-  marginTop: '30px',
-});
-
-export const activityCard = style({
-  marginTop: '18px',
-  padding: '20px 18px 22px',
-  borderRadius: '34px',
-  background: 'linear-gradient(180deg, #ffd45d 0%, #ffcc4d 100%)',
-  color: semanticVars.color.textInverse,
-  boxShadow: '0 14px 30px rgba(255, 201, 84, 0.16)',
-});
-
-export const activityCardHead = style({
+export const activityDots = style({
   display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  fontWeight: 800,
+  justifyContent: 'center',
+  gap: '0.8rem',
+  marginTop: '1.4rem',
 });
 
-export const activityArt = style({
-  display: 'grid',
-  placeItems: 'center',
-});
-
-export const activityName = style({
-  display: 'block',
-  marginTop: '2px',
-  fontSize: '1.6rem',
-  textAlign: 'center',
-  letterSpacing: '-0.07em',
-  wordBreak: 'keep-all',
-});
-
-export const activityPlatform = style({
-  display: 'block',
-  width: 'fit-content',
-  margin: '12px auto 0',
-  padding: '10px 18px',
-  borderRadius: vars.radius.round,
-  background: 'rgba(249, 180, 0, 0.36)',
-  fontSize: '0.94rem',
-  fontWeight: 700,
-});
-
-export const activityIndicator = style({
-  width: '12px',
-  height: '12px',
-  margin: '20px auto 0',
+export const dotButton = style({
+  width: '0.8rem',
+  height: '0.8rem',
   borderRadius: '50%',
-  background: '#454d63',
+  border: 0,
+  padding: 0,
+  background: vars.color.gray200,
+});
+
+export const dotActive = style({
+  background: vars.color.gray700,
 });
 
 export const historySection = style({
-  marginTop: '28px',
+  marginTop: '2rem',
 });
 
-export const historyChip = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  minWidth: '64px',
-  marginTop: '16px',
-  padding: '10px 14px',
-  borderRadius: vars.radius.sm,
-  background: 'rgba(255, 255, 255, 0.82)',
-  color: '#8f98ab',
-  fontSize: '0.94rem',
-  fontWeight: 800,
-});
+export const generationChip = style([
+  body4,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: '3.2rem',
+    marginTop: '1.6rem',
+    padding: '0.4rem 0.8rem',
+    borderRadius: '0.8rem',
+    background: vars.color.white,
+    color: semanticVars.color.textMuted,
+  },
+]);
 
 export const historyList = style({
   display: 'grid',
-  gap: '18px',
-  marginTop: '18px',
+  gap: '1.8rem',
+  marginTop: '1.8rem',
 });
 
 export const historyItem = style({
   display: 'grid',
-  gridTemplateColumns: '88px 1fr auto',
-  gap: '16px',
+  gridTemplateColumns: '4.8rem 1fr auto',
+  gap: '1.4rem',
   alignItems: 'center',
 });
 
 export const historyIcon = style({
-  display: 'grid',
-  placeItems: 'center',
-  width: '76px',
-  height: '76px',
-  borderRadius: vars.radius.lg,
+  width: '4.8rem',
+  height: '4.8rem',
 });
 
-export const historyIconTone = styleVariants({
-  miss: {
-    background: 'rgba(255, 103, 129, 0.12)',
+export const historyContent = style({
+  minWidth: 0,
+});
+
+export const historyTitle = style([
+  subtitle2,
+  {
+    display: 'block',
+    color: semanticVars.color.textPrimary,
   },
-  attend: {
-    background: 'rgba(46, 209, 163, 0.14)',
+]);
+
+export const historySubtitle = style([
+  body5,
+  {
+    display: 'block',
+    marginTop: '0.4rem',
+    color: semanticVars.color.textTertiary,
   },
-  bonus: {
-    background: 'rgba(94, 182, 255, 0.14)',
-  },
-});
+]);
 
-export const historyCopy = style({});
-
-export const historyTitle = style({
-  display: 'block',
-  margin: 0,
-  fontSize: '1rem',
-  letterSpacing: '-0.05em',
-  wordBreak: 'keep-all',
-});
-
-export const historySubtitle = style({
-  margin: '6px 0 0',
-  color: semanticVars.color.textTertiary,
-  fontSize: '0.9rem',
-});
-
-export const historyPoints = style({
+export const historyScore = style({
   textAlign: 'right',
 });
 
-export const historyPointsValue = style({
-  display: 'block',
-  margin: 0,
-  fontSize: '0.98rem',
-  letterSpacing: '-0.05em',
-});
+export const historyDelta = style([
+  subtitle2,
+  {
+    display: 'block',
+  },
+]);
 
-export const historyPointsTone = styleVariants({
+export const historyDeltaTone = styleVariants({
   positive: {
     color: semanticVars.color.positive,
   },
-  muted: {
-    color: '#a4acbc',
+  negative: {
+    color: semanticVars.color.error,
+  },
+  neutral: {
+    color: semanticVars.color.textSecondary,
   },
 });
 
-export const historyPointsTotal = style({
-  display: 'block',
-  marginTop: '8px',
-  color: semanticVars.color.textTertiary,
-  fontSize: '0.9rem',
-});
+export const historyTotal = style([
+  body5,
+  {
+    display: 'block',
+    marginTop: '0.4rem',
+    color: semanticVars.color.textTertiary,
+  },
+]);
