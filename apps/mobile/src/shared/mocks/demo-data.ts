@@ -1,11 +1,18 @@
 import type {
   ActivityEntry,
+  ActivityCardSnapshot,
+  AttendanceCheckpoint,
+  AttendanceOverviewSnapshot,
+  AttendanceOverviewStatus,
+  AttendancePlatformDetail,
+  AttendancePlatformId,
   MyPageSnapshot,
   BirthdayPerson,
   CarrotRankingSnapshot,
   MascotMissionGroup,
   MascotSnapshot,
   MoreMenuItem,
+  ProfileIntro,
   ScheduleDetail,
   ScheduleGroup,
   WeeklyScheduleCard,
@@ -832,5 +839,335 @@ export const myPageSnapshot: MyPageSnapshot = {
     platformLabel: 'Product Designer',
     projectTeamLabel: null,
     roleLabel: null,
+  },
+};
+
+const attendancePlatformBases: Array<{
+  id: AttendancePlatformId;
+  name: string;
+  memberCount: number;
+  summaryTotal: number;
+  mascotVariant: ActivityCardSnapshot['artVariant'];
+}> = [
+  {
+    id: 'product-design',
+    name: 'Product Design',
+    memberCount: 20,
+    summaryTotal: 19,
+    mascotVariant: 'sunglasses',
+  },
+  {
+    id: 'android',
+    name: 'Android',
+    memberCount: 20,
+    summaryTotal: 19,
+    mascotVariant: 'frog-hat',
+  },
+  {
+    id: 'ios',
+    name: 'iOS',
+    memberCount: 20,
+    summaryTotal: 19,
+    mascotVariant: 'apple',
+  },
+  {
+    id: 'web',
+    name: 'Web',
+    memberCount: 20,
+    summaryTotal: 19,
+    mascotVariant: 'goggle',
+  },
+  {
+    id: 'spring',
+    name: 'Spring',
+    memberCount: 20,
+    summaryTotal: 19,
+    mascotVariant: 'leaf-cap',
+  },
+  {
+    id: 'node',
+    name: 'Node',
+    memberCount: 20,
+    summaryTotal: 19,
+    mascotVariant: 'creature',
+  },
+];
+
+function createAttendanceOverview(
+  scheduleId: string,
+  status: AttendanceOverviewStatus,
+  notice: string,
+): AttendanceOverviewSnapshot {
+  const platforms = attendancePlatformBases.map((platform) => ({
+    ...platform,
+    metrics:
+      status === 'complete'
+        ? [
+            { label: '출석', value: '12', tone: 'positive' as const },
+            { label: '지각', value: '1', tone: 'warning' as const },
+            { label: '불참', value: '1', tone: 'negative' as const },
+          ]
+        : [
+            {
+              label: '출석/전체',
+              value: status === 'processing' ? '12/19' : '0/19',
+              tone: status === 'processing' ? ('positive' as const) : ('muted' as const),
+            },
+          ],
+  }));
+
+  return {
+    scheduleId,
+    status,
+    notice,
+    platforms,
+  };
+}
+
+const introEmpty: ProfileIntro = {
+  chips: [],
+};
+
+function createAttendanceProfile(
+  nickname: string,
+  card: ActivityCardSnapshot,
+  intro: ProfileIntro,
+) {
+  return {
+    nickname,
+    score: myPageSnapshot.score,
+    intro,
+    card,
+  };
+}
+
+function checkpoint(
+  key: string,
+  primaryLabel: string,
+  secondaryLabel: string,
+  tone: AttendanceCheckpoint['tone'],
+): AttendanceCheckpoint {
+  return {
+    key,
+    primaryLabel,
+    secondaryLabel,
+    tone,
+  };
+}
+
+const attendanceMembersInactive = [
+  {
+    id: 'ga',
+    name: '가길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], myPageSnapshot.intro),
+  },
+  {
+    id: 'na',
+    name: '나길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], introEmpty),
+  },
+  {
+    id: 'da',
+    name: '다길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('박매송', myPageSnapshot.activityCards[1], introEmpty),
+  },
+  {
+    id: 'ra',
+    name: '라길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('part-3', '3부', '-', 'inactive'),
+      checkpoint('part-4', '4부', '-', 'inactive'),
+      checkpoint('final', '최종', '-', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('이매송', myPageSnapshot.activityCards[2], introEmpty),
+  },
+  {
+    id: 'ma',
+    name: '마길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('part-3', '3부', '-', 'inactive'),
+      checkpoint('part-4', '4부', '-', 'inactive'),
+      checkpoint('part-5', '5부', '-', 'inactive'),
+      checkpoint('final', '최종', '-', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('정매송', myPageSnapshot.activityCards[3], introEmpty),
+  },
+  {
+    id: 'sa',
+    name: '사길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('최매송', myPageSnapshot.activityCards[4], introEmpty),
+  },
+  {
+    id: 'ah',
+    name: '아길동',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('오매송', myPageSnapshot.activityCards[5], introEmpty),
+  },
+];
+
+const attendanceMembersActive = [
+  {
+    id: 'ga',
+    name: '가길동',
+    checkpoints: [
+      checkpoint('part-1', '출석', '13:30', 'attend'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], myPageSnapshot.intro),
+  },
+  {
+    id: 'na',
+    name: '나길동',
+    checkpoints: [
+      checkpoint('part-1', '지각', '13:45', 'late'),
+      checkpoint('part-2', '출석', '14:00', 'attend'),
+      checkpoint('final', '최종', '', 'final-warning'),
+    ],
+    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], introEmpty),
+  },
+  {
+    id: 'da',
+    name: '다길동',
+    checkpoints: [
+      checkpoint('part-1', '결석', '-', 'absent'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('final', '최종', '', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('박매송', myPageSnapshot.activityCards[1], introEmpty),
+  },
+  {
+    id: 'na-2',
+    name: '나기둥',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('part-3', '3부', '-', 'inactive'),
+      checkpoint('part-4', '4부', '-', 'inactive'),
+      checkpoint('final', '최종', '-', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('이매송', myPageSnapshot.activityCards[2], introEmpty),
+  },
+  {
+    id: 'na-3',
+    name: '나길두',
+    checkpoints: [
+      checkpoint('part-1', '1부', '-', 'inactive'),
+      checkpoint('part-2', '2부', '-', 'inactive'),
+      checkpoint('part-3', '3부', '-', 'inactive'),
+      checkpoint('part-4', '4부', '-', 'inactive'),
+      checkpoint('part-5', '5부', '-', 'inactive'),
+      checkpoint('final', '최종', '-', 'final'),
+    ],
+    sheetProfile: createAttendanceProfile('정매송', myPageSnapshot.activityCards[3], introEmpty),
+  },
+];
+
+function createAttendanceDetail(
+  platformId: AttendancePlatformId,
+  members: typeof attendanceMembersActive,
+): AttendancePlatformDetail {
+  const platform = attendancePlatformBases.find((item) => item.id === platformId) ?? attendancePlatformBases[0];
+
+  return {
+    platformId,
+    platformName: platform.name,
+    memberCountLabel: `${platform.memberCount}명`,
+    members,
+  };
+}
+
+export const attendanceOverviewByScheduleId: Record<string, AttendanceOverviewSnapshot> = {
+  'regular-seminar': createAttendanceOverview('regular-seminar', 'complete', '출석체크가 완료되었어요'),
+  'product-design-seminar': createAttendanceOverview(
+    'product-design-seminar',
+    'processing',
+    '중간 집계 중이에요',
+  ),
+  'product-design-seminar-followup': createAttendanceOverview(
+    'product-design-seminar-followup',
+    'live',
+    '출석체크가 실시간으로 진행되고 있어요',
+  ),
+  'design-team-first-seminar': createAttendanceOverview(
+    'design-team-first-seminar',
+    'before',
+    '아직 일정 시작 전이에요.',
+  ),
+  'product-design-seminar-offline': createAttendanceOverview(
+    'product-design-seminar-offline',
+    'before',
+    '아직 일정 시작 전이에요.',
+  ),
+  hackathon: createAttendanceOverview('hackathon', 'live', '출석체크가 실시간으로 진행되고 있어요'),
+};
+
+export const attendancePlatformDetails: Record<
+  AttendancePlatformId,
+  Partial<Record<AttendanceOverviewStatus, AttendancePlatformDetail>>
+> = {
+  'product-design': {
+    before: createAttendanceDetail('product-design', attendanceMembersInactive),
+    processing: createAttendanceDetail('product-design', attendanceMembersInactive),
+    live: createAttendanceDetail('product-design', attendanceMembersActive),
+    complete: createAttendanceDetail('product-design', attendanceMembersActive),
+  },
+  android: {
+    before: createAttendanceDetail('android', attendanceMembersInactive),
+    processing: createAttendanceDetail('android', attendanceMembersInactive),
+    live: createAttendanceDetail('android', attendanceMembersActive),
+    complete: createAttendanceDetail('android', attendanceMembersActive),
+  },
+  ios: {
+    before: createAttendanceDetail('ios', attendanceMembersInactive),
+    processing: createAttendanceDetail('ios', attendanceMembersInactive),
+    live: createAttendanceDetail('ios', attendanceMembersActive),
+    complete: createAttendanceDetail('ios', attendanceMembersActive),
+  },
+  web: {
+    before: createAttendanceDetail('web', attendanceMembersInactive),
+    processing: createAttendanceDetail('web', attendanceMembersInactive),
+    live: createAttendanceDetail('web', attendanceMembersActive),
+    complete: createAttendanceDetail('web', attendanceMembersActive),
+  },
+  spring: {
+    before: createAttendanceDetail('spring', attendanceMembersInactive),
+    processing: createAttendanceDetail('spring', attendanceMembersInactive),
+    live: createAttendanceDetail('spring', attendanceMembersActive),
+    complete: createAttendanceDetail('spring', attendanceMembersActive),
+  },
+  node: {
+    before: createAttendanceDetail('node', attendanceMembersInactive),
+    processing: createAttendanceDetail('node', attendanceMembersInactive),
+    live: createAttendanceDetail('node', attendanceMembersActive),
+    complete: createAttendanceDetail('node', attendanceMembersActive),
   },
 };

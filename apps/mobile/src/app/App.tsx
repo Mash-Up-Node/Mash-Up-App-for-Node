@@ -13,6 +13,8 @@ import {
 } from 'solid-js';
 import { CameraPreviewSheet } from '../features/camera/CameraPreviewSheet';
 import { BottomNav } from '../features/navigation/BottomNav';
+import { AttendanceOverviewPage } from '../pages/attendance/AttendanceOverviewPage';
+import { AttendancePlatformPage } from '../pages/attendance/AttendancePlatformPage';
 import { BirthdayPage } from '../pages/birthday/BirthdayPage';
 import { CarrotPage } from '../pages/carrot/CarrotPage';
 import { LoginPage } from '../pages/login/LoginPage';
@@ -26,6 +28,8 @@ import { ScheduleDetailPage } from '../pages/seminar/ScheduleDetailPage';
 import { SeminarPage } from '../pages/seminar/SeminarPage';
 import {
   activityHistory,
+  attendanceOverviewByScheduleId,
+  attendancePlatformDetails,
   upcomingBirthdays,
   carrotRankingSnapshot,
   defaultScheduleId,
@@ -40,6 +44,7 @@ import { openNativeCamera, restoreCameraCapture } from '../shared/native/camera'
 import { scheduleMascotFeedingReminder } from '../shared/native/notifications';
 import { cx } from '../shared/utils/cx';
 import type {
+  AttendancePlatformId,
   CameraCapture,
   CarrotTab,
   FlashTone,
@@ -81,6 +86,8 @@ export function App() {
   const [screen, setScreen] = createSignal<Screen>('login');
   const [scheduleTab, setScheduleTab] = createSignal<ScheduleTab>('week');
   const [selectedScheduleId, setSelectedScheduleId] = createSignal(defaultScheduleId);
+  const [selectedAttendancePlatformId, setSelectedAttendancePlatformId] =
+    createSignal<AttendancePlatformId>('android');
   const [carrotTab, setCarrotTab] = createSignal<CarrotTab>('crew');
   const [mascotIntroOpen, setMascotIntroOpen] = createSignal(true);
   const [moreEntryScreen, setMoreEntryScreen] = createSignal<RootScreen>('seminar');
@@ -107,6 +114,21 @@ export function App() {
       scheduleDetails[selectedScheduleId()] ??
       scheduleDetails[defaultScheduleId],
   );
+  const selectedAttendanceOverview = createMemo(
+    () =>
+      attendanceOverviewByScheduleId[selectedScheduleId()] ??
+      attendanceOverviewByScheduleId[defaultScheduleId],
+  );
+  const selectedAttendancePlatformDetail = createMemo(() => {
+    const platformDetails = attendancePlatformDetails[selectedAttendancePlatformId()];
+
+    return (
+      platformDetails[selectedAttendanceOverview().status] ??
+      platformDetails.live ??
+      platformDetails.before ??
+      attendancePlatformDetails.android.complete!
+    );
+  });
   const activityCards = createMemo<ActivityCardSnapshot[]>(() => {
     const draft = activityCardDraft();
 
@@ -151,6 +173,10 @@ export function App() {
 
   const navigate = (nextScreen: RootScreen) => {
     setScreen(nextScreen);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
 
   const showFlash = (tone: FlashTone, text: string) => {
@@ -229,6 +255,7 @@ export function App() {
 
     setSelectedScheduleId(scheduleId);
     setScreen('schedule-detail');
+    scrollToTop();
   };
 
   const openActivityCardPreview = () => {
@@ -271,6 +298,12 @@ export function App() {
     switch (screen()) {
       case 'schedule-detail':
         setScreen('seminar');
+        return;
+      case 'attendance-overview':
+        setScreen('schedule-detail');
+        return;
+      case 'attendance-platform':
+        setScreen('attendance-overview');
         return;
       case 'mypage-card':
         setScreen('mypage');
@@ -324,7 +357,15 @@ export function App() {
   };
 
   const openAttendance = () => {
-    showFlash('info', '출석 현황 페이지는 다음 단계에서 이어서 구현할게요.');
+    setSelectedAttendancePlatformId('android');
+    setScreen('attendance-overview');
+    scrollToTop();
+  };
+
+  const openAttendancePlatform = (platformId: AttendancePlatformId) => {
+    setSelectedAttendancePlatformId(platformId);
+    setScreen('attendance-platform');
+    scrollToTop();
   };
 
   const confirmMascotIntro = () => {
@@ -460,6 +501,19 @@ export function App() {
                     onBack={backFromSubPage}
                     onCopyAddress={copyAddress}
                     onOpenAttendance={openAttendance}
+                  />
+                </Match>
+                <Match when={screen() === 'attendance-overview'}>
+                  <AttendanceOverviewPage
+                    snapshot={selectedAttendanceOverview()}
+                    onBack={backFromSubPage}
+                    onOpenPlatform={openAttendancePlatform}
+                  />
+                </Match>
+                <Match when={screen() === 'attendance-platform'}>
+                  <AttendancePlatformPage
+                    detail={selectedAttendancePlatformDetail()}
+                    onBack={backFromSubPage}
                   />
                 </Match>
                 <Match when={screen() === 'more'}>

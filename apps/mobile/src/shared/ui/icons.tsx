@@ -240,6 +240,24 @@ export function IconQuestion(props: IconProps) {
   );
 }
 
+export function IconMegaphone(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
+      <path
+        d="M5 10.8v2.5c0 .5.4.9.9.9H8l1.2 4.1c.2.7.8 1.1 1.5 1.1h.7c.5 0 .9-.4.9-.9V14l6.5 2.6c1 .4 2-.3 2-1.4V8.8c0-1.1-1.1-1.8-2-1.4L12.3 10V6.3c0-.5-.4-.9-.9-.9h-.7c-.7 0-1.3.4-1.5 1.1L8 10H5.9c-.5 0-.9.4-.9.8Z"
+        fill="currentColor"
+      />
+      <path
+        d="M18.3 8.3c1.2.8 1.9 2.1 1.9 3.7s-.7 3-1.9 3.7"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </svg>
+  );
+}
+
 export function IconChevronDown(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">

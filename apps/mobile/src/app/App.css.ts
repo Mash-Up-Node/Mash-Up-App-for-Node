@@ -58,7 +58,7 @@ export const flashToast = style([
     top: 'calc(18px + env(safe-area-inset-top))',
     left: '50%',
     zIndex: 34,
-    width: 'min(calc(100% - 36px), 394px)',
+    width: 'min(calc(100% - 36px), 344px)',
     padding: '14px 18px',
     border: `1px solid rgba(255, 255, 255, 0.8)`,
     borderRadius: vars.radius.md,

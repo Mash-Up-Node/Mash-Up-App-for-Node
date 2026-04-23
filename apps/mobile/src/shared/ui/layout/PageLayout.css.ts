@@ -42,6 +42,7 @@ export const centeredSubPageHeader = style({
 export const subPageTitle = style([
   subtitle2,
   {
+    margin: 0,
     fontSize: '1.7rem',
     textAlign: 'center',
   },

@@ -4,6 +4,8 @@ export type Screen =
   | 'mypage'
   | 'mypage-card'
   | 'mypage-card-edit'
+  | 'attendance-overview'
+  | 'attendance-platform'
   | 'more'
   | 'carrot'
   | 'schedule-detail'
@@ -114,6 +116,76 @@ export type ScheduleDetail = {
   notice?: string;
   attendanceLabel: string;
   agenda: ScheduleAgendaGroup[];
+};
+
+export type AttendanceOverviewStatus = 'before' | 'live' | 'processing' | 'complete';
+
+export type AttendanceMetricTone = 'positive' | 'warning' | 'negative' | 'muted';
+
+export type AttendancePlatformId =
+  | 'product-design'
+  | 'android'
+  | 'ios'
+  | 'web'
+  | 'spring'
+  | 'node';
+
+export type AttendanceOverviewMetric = {
+  label: string;
+  value: string;
+  tone: AttendanceMetricTone;
+};
+
+export type AttendancePlatformSummary = {
+  id: AttendancePlatformId;
+  name: string;
+  memberCount: number;
+  summaryTotal: number;
+  mascotVariant: ActivityCardArtVariant;
+  metrics: AttendanceOverviewMetric[];
+};
+
+export type AttendanceOverviewSnapshot = {
+  scheduleId: string;
+  status: AttendanceOverviewStatus;
+  notice: string;
+  platforms: AttendancePlatformSummary[];
+};
+
+export type AttendanceCheckpointTone =
+  | 'attend'
+  | 'late'
+  | 'absent'
+  | 'inactive'
+  | 'final'
+  | 'final-warning';
+
+export type AttendanceCheckpoint = {
+  key: string;
+  primaryLabel: string;
+  secondaryLabel: string;
+  tone: AttendanceCheckpointTone;
+};
+
+export type AttendanceMemberSheetProfile = {
+  nickname: string;
+  score: number;
+  intro: ProfileIntro;
+  card: ActivityCardSnapshot;
+};
+
+export type AttendanceMemberRecord = {
+  id: string;
+  name: string;
+  checkpoints: AttendanceCheckpoint[];
+  sheetProfile: AttendanceMemberSheetProfile;
+};
+
+export type AttendancePlatformDetail = {
+  platformId: AttendancePlatformId;
+  platformName: string;
+  memberCountLabel: string;
+  members: AttendanceMemberRecord[];
 };
 
 export type ActivityTone = 'miss' | 'attend' | 'bonus';

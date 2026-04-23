@@ -117,3 +117,25 @@ test('returns to the weekly tab after opening a weekly schedule detail', async (
   await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
   await expect(page.getByText('2024년 5월')).toHaveCount(0);
 });
+
+test('opens platform attendance overview and member summary sheet', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: /1차 정기 세미나 - \(OT\)/ }).click();
+
+  await expect(page.getByText('상세 스케줄')).toBeVisible();
+  await page.getByRole('button', { name: '플랫폼 출석현황 보러가기' }).click();
+
+  await expect(page.getByRole('heading', { name: '플랫폼별 출석현황' })).toBeVisible();
+  await expect(page.getByText('출석체크가 완료되었어요')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Android 출석현황 보기' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Android(20명)' })).toBeVisible();
+  await page.getByRole('button', { name: '가길동 출석 정보 보기' }).click();
+
+  await expect(page.getByText('활동 점수')).toBeVisible();
+  await expect(page.getByText('307.5점')).toBeVisible();
+  await expect(page.getByText('소개')).toBeVisible();
+});
