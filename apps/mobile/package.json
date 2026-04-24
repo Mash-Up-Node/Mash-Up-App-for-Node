@@ -9,6 +9,7 @@
     "@capacitor/core": "^8.3.0",
     "@capacitor/local-notifications": "^8.0.2",
     "@fontsource/pretendard": "^5.2.5",
+    "ky": "^2.0.2",
     "solid-js": "^1.9.12"
   },
   "scripts": {

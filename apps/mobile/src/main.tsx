@@ -12,4 +12,18 @@ if (!root) {
   throw new Error('Root element not found');
 }
 
-render(() => <App />, root);
+async function enableMocking() {
+  if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_MSW === 'false') {
+    return;
+  }
+
+  const { worker } = await import('./mocks/browser');
+
+  return worker.start({
+    onUnhandledRequest: 'bypass',
+  });
+}
+
+void enableMocking().then(() => {
+  render(() => <App />, root);
+});

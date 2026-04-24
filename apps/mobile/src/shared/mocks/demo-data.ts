@@ -6,11 +6,9 @@ import type {
   AttendanceOverviewStatus,
   AttendancePlatformDetail,
   AttendancePlatformId,
-  MyPageSnapshot,
   BirthdayPerson,
   CarrotRankingSnapshot,
-  MascotMissionGroup,
-  MascotSnapshot,
+  MyPageSnapshot,
   MoreMenuItem,
   ProfileIntro,
   ScheduleDetail,
@@ -20,229 +18,230 @@ import type {
 
 export const defaultScheduleId = 'regular-seminar';
 
-export const weeklyScheduleVariants: Record<string, WeeklyScheduleCard | null> = {
-  free: null,
-  attending: {
-    id: 'regular-seminar',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '1차 정기 세미나 - (OT)',
-    dateLabel: '3월 27일',
-    timeLabel: '오후 3:00 - 오전 7:00',
-    locationLabel: '중각 문화마을',
-    panel: {
-      kind: 'attendance',
-      message: '홍길동님의 현재 출석현황이에요',
-      steps: [
-        {
-          stageLabel: '1부',
-          statusLabel: '출석',
-          timeLabel: '오후 3:32',
-          tone: 'attend',
-        },
-        {
-          stageLabel: '2부',
-          statusLabel: '출석',
-          timeLabel: '오후 3:32',
-          tone: 'attend',
-        },
-        {
-          stageLabel: '최종',
-          statusLabel: '출석 완료!',
-          timeLabel: '',
-          tone: 'attend',
-        },
-      ],
+export const weeklyScheduleVariants: Record<string, WeeklyScheduleCard | null> =
+  {
+    free: null,
+    attending: {
+      id: 'regular-seminar',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '1차 정기 세미나 - (OT)',
+      dateLabel: '3월 27일',
+      timeLabel: '오후 3:00 - 오전 7:00',
+      locationLabel: '중각 문화마을',
+      panel: {
+        kind: 'attendance',
+        message: '홍길동님의 현재 출석현황이에요',
+        steps: [
+          {
+            stageLabel: '1부',
+            statusLabel: '출석',
+            timeLabel: '오후 3:32',
+            tone: 'attend',
+          },
+          {
+            stageLabel: '2부',
+            statusLabel: '출석',
+            timeLabel: '오후 3:32',
+            tone: 'attend',
+          },
+          {
+            stageLabel: '최종',
+            statusLabel: '출석 완료!',
+            timeLabel: '',
+            tone: 'attend',
+          },
+        ],
+      },
+      ctaLabel: '상세 스케줄 보러가기',
     },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-  waiting: {
-    id: 'regular-seminar',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '1차 정기 세미나 - (OT)',
-    dateLabel: '3월 27일',
-    timeLabel: '오후 3:00 - 오전 7:00',
-    locationLabel: '중각 문화마을',
-    panel: {
-      kind: 'placeholder',
-      placeholder: {
-        variant: 'waiting',
-        title: '홍길동님의',
-        subtitle: '출석을 기다리고 있어요!',
+    waiting: {
+      id: 'regular-seminar',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '1차 정기 세미나 - (OT)',
+      dateLabel: '3월 27일',
+      timeLabel: '오후 3:00 - 오전 7:00',
+      locationLabel: '중각 문화마을',
+      panel: {
+        kind: 'placeholder',
+        placeholder: {
+          variant: 'waiting',
+          title: '홍길동님의',
+          subtitle: '출석을 기다리고 있어요!',
+        },
+      },
+      ctaLabel: '상세 스케줄 보러가기',
+    },
+    preparing: {
+      id: 'regular-seminar',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '1차 정기 세미나 - (OT)',
+      dateLabel: '3월 27일',
+      timeLabel: '-',
+      locationLabel: '-',
+      panel: {
+        kind: 'placeholder',
+        placeholder: {
+          variant: 'preparing',
+          title: '열심히 일정을 준비하고 있어요',
+          subtitle: '조금만 기다려 주세요!',
+        },
+      },
+      ctaLabel: '상세 스케줄 보러가기',
+    },
+    late: {
+      id: 'regular-seminar',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '1차 정기 세미나 - (OT)',
+      dateLabel: '3월 27일',
+      timeLabel: '오후 3:00 - 오전 7:00',
+      locationLabel: '중각 문화마을',
+      panel: {
+        kind: 'attendance',
+        message: '홍길동님의 현재 출석현황이에요',
+        steps: [
+          {
+            stageLabel: '1부',
+            statusLabel: '지각',
+            timeLabel: '오후 3:32',
+            tone: 'late',
+          },
+          {
+            stageLabel: '2부',
+            statusLabel: '출석',
+            timeLabel: '오후 4:32',
+            tone: 'attend',
+          },
+          {
+            stageLabel: '최종',
+            statusLabel: '지각이에요..',
+            timeLabel: '',
+            tone: 'late',
+          },
+        ],
+      },
+      ctaLabel: '상세 스케줄 보러가기',
+    },
+    absent: {
+      id: 'regular-seminar',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '1차 정기 세미나 - (OT)',
+      dateLabel: '3월 27일',
+      timeLabel: '오후 3:00 - 오전 7:00',
+      locationLabel: '중각 문화마을',
+      panel: {
+        kind: 'attendance',
+        message: '홍길동님의 현재 출석현황이에요',
+        steps: [
+          {
+            stageLabel: '1부',
+            statusLabel: '결석',
+            timeLabel: '오후 3:32',
+            tone: 'absent',
+          },
+          {
+            stageLabel: '2부',
+            statusLabel: '결석',
+            timeLabel: '오후 3:32',
+            tone: 'absent',
+          },
+          {
+            stageLabel: '최종',
+            statusLabel: '결석이에요..',
+            timeLabel: '',
+            tone: 'absent',
+          },
+        ],
+      },
+      ctaLabel: '상세 스케줄 보러가기',
+    },
+    partial: {
+      id: 'regular-seminar',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '1차 정기 세미나 - (OT)',
+      dateLabel: '3월 27일',
+      timeLabel: '오후 3:00 - 오전 7:00',
+      locationLabel: '중각 문화마을',
+      panel: {
+        kind: 'attendance',
+        message: '홍길동님의 현재 출석현황이에요',
+        steps: [
+          {
+            stageLabel: '1부',
+            statusLabel: '출석',
+            timeLabel: '오후 3:32',
+            tone: 'attend',
+          },
+          {
+            stageLabel: '2부',
+            statusLabel: '-',
+            timeLabel: '-',
+            tone: 'inactive',
+          },
+          {
+            stageLabel: '최종',
+            statusLabel: '-',
+            timeLabel: '-',
+            tone: 'inactive',
+          },
+        ],
+      },
+      ctaLabel: '상세 스케줄 보러가기',
+    },
+    designNotice: {
+      id: 'design-team-first-seminar',
+      badgeLabel: 'Design',
+      badgeTone: 'violet',
+      title: '프디팀 1차 세미나',
+      dateLabel: '3월 27일',
+      timeLabel: '-',
+      locationLabel: '-',
+      panel: {
+        kind: 'notice',
+        title: '공지',
+        emptyLabel: '공지 없어요!',
       },
     },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-  preparing: {
-    id: 'regular-seminar',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '1차 정기 세미나 - (OT)',
-    dateLabel: '3월 27일',
-    timeLabel: '-',
-    locationLabel: '-',
-    panel: {
-      kind: 'placeholder',
-      placeholder: {
-        variant: 'preparing',
-        title: '열심히 일정을 준비하고 있어요',
-        subtitle: '조금만 기다려 주세요!',
+    hackathon: {
+      id: 'hackathon',
+      badgeLabel: 'Semina',
+      badgeTone: 'sky',
+      title: '해커톤',
+      dateLabel: '3월 27일 ~ 3월 28일',
+      timeLabel: '오후 3:00 - 오전 7:00',
+      locationLabel: '중각 문화마을',
+      panel: {
+        kind: 'attendance',
+        message: '홍길동님의 현재 출석현황이에요',
+        steps: [
+          {
+            stageLabel: '1부',
+            statusLabel: '출석',
+            timeLabel: '오후 3:32',
+            tone: 'attend',
+          },
+          {
+            stageLabel: '2부',
+            statusLabel: '출석',
+            timeLabel: '오후 3:32',
+            tone: 'attend',
+          },
+          {
+            stageLabel: '최종',
+            statusLabel: '출석 완료!',
+            timeLabel: '',
+            tone: 'attend',
+          },
+        ],
       },
+      ctaLabel: '상세 스케줄 보러가기',
     },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-  late: {
-    id: 'regular-seminar',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '1차 정기 세미나 - (OT)',
-    dateLabel: '3월 27일',
-    timeLabel: '오후 3:00 - 오전 7:00',
-    locationLabel: '중각 문화마을',
-    panel: {
-      kind: 'attendance',
-      message: '홍길동님의 현재 출석현황이에요',
-      steps: [
-        {
-          stageLabel: '1부',
-          statusLabel: '지각',
-          timeLabel: '오후 3:32',
-          tone: 'late',
-        },
-        {
-          stageLabel: '2부',
-          statusLabel: '출석',
-          timeLabel: '오후 4:32',
-          tone: 'attend',
-        },
-        {
-          stageLabel: '최종',
-          statusLabel: '지각이에요..',
-          timeLabel: '',
-          tone: 'late',
-        },
-      ],
-    },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-  absent: {
-    id: 'regular-seminar',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '1차 정기 세미나 - (OT)',
-    dateLabel: '3월 27일',
-    timeLabel: '오후 3:00 - 오전 7:00',
-    locationLabel: '중각 문화마을',
-    panel: {
-      kind: 'attendance',
-      message: '홍길동님의 현재 출석현황이에요',
-      steps: [
-        {
-          stageLabel: '1부',
-          statusLabel: '결석',
-          timeLabel: '오후 3:32',
-          tone: 'absent',
-        },
-        {
-          stageLabel: '2부',
-          statusLabel: '결석',
-          timeLabel: '오후 3:32',
-          tone: 'absent',
-        },
-        {
-          stageLabel: '최종',
-          statusLabel: '결석이에요..',
-          timeLabel: '',
-          tone: 'absent',
-        },
-      ],
-    },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-  partial: {
-    id: 'regular-seminar',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '1차 정기 세미나 - (OT)',
-    dateLabel: '3월 27일',
-    timeLabel: '오후 3:00 - 오전 7:00',
-    locationLabel: '중각 문화마을',
-    panel: {
-      kind: 'attendance',
-      message: '홍길동님의 현재 출석현황이에요',
-      steps: [
-        {
-          stageLabel: '1부',
-          statusLabel: '출석',
-          timeLabel: '오후 3:32',
-          tone: 'attend',
-        },
-        {
-          stageLabel: '2부',
-          statusLabel: '-',
-          timeLabel: '-',
-          tone: 'inactive',
-        },
-        {
-          stageLabel: '최종',
-          statusLabel: '-',
-          timeLabel: '-',
-          tone: 'inactive',
-        },
-      ],
-    },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-  designNotice: {
-    id: 'design-team-first-seminar',
-    badgeLabel: 'Design',
-    badgeTone: 'violet',
-    title: '프디팀 1차 세미나',
-    dateLabel: '3월 27일',
-    timeLabel: '-',
-    locationLabel: '-',
-    panel: {
-      kind: 'notice',
-      title: '공지',
-      emptyLabel: '공지 없어요!',
-    },
-  },
-  hackathon: {
-    id: 'hackathon',
-    badgeLabel: 'Semina',
-    badgeTone: 'sky',
-    title: '해커톤',
-    dateLabel: '3월 27일 ~ 3월 28일',
-    timeLabel: '오후 3:00 - 오전 7:00',
-    locationLabel: '중각 문화마을',
-    panel: {
-      kind: 'attendance',
-      message: '홍길동님의 현재 출석현황이에요',
-      steps: [
-        {
-          stageLabel: '1부',
-          statusLabel: '출석',
-          timeLabel: '오후 3:32',
-          tone: 'attend',
-        },
-        {
-          stageLabel: '2부',
-          statusLabel: '출석',
-          timeLabel: '오후 3:32',
-          tone: 'attend',
-        },
-        {
-          stageLabel: '최종',
-          statusLabel: '출석 완료!',
-          timeLabel: '',
-          tone: 'attend',
-        },
-      ],
-    },
-    ctaLabel: '상세 스케줄 보러가기',
-  },
-};
+  };
 
 export const weeklySchedule = weeklyScheduleVariants.attending;
 
@@ -679,88 +678,6 @@ export const birthdayPreviewPeople: BirthdayPerson[] = [
   },
 ];
 
-export const mascotSnapshot: MascotSnapshot = {
-  daysGrown: 44,
-  platformLabel: 'Node',
-  level: 3,
-  levelLabel: '유치원 매숑',
-  pointsLeft: 427,
-  popcornOwned: 2,
-  visitRewards: [
-    {
-      title: '출석',
-      valueLabel: '완료',
-      done: true,
-    },
-    {
-      title: '1개',
-      valueLabel: '팝콘',
-      done: false,
-    },
-    {
-      title: '1개',
-      valueLabel: '팝콘',
-      done: false,
-    },
-    {
-      title: '1개',
-      valueLabel: '팝콘',
-      done: false,
-    },
-  ],
-};
-
-export const mascotMissionGroups: MascotMissionGroup[] = [
-  {
-    title: '매일 미션',
-    subtitle: '매일 미션은 매일 밤 12시에 다시 시작돼요',
-    missions: [
-      {
-        title: '매숑이 4번 출석하기',
-        rewardLabel: '팝콘 2알',
-        progress: 0.24,
-        icon: 'attendance',
-      },
-      {
-        title: '내 플랫폼 전부 출석하기',
-        rewardLabel: '팝콘 2알',
-        progress: 0.24,
-        icon: 'fire',
-      },
-    ],
-  },
-  {
-    title: '개인 미션',
-    subtitle: '',
-    missions: [
-      {
-        title: '내 당근 40번 흔들기',
-        rewardLabel: '팝콘 2알',
-        progress: 0.18,
-        icon: 'carrot',
-      },
-      {
-        title: '매숑이 팝콘 8알 주기',
-        rewardLabel: '팝콘 3알',
-        progress: 0.74,
-        icon: 'popcorn',
-      },
-    ],
-  },
-  {
-    title: '팀 미션',
-    subtitle: '',
-    missions: [
-      {
-        title: '내 플랫폼 당근 15000번 흔들기',
-        rewardLabel: '팝콘 40알',
-        progress: 0.58,
-        icon: 'carrot',
-      },
-    ],
-  },
-];
-
 export const defaultProfile = {
   nickname: '김매송',
   platform: 'Product Designer',
@@ -911,7 +828,10 @@ function createAttendanceOverview(
             {
               label: '출석/전체',
               value: status === 'processing' ? '12/19' : '0/19',
-              tone: status === 'processing' ? ('positive' as const) : ('muted' as const),
+              tone:
+                status === 'processing'
+                  ? ('positive' as const)
+                  : ('muted' as const),
             },
           ],
   }));
@@ -964,7 +884,11 @@ const attendanceMembersInactive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], myPageSnapshot.intro),
+    sheetProfile: createAttendanceProfile(
+      '김매송',
+      myPageSnapshot.activityCards[0],
+      myPageSnapshot.intro,
+    ),
   },
   {
     id: 'na',
@@ -974,7 +898,11 @@ const attendanceMembersInactive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '김매송',
+      myPageSnapshot.activityCards[0],
+      introEmpty,
+    ),
   },
   {
     id: 'da',
@@ -984,7 +912,11 @@ const attendanceMembersInactive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('박매송', myPageSnapshot.activityCards[1], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '박매송',
+      myPageSnapshot.activityCards[1],
+      introEmpty,
+    ),
   },
   {
     id: 'ra',
@@ -996,7 +928,11 @@ const attendanceMembersInactive = [
       checkpoint('part-4', '4부', '-', 'inactive'),
       checkpoint('final', '최종', '-', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('이매송', myPageSnapshot.activityCards[2], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '이매송',
+      myPageSnapshot.activityCards[2],
+      introEmpty,
+    ),
   },
   {
     id: 'ma',
@@ -1009,7 +945,11 @@ const attendanceMembersInactive = [
       checkpoint('part-5', '5부', '-', 'inactive'),
       checkpoint('final', '최종', '-', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('정매송', myPageSnapshot.activityCards[3], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '정매송',
+      myPageSnapshot.activityCards[3],
+      introEmpty,
+    ),
   },
   {
     id: 'sa',
@@ -1019,7 +959,11 @@ const attendanceMembersInactive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('최매송', myPageSnapshot.activityCards[4], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '최매송',
+      myPageSnapshot.activityCards[4],
+      introEmpty,
+    ),
   },
   {
     id: 'ah',
@@ -1029,7 +973,11 @@ const attendanceMembersInactive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('오매송', myPageSnapshot.activityCards[5], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '오매송',
+      myPageSnapshot.activityCards[5],
+      introEmpty,
+    ),
   },
 ];
 
@@ -1042,7 +990,11 @@ const attendanceMembersActive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], myPageSnapshot.intro),
+    sheetProfile: createAttendanceProfile(
+      '김매송',
+      myPageSnapshot.activityCards[0],
+      myPageSnapshot.intro,
+    ),
   },
   {
     id: 'na',
@@ -1052,7 +1004,11 @@ const attendanceMembersActive = [
       checkpoint('part-2', '출석', '14:00', 'attend'),
       checkpoint('final', '최종', '', 'final-warning'),
     ],
-    sheetProfile: createAttendanceProfile('김매송', myPageSnapshot.activityCards[0], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '김매송',
+      myPageSnapshot.activityCards[0],
+      introEmpty,
+    ),
   },
   {
     id: 'da',
@@ -1062,7 +1018,11 @@ const attendanceMembersActive = [
       checkpoint('part-2', '2부', '-', 'inactive'),
       checkpoint('final', '최종', '', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('박매송', myPageSnapshot.activityCards[1], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '박매송',
+      myPageSnapshot.activityCards[1],
+      introEmpty,
+    ),
   },
   {
     id: 'na-2',
@@ -1074,7 +1034,11 @@ const attendanceMembersActive = [
       checkpoint('part-4', '4부', '-', 'inactive'),
       checkpoint('final', '최종', '-', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('이매송', myPageSnapshot.activityCards[2], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '이매송',
+      myPageSnapshot.activityCards[2],
+      introEmpty,
+    ),
   },
   {
     id: 'na-3',
@@ -1087,7 +1051,11 @@ const attendanceMembersActive = [
       checkpoint('part-5', '5부', '-', 'inactive'),
       checkpoint('final', '최종', '-', 'final'),
     ],
-    sheetProfile: createAttendanceProfile('정매송', myPageSnapshot.activityCards[3], introEmpty),
+    sheetProfile: createAttendanceProfile(
+      '정매송',
+      myPageSnapshot.activityCards[3],
+      introEmpty,
+    ),
   },
 ];
 
@@ -1095,7 +1063,9 @@ function createAttendanceDetail(
   platformId: AttendancePlatformId,
   members: typeof attendanceMembersActive,
 ): AttendancePlatformDetail {
-  const platform = attendancePlatformBases.find((item) => item.id === platformId) ?? attendancePlatformBases[0];
+  const platform =
+    attendancePlatformBases.find((item) => item.id === platformId) ??
+    attendancePlatformBases[0];
 
   return {
     platformId,
@@ -1105,8 +1075,15 @@ function createAttendanceDetail(
   };
 }
 
-export const attendanceOverviewByScheduleId: Record<string, AttendanceOverviewSnapshot> = {
-  'regular-seminar': createAttendanceOverview('regular-seminar', 'complete', '출석체크가 완료되었어요'),
+export const attendanceOverviewByScheduleId: Record<
+  string,
+  AttendanceOverviewSnapshot
+> = {
+  'regular-seminar': createAttendanceOverview(
+    'regular-seminar',
+    'complete',
+    '출석체크가 완료되었어요',
+  ),
   'product-design-seminar': createAttendanceOverview(
     'product-design-seminar',
     'processing',
@@ -1127,7 +1104,11 @@ export const attendanceOverviewByScheduleId: Record<string, AttendanceOverviewSn
     'before',
     '아직 일정 시작 전이에요.',
   ),
-  hackathon: createAttendanceOverview('hackathon', 'live', '출석체크가 실시간으로 진행되고 있어요'),
+  hackathon: createAttendanceOverview(
+    'hackathon',
+    'live',
+    '출석체크가 실시간으로 진행되고 있어요',
+  ),
 };
 
 export const attendancePlatformDetails: Record<
@@ -1136,7 +1117,10 @@ export const attendancePlatformDetails: Record<
 > = {
   'product-design': {
     before: createAttendanceDetail('product-design', attendanceMembersInactive),
-    processing: createAttendanceDetail('product-design', attendanceMembersInactive),
+    processing: createAttendanceDetail(
+      'product-design',
+      attendanceMembersInactive,
+    ),
     live: createAttendanceDetail('product-design', attendanceMembersActive),
     complete: createAttendanceDetail('product-design', attendanceMembersActive),
   },
