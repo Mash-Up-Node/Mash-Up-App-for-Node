@@ -55,8 +55,8 @@ export async function scheduleMascotFeedingReminder(): Promise<NativeActionFeedb
       notifications: [
         {
           id,
-          title: '매숑이가 밥을 기다리고 있어요',
-          body: '지금 앱을 다시 열고 매숑이 상태를 확인해 보세요.',
+          title: '지금 매숑이가 배고파요',
+          body: '매숑에게 팝콘을 주고 성장을 도와주세요!',
           schedule: { at: new Date(Date.now() + 1_200) },
           channelId: Capacitor.getPlatform() === 'android' ? REMINDER_CHANNEL_ID : undefined,
         },

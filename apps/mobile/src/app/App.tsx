@@ -12,14 +12,13 @@ import {
   onMount,
 } from 'solid-js';
 import { CameraPreviewSheet } from '../features/camera/CameraPreviewSheet';
+import { MascotFeature } from '../features/mascot/MascotFeature';
 import { BottomNav } from '../features/navigation/BottomNav';
 import { AttendanceOverviewPage } from '../pages/attendance/AttendanceOverviewPage';
 import { AttendancePlatformPage } from '../pages/attendance/AttendancePlatformPage';
 import { BirthdayPage } from '../pages/birthday/BirthdayPage';
 import { CarrotPage } from '../pages/carrot/CarrotPage';
 import { LoginPage } from '../pages/login/LoginPage';
-import { MascotMissionPage } from '../pages/mascot/MascotMissionPage';
-import { MascotPage } from '../pages/mascot/MascotPage';
 import { MorePage } from '../pages/more/MorePage';
 import { ActivityCardEditPage } from '../pages/mypage/ActivityCardEditPage';
 import { ActivityCardPreviewPage } from '../pages/mypage/ActivityCardPreviewPage';
@@ -34,13 +33,14 @@ import {
   carrotRankingSnapshot,
   defaultScheduleId,
   defaultProfile,
-  mascotMissionGroups,
-  mascotSnapshot,
   myPageSnapshot,
   moreMenuItems,
   scheduleDetails,
 } from '../shared/mocks/demo-data';
-import { openNativeCamera, restoreCameraCapture } from '../shared/native/camera';
+import {
+  openNativeCamera,
+  restoreCameraCapture,
+} from '../shared/native/camera';
 import { scheduleMascotFeedingReminder } from '../shared/native/notifications';
 import { cx } from '../shared/utils/cx';
 import type {
@@ -59,7 +59,10 @@ import type {
 import * as styles from './App.css';
 
 const CAMERA_HISTORY_KEY = '__mashupCameraPreview';
-const CARD_EDIT_OPTIONS: Record<keyof ActivityCardDraft, Array<string | null>> = {
+const CARD_EDIT_OPTIONS: Record<
+  keyof ActivityCardDraft,
+  Array<string | null>
+> = {
   generationLabel: ['12기', '13기'],
   platformLabel: ['Product Designer', 'Web'],
   projectTeamLabel: [null, 'Branding Team'],
@@ -85,21 +88,31 @@ async function copyText(value: string) {
 export function App() {
   const [screen, setScreen] = createSignal<Screen>('login');
   const [scheduleTab, setScheduleTab] = createSignal<ScheduleTab>('week');
-  const [selectedScheduleId, setSelectedScheduleId] = createSignal(defaultScheduleId);
+  const [selectedScheduleId, setSelectedScheduleId] =
+    createSignal(defaultScheduleId);
   const [selectedAttendancePlatformId, setSelectedAttendancePlatformId] =
     createSignal<AttendancePlatformId>('android');
   const [carrotTab, setCarrotTab] = createSignal<CarrotTab>('crew');
-  const [mascotIntroOpen, setMascotIntroOpen] = createSignal(true);
-  const [moreEntryScreen, setMoreEntryScreen] = createSignal<RootScreen>('seminar');
-  const [flash, setFlash] = createSignal<{ tone: FlashTone; text: string } | null>(null);
-  const [cameraCapture, setCameraCapture] = createSignal<CameraCapture | null>(null);
+  const [mascotAttendanceEntryKey, setMascotAttendanceEntryKey] =
+    createSignal(0);
+  const [moreEntryScreen, setMoreEntryScreen] =
+    createSignal<RootScreen>('seminar');
+  const [carrotEntryScreen, setCarrotEntryScreen] = createSignal<
+    'more' | 'mascot-mission'
+  >('more');
+  const [flash, setFlash] = createSignal<{
+    tone: FlashTone;
+    text: string;
+  } | null>(null);
+  const [cameraCapture, setCameraCapture] = createSignal<CameraCapture | null>(
+    null,
+  );
   const [nickname, setNickname] = createSignal(defaultProfile.nickname);
   const [platform, setPlatform] = createSignal(defaultProfile.platform);
   const [studyKey, setStudyKey] = createSignal(defaultProfile.studyKey);
   const [activityCardIndex, setActivityCardIndex] = createSignal(0);
-  const [activityCardDraft, setActivityCardDraft] = createSignal<ActivityCardDraft>(
-    myPageSnapshot.editableCard,
-  );
+  const [activityCardDraft, setActivityCardDraft] =
+    createSignal<ActivityCardDraft>(myPageSnapshot.editableCard);
   let flashTimer: number | undefined;
 
   const currentScreen = createMemo<RootScreen>(() =>
@@ -108,7 +121,9 @@ export function App() {
   const showBottomNav = createMemo(
     () => screen() === 'seminar' || screen() === 'mypage',
   );
-  const displayName = createMemo(() => nickname().trim() || defaultProfile.nickname);
+  const displayName = createMemo(
+    () => nickname().trim() || defaultProfile.nickname,
+  );
   const selectedScheduleDetail = createMemo<ScheduleDetail>(
     () =>
       scheduleDetails[selectedScheduleId()] ??
@@ -120,7 +135,8 @@ export function App() {
       attendanceOverviewByScheduleId[defaultScheduleId],
   );
   const selectedAttendancePlatformDetail = createMemo(() => {
-    const platformDetails = attendancePlatformDetails[selectedAttendancePlatformId()];
+    const platformDetails =
+      attendancePlatformDetails[selectedAttendancePlatformId()];
 
     return (
       platformDetails[selectedAttendanceOverview().status] ??
@@ -151,9 +167,11 @@ export function App() {
         return {
           ...card,
           generationLabel: draft.generationLabel,
-          chips: [draft.platformLabel, draft.projectTeamLabel, draft.roleLabel].filter(
-            (value): value is string => Boolean(value),
-          ),
+          chips: [
+            draft.platformLabel,
+            draft.projectTeamLabel,
+            draft.roleLabel,
+          ].filter((value): value is string => Boolean(value)),
         };
       }
 
@@ -167,8 +185,10 @@ export function App() {
   const activeActivityCard = createMemo<ActivityCardSnapshot>(
     () => activityCards()[activityCardIndex()] ?? activityCards()[0],
   );
-  const canSaveActivityCard = createMemo(
-    () => Boolean(activityCardDraft().projectTeamLabel && activityCardDraft().roleLabel),
+  const canSaveActivityCard = createMemo(() =>
+    Boolean(
+      activityCardDraft().projectTeamLabel && activityCardDraft().roleLabel,
+    ),
   );
 
   const navigate = (nextScreen: RootScreen) => {
@@ -188,7 +208,8 @@ export function App() {
     flashTimer = window.setTimeout(() => setFlash(null), 3_200);
   };
 
-  const hasCameraHistoryState = () => Boolean(window.history.state?.[CAMERA_HISTORY_KEY]);
+  const hasCameraHistoryState = () =>
+    Boolean(window.history.state?.[CAMERA_HISTORY_KEY]);
 
   const presentCameraCapture = (capture: CameraCapture, pushHistory = true) => {
     setCameraCapture(capture);
@@ -269,7 +290,8 @@ export function App() {
   const cycleActivityCardField = (field: keyof ActivityCardDraft) => {
     const options = CARD_EDIT_OPTIONS[field];
     const current = activityCardDraft()[field];
-    const nextIndex = (options.findIndex((option) => option === current) + 1) % options.length;
+    const nextIndex =
+      (options.findIndex((option) => option === current) + 1) % options.length;
 
     setActivityCardDraft((draft) => ({
       ...draft,
@@ -312,6 +334,8 @@ export function App() {
         setScreen('mypage-card');
         return;
       case 'carrot':
+        setScreen(carrotEntryScreen());
+        return;
       case 'birthday':
       case 'mascot':
         setScreen('more');
@@ -330,17 +354,21 @@ export function App() {
   const onMoreSelect = (key: MoreMenuKey) => {
     switch (key) {
       case 'carrot':
+        setCarrotEntryScreen('more');
         setScreen('carrot');
         return;
       case 'birthday':
         setScreen('birthday');
         return;
       case 'mascot':
-        setMascotIntroOpen(true);
+        setMascotAttendanceEntryKey((key) => key + 1);
         setScreen('mascot');
         return;
       case 'notifications':
-        showFlash('info', '알림 설정은 네이티브 설정 화면과 이어서 붙일 수 있어요.');
+        showFlash(
+          'info',
+          '알림 설정은 네이티브 설정 화면과 이어서 붙일 수 있어요.',
+        );
         return;
       case 'settings':
         showFlash('info', '설정 화면은 다음 단계에서 확장할게요.');
@@ -368,17 +396,25 @@ export function App() {
     scrollToTop();
   };
 
-  const confirmMascotIntro = () => {
-    setMascotIntroOpen(false);
+  const openMascotMission = () => {
+    setScreen('mascot-mission');
+    scrollToTop();
   };
 
-  const openMascotMission = () => {
-    setMascotIntroOpen(false);
-    setScreen('mascot-mission');
+  const openCarrotFromMission = () => {
+    setCarrotEntryScreen('mascot-mission');
+    setScreen('carrot');
+  };
+
+  const openMissionPolicy = () => {
+    showFlash('info', '미션 정책 링크는 다음 단계에서 실제 문서와 연결할게요.');
   };
 
   const sendBirthdayMessage = (name: string, message: string) => {
-    showFlash('success', `${name}님에게 메시지를 남겼어요. ${message.length}자 전달 완료!`);
+    showFlash(
+      'success',
+      `${name}님에게 메시지를 남겼어요. ${message.length}자 전달 완료!`,
+    );
   };
 
   onMount(() => {
@@ -392,8 +428,30 @@ export function App() {
 
     let restoredListener: { remove: () => Promise<void> } | undefined;
     let notificationListener: { remove: () => Promise<void> } | undefined;
+    let backButtonListener: { remove: () => Promise<void> } | undefined;
 
     if (Capacitor.isNativePlatform()) {
+      void CapacitorApp.addListener('backButton', (event) => {
+        if (cameraCapture()) {
+          closeCameraPreview(false);
+          return;
+        }
+
+        if (screen() === 'seminar' || screen() === 'login') {
+          if (event.canGoBack) {
+            window.history.back();
+            return;
+          }
+
+          void CapacitorApp.exitApp();
+          return;
+        }
+
+        backFromSubPage();
+      }).then((listener) => {
+        backButtonListener = listener;
+      });
+
       void CapacitorApp.addListener('appRestoredResult', (event) => {
         if (
           event.pluginId !== 'Camera' ||
@@ -426,6 +484,7 @@ export function App() {
 
     onCleanup(() => {
       window.removeEventListener('popstate', handlePopState);
+      void backButtonListener?.remove();
       void restoredListener?.remove();
       void notificationListener?.remove();
 
@@ -437,11 +496,19 @@ export function App() {
 
   return (
     <div class={styles.appRoot}>
-      <div class={cx(styles.phoneShell, screen() === 'login' && styles.phoneShellLogin)}>
+      <div
+        class={cx(
+          styles.phoneShell,
+          screen() === 'login' && styles.phoneShellLogin,
+        )}
+      >
         <Show when={flash()}>
           {(currentFlash: Accessor<{ tone: FlashTone; text: string }>) => (
             <div
-              class={cx(styles.flashToast, styles.flashTone[currentFlash().tone])}
+              class={cx(
+                styles.flashToast,
+                styles.flashTone[currentFlash().tone],
+              )}
               role="status"
               aria-live="polite"
             >
@@ -540,19 +607,18 @@ export function App() {
                     }
                   />
                 </Match>
-                <Match when={screen() === 'mascot'}>
-                  <MascotPage
-                    snapshot={mascotSnapshot}
-                    introOpen={mascotIntroOpen()}
+                <Match
+                  when={screen() === 'mascot' || screen() === 'mascot-mission'}
+                >
+                  <MascotFeature
+                    page={screen() === 'mascot' ? 'home' : 'mission'}
+                    attendanceEntryKey={mascotAttendanceEntryKey()}
                     onBack={backFromSubPage}
-                    onConfirmIntro={confirmMascotIntro}
                     onOpenMission={openMascotMission}
-                  />
-                </Match>
-                <Match when={screen() === 'mascot-mission'}>
-                  <MascotMissionPage
-                    groups={mascotMissionGroups}
-                    onBack={backFromSubPage}
+                    onOpenCarrot={openCarrotFromMission}
+                    onOpenPolicy={openMissionPolicy}
+                    showFlash={showFlash}
+                    scrollToTop={scrollToTop}
                   />
                 </Match>
               </Switch>

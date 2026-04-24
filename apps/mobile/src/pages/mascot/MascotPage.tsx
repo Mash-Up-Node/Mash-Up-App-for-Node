@@ -1,120 +1,160 @@
-import { For, Show } from 'solid-js';
+import { For, Show, createMemo } from 'solid-js';
 import type { MascotSnapshot } from '../../app/types';
-import { Button } from '../../shared/ui/button/Button';
-import { IconButton } from '../../shared/ui/icon-button/IconButton';
+import { IconArrowLeft, IconBook, IconCheckCircle, IconPopcorn } from '../../shared/ui/icons';
 import { icon24 } from '../../shared/ui/icon-styles.css';
-import {
-  IconArrowLeft,
-  IconBook,
-  IconCheckCircle,
-  IconPopcorn,
-} from '../../shared/ui/icons';
-import * as layout from '../../shared/ui/layout/PageLayout.css';
 import { cx } from '../../shared/utils/cx';
-import { MascotRoomArt } from '../../shared/ui/illustrations';
+import { MascotSceneArt } from './MascotArt';
 import * as styles from './MascotPage.css';
 
 type MascotPageProps = {
   snapshot: MascotSnapshot;
-  introOpen: boolean;
+  attendanceOpen: boolean;
   onBack: () => void;
-  onConfirmIntro: () => void;
+  onOpenAttendance: () => void;
+  onConfirmAttendance: () => void;
+  onCloseAttendance: () => void;
   onOpenMission: () => void;
+  onFeed: () => void;
+  onTapMascot: () => void;
 };
 
 export function MascotPage(props: MascotPageProps) {
+  const nextRewardIndex = createMemo(() => props.snapshot.visitRewards.findIndex((reward) => !reward.done));
+  const isMaxLevel = createMemo(() => props.snapshot.level >= props.snapshot.maxLevel);
+
   return (
     <section class={styles.root}>
-      <header class={layout.subPageHeader}>
-        <IconButton type="button" tone="plain" size="md" onClick={props.onBack} aria-label="이전 화면으로 돌아가기">
+      <header class={styles.topBar}>
+        <button
+          type="button"
+          class={styles.topIconButton}
+          onClick={props.onBack}
+          aria-label="이전 화면으로 돌아가기"
+        >
           <IconArrowLeft class={icon24} />
-        </IconButton>
-        <span />
-        <IconButton type="button" tone="accent" size="book" onClick={props.onOpenMission} aria-label="미션 보러가기">
-          <IconBook class={icon24} />
-        </IconButton>
+        </button>
+
+        <button
+          type="button"
+          class={styles.bookButton}
+          onClick={props.onOpenMission}
+          aria-label="미션 화면으로 이동"
+        >
+          <IconBook class={styles.bookIcon} />
+        </button>
       </header>
 
       <h1 class={styles.title}>
-        매숑이가 성장한지 <span class={styles.titleAccent}>{props.snapshot.daysGrown}일째</span>
+        매숑이가 성장한지 <span class={styles.titleAccent}>{props.snapshot.score}</span>일째
       </h1>
 
       <div class={styles.shortcutRow}>
-        <div class={cx(styles.shortcutCard, styles.shortcutActive)}>
-          <span class={cx(styles.shortcutIcon, styles.shortcutIconTone.default)}>
-            <IconCheckCircle class={icon24} />
-          </span>
-          <strong class={styles.shortcutLabel}>출석</strong>
-        </div>
         <button
           type="button"
-          class={styles.shortcutCard}
-          onClick={props.onOpenMission}
+          class={styles.shortcutButton}
+          onClick={props.onOpenAttendance}
+          aria-label="출석 팝업 열기"
         >
-          <span class={cx(styles.shortcutIcon, styles.shortcutIconTone.popcorn)}>
-            <IconPopcorn class={icon24} />
+          <span class={styles.shortcutCard}>
+            <IconCheckCircle class={styles.shortcutIcon} />
           </span>
-          <strong class={styles.shortcutLabel}>미션</strong>
+          <span class={styles.shortcutLabel}>출석</span>
+        </button>
+
+        <button
+          type="button"
+          class={styles.shortcutButton}
+          onClick={props.onOpenMission}
+          aria-label="미션 화면으로 이동"
+        >
+          <span class={styles.shortcutCard}>
+            <IconPopcorn class={styles.shortcutIconMuted} />
+          </span>
+          <span class={styles.shortcutLabel}>미션</span>
         </button>
       </div>
 
-      <div class={styles.roomPanel}>
-        <MascotRoomArt />
+      <div
+        class={styles.stage}
+        onClick={props.onTapMascot}
+        role="button"
+        tabIndex={0}
+        aria-label="매숑이 터치하기"
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            props.onTapMascot();
+          }
+        }}
+      >
+        <MascotSceneArt
+          theme={props.snapshot.roomTheme}
+          period={props.snapshot.roomPeriod}
+          mood={props.snapshot.roomMood}
+          class={styles.sceneArt}
+        />
+        <span class={styles.speechBubble}>{props.snapshot.speech}</span>
       </div>
 
       <span class={styles.platformPill}>{props.snapshot.platformLabel}</span>
 
       <article class={styles.statusCard}>
         <div class={styles.statusHead}>
-          <div class={styles.statusMain}>
-            <div class={styles.levelBadge}>Lv.{props.snapshot.level}</div>
-            <strong class={styles.statusTitle}>{props.snapshot.levelLabel}</strong>
+          <div class={styles.levelRow}>
+            <span class={styles.levelBadge}>Lv.{props.snapshot.level}</span>
+            <strong class={styles.levelLabel}>{props.snapshot.levelLabel}</strong>
           </div>
-          <span class={styles.pointsLeft}>{props.snapshot.pointsLeft}점 남음</span>
+          <span class={styles.pointsLeft}>
+            {isMaxLevel() ? '최고 레벨에 도달!' : `${props.snapshot.pointsLeft}점 남음`}
+          </span>
         </div>
 
         <div class={styles.progressTrack}>
-          <div class={styles.progressFill} style={{ width: '28%' }} />
+          <div class={styles.progressFill} style={{ width: `${Math.round(props.snapshot.progress * 100)}%` }} />
         </div>
 
         <button
           type="button"
-          class={styles.feedButton}
-          onClick={props.onOpenMission}
+          class={cx(styles.feedButton, props.snapshot.popcornOwned <= 0 && styles.feedButtonEmpty)}
+          onClick={props.onFeed}
         >
           <span class={styles.feedTitle}>팝콘 먹이기</span>
           <small class={styles.feedMeta}>{props.snapshot.popcornOwned}개 보유</small>
         </button>
       </article>
 
-      <Show when={props.introOpen}>
-        <div class={styles.introBackdrop}>
-          <section class={styles.introSheet}>
-            <div class={styles.handle} aria-hidden="true" />
-            <h2 class={styles.introTitle}>하루에 4번 매숑이를 만나러 와주세요!</h2>
-            <p class={styles.introCopy}>30분마다 팝콘 1개를 받을 수 있어요!</p>
+      <Show when={props.attendanceOpen}>
+        <div class={styles.sheetScrim} onClick={props.onCloseAttendance} aria-hidden="true" />
+        <section class={styles.sheet} aria-label="출석 팝업">
+          <div class={styles.sheetHandle} />
+          <h2 class={styles.sheetTitle}>하루에 4번 매숑이를 만나러 와주세요!</h2>
+          <p class={styles.sheetCopy}>30분마다 팝콘 1개를 받을 수 있어요!</p>
 
-            <div class={styles.rewardGrid}>
-              <For each={props.snapshot.visitRewards}>
-                {(reward) => (
-                  <div class={cx(styles.rewardCard, reward.done && styles.rewardDone)}>
-                    <span class={styles.rewardIcon}>
-                      <Show when={reward.done} fallback={<IconPopcorn class={icon24} />}>
-                        <IconCheckCircle class={icon24} />
-                      </Show>
-                    </span>
-                    <strong class={styles.rewardLabel}>{reward.title}</strong>
-                    <span class={styles.rewardMeta}>{reward.valueLabel}</span>
-                  </div>
-                )}
-              </For>
-            </div>
+          <div class={styles.rewardGrid}>
+            <For each={props.snapshot.visitRewards}>
+              {(reward, index) => (
+                <div
+                  class={cx(
+                    styles.rewardCard,
+                    reward.done && styles.rewardDone,
+                    index() === nextRewardIndex() && styles.rewardActive,
+                  )}
+                >
+                  <span class={cx(styles.rewardIcon, reward.kind === 'popcorn' && styles.rewardIconPopcorn)}>
+                    <Show when={reward.kind === 'attendance'} fallback={<IconPopcorn class={styles.rewardGlyph} />}>
+                      <IconCheckCircle class={styles.rewardGlyph} />
+                    </Show>
+                  </span>
+                  <strong class={styles.rewardLabel}>{reward.label}</strong>
+                </div>
+              )}
+            </For>
+          </div>
 
-            <Button type="button" tone="gradient" size="hero" onClick={props.onConfirmIntro}>
-              확인
-            </Button>
-          </section>
-        </div>
+          <button type="button" class={styles.sheetConfirmButton} onClick={props.onConfirmAttendance}>
+            확인
+          </button>
+        </section>
       </Show>
     </section>
   );

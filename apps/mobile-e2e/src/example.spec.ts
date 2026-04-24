@@ -56,10 +56,18 @@ test('opens the mascot flow and mission page', async ({ page }) => {
   await page.getByRole('button', { name: '확인' }).click();
 
   await expect(page.getByText('유치원 매숑')).toBeVisible();
+  await expect(page.getByText('55일째')).toBeVisible();
+  await expect(page.getByRole('button', { name: /팝콘 먹이기/ })).toBeVisible();
   await page.getByRole('button', { name: '팝콘 먹이기' }).click();
+  await expect(page.getByText('매숑이가 팝콘 1개를 냠냠했어요')).toBeVisible();
+
+  await page.getByRole('button', { name: '미션 화면으로 이동' }).nth(1).click();
 
   await expect(page.getByRole('heading', { name: '매일 미션' })).toBeVisible();
-  await expect(page.getByText('튀길 수 있는 팝콘이 79알 있어요!')).toBeVisible();
+  await expect(page.getByText('튀길 수 있는 팝콘이')).toBeVisible();
+  await expect(page.getByText(/알 있어요!/)).toBeVisible();
+  await expect(page.getByText('개인 미션')).toBeVisible();
+  await expect(page.getByText('팀 미션')).toBeVisible();
 });
 
 test('opens and edits the mypage activity card flow', async ({ page }) => {

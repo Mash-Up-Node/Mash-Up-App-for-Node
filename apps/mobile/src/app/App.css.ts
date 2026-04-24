@@ -1,5 +1,4 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { vars } from '../shared/styles/tokens.css';
 import { semanticVars } from '../shared/styles/semantic-tokens.css';
 import { body4 } from '../shared/styles/typography.css';
 
@@ -55,15 +54,16 @@ export const flashToast = style([
   body4,
   {
     position: 'fixed',
-    top: 'calc(18px + env(safe-area-inset-top))',
+    top: 'calc(14px + env(safe-area-inset-top))',
     left: '50%',
     zIndex: 34,
-    width: 'min(calc(100% - 36px), 344px)',
-    padding: '14px 18px',
-    border: `1px solid rgba(255, 255, 255, 0.8)`,
-    borderRadius: vars.radius.md,
+    width: 'min(calc(100% - 72px), 31.2rem)',
+    padding: '1.7rem 2.2rem',
+    border: 0,
+    borderRadius: '2rem',
     color: semanticVars.color.textInverse,
-    backdropFilter: 'blur(14px)',
+    textAlign: 'center',
+    backdropFilter: 'blur(10px)',
     boxShadow: semanticVars.shadow.toast,
     transform: 'translateX(-50%)',
     pointerEvents: 'none',
@@ -72,12 +72,12 @@ export const flashToast = style([
 
 export const flashTone = styleVariants({
   success: {
-    background: semanticVars.color.success,
+    background: 'rgba(44, 48, 55, 0.94)',
   },
   error: {
-    background: semanticVars.color.error,
+    background: 'rgba(44, 48, 55, 0.94)',
   },
   info: {
-    background: semanticVars.color.info,
+    background: 'rgba(44, 48, 55, 0.94)',
   },
 });

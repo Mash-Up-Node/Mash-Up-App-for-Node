@@ -223,6 +223,38 @@ export function IconCarrot(props: IconProps) {
   return <img src={carrotIcon} class={props.class} alt="" aria-hidden="true" />;
 }
 
+export function IconTarget(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">
+      <circle
+        cx="12"
+        cy="12"
+        r="8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+      />
+      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+      <path
+        d="M14.4 9.6 20 4m-3.8 0H20v3.8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function IconQuestion(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" class={props.class} aria-hidden="true">

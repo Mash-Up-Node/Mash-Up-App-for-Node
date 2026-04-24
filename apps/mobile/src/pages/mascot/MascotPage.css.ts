@@ -1,23 +1,62 @@
-import { style, styleVariants } from '@vanilla-extract/css';
+import { style } from '@vanilla-extract/css';
+import { body1, body4, subtitle1, subtitle2, title1 } from '../../shared/styles/typography.css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
-import { subScreen } from '../../shared/ui/layout/PageLayout.css';
 
-export const root = style([
-  subScreen,
+export const root = style({
+  minHeight: '100vh',
+  padding: `calc(1.8rem + env(safe-area-inset-top)) 2rem calc(4rem + env(safe-area-inset-bottom))`,
+  background: semanticVars.color.pageBackground,
+  color: semanticVars.color.textPrimary,
+});
+
+export const topBar = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+});
+
+export const topIconButton = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '4.4rem',
+  height: '4.4rem',
+  padding: 0,
+  border: 0,
+  background: 'transparent',
+  color: semanticVars.color.textPrimary,
+});
+
+export const bookButton = style({
+  display: 'grid',
+  placeItems: 'center',
+  width: '3.4rem',
+  height: '3.4rem',
+  padding: 0,
+  border: 0,
+  borderRadius: '0.9rem',
+  background: semanticVars.gradient.brandPrimary,
+  boxShadow: '0 0.8rem 1.8rem rgba(84, 33, 230, 0.2)',
+  color: semanticVars.color.textInverse,
+});
+
+export const bookIcon = style({
+  width: '1.8rem',
+  height: '1.8rem',
+});
+
+export const title = style([
+  title1,
   {
-    minHeight: '100vh',
-    paddingTop: '26px',
+    margin: '3.4rem 0 0',
+    fontSize: '2.8rem',
+    lineHeight: 1.22,
+    letterSpacing: '-0.04em',
+    color: semanticVars.color.textPrimary,
+    wordBreak: 'keep-all',
+    whiteSpace: 'nowrap',
   },
 ]);
-
-export const title = style({
-  margin: '28px 0 0',
-  fontSize: 'clamp(2.1rem, 8.6vw, 3.2rem)',
-  lineHeight: 1.12,
-  letterSpacing: '-0.09em',
-  wordBreak: 'keep-all',
-});
 
 export const titleAccent = style({
   color: semanticVars.color.accentPrimary,
@@ -25,239 +64,312 @@ export const titleAccent = style({
 
 export const shortcutRow = style({
   display: 'flex',
-  gap: '14px',
-  marginTop: '28px',
+  gap: '2.4rem',
+  marginTop: '3.6rem',
+});
+
+export const shortcutButton = style({
+  display: 'grid',
+  justifyItems: 'center',
+  gap: '1rem',
+  padding: 0,
+  border: 0,
+  background: 'transparent',
+  color: semanticVars.color.textPrimary,
 });
 
 export const shortcutCard = style({
   display: 'grid',
-  justifyItems: 'center',
-  gap: '10px',
-  width: '110px',
-  padding: '14px 12px',
-  border: `1px solid rgba(229, 233, 244, 0.98)`,
-  borderRadius: vars.radius.lg,
-  background: 'rgba(255, 255, 255, 0.94)',
-  boxShadow: '0 8px 20px rgba(123, 129, 154, 0.05)',
-});
-
-export const shortcutActive = style({
-  background: 'rgba(237, 231, 255, 0.94)',
-});
-
-export const shortcutLabel = style({
-  fontSize: '1rem',
-  letterSpacing: '-0.05em',
+  placeItems: 'center',
+  width: '8.4rem',
+  height: '8.4rem',
+  borderRadius: '1.6rem',
+  border: `0.1rem solid ${semanticVars.border.subtle}`,
+  background: semanticVars.color.cardSurface,
+  boxShadow: semanticVars.shadow.card,
 });
 
 export const shortcutIcon = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: '56px',
-  height: '56px',
-  borderRadius: '18px',
-  background: 'rgba(255, 255, 255, 0.9)',
+  width: '3.2rem',
+  height: '3.2rem',
   color: semanticVars.color.accentPrimary,
 });
 
-export const shortcutIconTone = styleVariants({
-  default: {},
-  popcorn: {
-    color: '#b9b0ff',
+export const shortcutIconMuted = style({
+  width: '3.2rem',
+  height: '3.2rem',
+  color: '#C7B8F7',
+});
+
+export const shortcutLabel = style([
+  subtitle1,
+  {
+    color: semanticVars.color.textPrimary,
   },
+]);
+
+export const stage = style({
+  position: 'relative',
+  marginTop: '5.6rem',
+  paddingTop: '0.4rem',
+  background: 'transparent',
+  outline: 'none',
 });
 
-export const roomPanel = style({
-  marginTop: '34px',
-});
-
-export const platformPill = style({
+export const sceneArt = style({
   display: 'block',
-  width: 'fit-content',
-  margin: '-4px auto 0',
-  padding: '8px 22px',
-  borderRadius: vars.radius.round,
-  background: 'rgba(225, 232, 245, 0.92)',
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.92rem',
-  fontWeight: 700,
+  width: '100%',
+  maxWidth: '34rem',
+  margin: '0 auto',
 });
+
+export const speechBubble = style([
+  body4,
+  {
+    position: 'absolute',
+    left: '50%',
+    bottom: '18.4rem',
+    minWidth: '16rem',
+    maxWidth: '20rem',
+    padding: '1.3rem 2rem',
+    borderRadius: vars.radius.round,
+    border: `0.2rem solid ${semanticVars.color.accentPrimary}`,
+    background: semanticVars.color.cardSurface,
+    color: semanticVars.color.textPrimary,
+    transform: 'translateX(-50%)',
+    boxShadow: '0 1rem 2.6rem rgba(57, 62, 79, 0.08)',
+    textAlign: 'center',
+    wordBreak: 'keep-all',
+  },
+  {
+    selectors: {
+      '&::after': {
+        content: '""',
+        position: 'absolute',
+        left: '50%',
+        bottom: '-1.3rem',
+        width: '1.8rem',
+        height: '1.8rem',
+        borderRight: `0.2rem solid ${semanticVars.color.accentPrimary}`,
+        borderBottom: `0.2rem solid ${semanticVars.color.accentPrimary}`,
+        background: semanticVars.color.cardSurface,
+        transform: 'translateX(-50%) rotate(45deg)',
+      },
+    },
+  },
+]);
+
+export const platformPill = style([
+  body4,
+  {
+    display: 'block',
+    width: 'fit-content',
+    margin: '0.2rem auto 0',
+    padding: '0.8rem 2rem',
+    borderRadius: vars.radius.round,
+    background: '#E8ECF7',
+    color: semanticVars.color.textSecondary,
+  },
+]);
 
 export const statusCard = style({
-  display: 'grid',
-  gap: '16px',
-  marginTop: '26px',
-  padding: '22px',
-  border: `1px solid rgba(228, 232, 244, 0.95)`,
-  borderRadius: '30px',
-  background: 'rgba(255, 255, 255, 0.96)',
-  boxShadow: '0 10px 24px rgba(110, 101, 186, 0.06)',
+  marginTop: '2.4rem',
+  padding: '2.4rem 2rem 2rem',
+  borderRadius: '2.8rem',
+  background: semanticVars.color.cardSurface,
+  boxShadow: '0 1.8rem 4.8rem rgba(45, 48, 74, 0.08)',
 });
 
 export const statusHead = style({
   display: 'grid',
   gridTemplateColumns: '1fr auto',
-  alignItems: 'start',
-  gap: '10px 14px',
+  alignItems: 'center',
+  gap: '1.2rem',
 });
 
-export const statusMain = style({
+export const levelRow = style({
   display: 'flex',
-  flexWrap: 'wrap',
   alignItems: 'center',
-  gap: '10px',
+  gap: '1rem',
   minWidth: 0,
 });
 
 export const levelBadge = style({
-  padding: '8px 12px',
-  borderRadius: vars.radius.sm,
-  background: semanticVars.color.accentPrimary,
+  padding: '0.6rem 1rem',
+  borderRadius: '0.9rem',
+  background: semanticVars.gradient.brandPrimary,
   color: semanticVars.color.textInverse,
-  fontSize: '0.92rem',
-  fontWeight: 800,
+  fontSize: '1.6rem',
+  fontWeight: vars.font.weightBold,
+  lineHeight: 1,
 });
 
-export const statusTitle = style({
-  minWidth: 0,
-  fontSize: '1.16rem',
-  lineHeight: 1.2,
-  letterSpacing: '-0.07em',
-  wordBreak: 'keep-all',
-});
+export const levelLabel = style([
+  subtitle2,
+  {
+    color: semanticVars.color.textPrimary,
+  },
+]);
 
-export const pointsLeft = style({
-  color: semanticVars.color.textTertiary,
-  fontSize: '0.88rem',
-  lineHeight: 1.2,
-  fontWeight: 700,
-  whiteSpace: 'nowrap',
-});
+export const pointsLeft = style([
+  body4,
+  {
+    color: semanticVars.color.textTertiary,
+    whiteSpace: 'nowrap',
+  },
+]);
 
 export const progressTrack = style({
-  position: 'relative',
   overflow: 'hidden',
-  height: '14px',
+  height: '1rem',
+  marginTop: '1.6rem',
   borderRadius: vars.radius.round,
-  background:
-    'linear-gradient(90deg, rgba(228, 220, 255, 0.9), rgba(235, 239, 249, 0.96))',
+  background: '#F0E9FF',
 });
 
 export const progressFill = style({
   height: '100%',
-  borderRadius: 'inherit',
-  background:
-    'linear-gradient(90deg, rgba(156, 120, 255, 0.95), rgba(103, 53, 247, 0.98))',
+  borderRadius: vars.radius.round,
+  background: semanticVars.gradient.brandPrimary,
 });
 
 export const feedButton = style({
   display: 'grid',
   justifyItems: 'center',
-  gap: '4px',
-  padding: '18px 20px',
-  borderRadius: vars.radius.lg,
-  background: 'rgba(239, 233, 255, 0.92)',
+  gap: '0.4rem',
+  width: '100%',
+  marginTop: '1.6rem',
+  padding: '1.7rem 1.6rem 1.5rem',
+  border: 0,
+  borderRadius: '1.8rem',
+  background: '#F3ECFF',
   color: semanticVars.color.accentPrimary,
 });
 
-export const feedTitle = style({
-  fontSize: '1.38rem',
-  fontWeight: 800,
-  letterSpacing: '-0.06em',
+export const feedButtonEmpty = style({
+  background: '#F5F1FF',
+  color: '#B4A9DE',
 });
 
-export const feedMeta = style({
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.92rem',
-  fontWeight: 700,
-});
+export const feedTitle = style([
+  subtitle2,
+  {
+    color: 'inherit',
+  },
+]);
 
-export const introBackdrop = style({
+export const feedMeta = style([
+  body4,
+  {
+    color: semanticVars.color.textSecondary,
+  },
+]);
+
+export const sheetScrim = style({
   position: 'fixed',
   inset: 0,
-  zIndex: 18,
-  display: 'flex',
-  alignItems: 'flex-end',
-  justifyContent: 'center',
-  padding: '0 18px 0',
+  zIndex: 30,
   background: semanticVars.color.overlay,
 });
 
-export const introSheet = style({
-  width: 'min(100%, 380px)',
-  padding: '12px 22px 26px',
-  borderRadius: '34px 34px 0 0',
-  background: 'rgba(255, 255, 255, 0.98)',
-  boxShadow: '0 -16px 48px rgba(39, 47, 71, 0.18)',
+export const sheet = style({
+  position: 'fixed',
+  right: '50%',
+  bottom: 0,
+  zIndex: 31,
+  width: 'min(calc(100% - 1.6rem), 36.4rem)',
+  padding: '1.2rem 2rem calc(2.6rem + env(safe-area-inset-bottom))',
+  borderRadius: '3.2rem 3.2rem 0 0',
+  background: semanticVars.color.cardSurface,
+  transform: 'translateX(50%)',
+  boxShadow: '0 -2rem 5rem rgba(36, 38, 57, 0.24)',
 });
 
-export const handle = style({
-  width: '48px',
-  height: '6px',
-  margin: '0 auto 18px',
+export const sheetHandle = style({
+  width: '4rem',
+  height: '0.5rem',
+  margin: '0 auto 2.2rem',
   borderRadius: vars.radius.round,
-  background: 'rgba(213, 218, 230, 0.96)',
+  background: vars.color.gray200,
 });
 
-export const introTitle = style({
-  margin: 0,
-  textAlign: 'center',
-  fontSize: '1.42rem',
-  lineHeight: 1.2,
-  letterSpacing: '-0.07em',
-  wordBreak: 'keep-all',
-});
+export const sheetTitle = style([
+  title1,
+  {
+    margin: 0,
+    textAlign: 'center',
+    color: semanticVars.color.textPrimary,
+    wordBreak: 'keep-all',
+  },
+]);
 
-export const introCopy = style({
-  margin: '8px 0 0',
-  textAlign: 'center',
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.96rem',
-});
+export const sheetCopy = style([
+  body1,
+  {
+    margin: '0.8rem 0 0',
+    textAlign: 'center',
+    color: semanticVars.color.textSecondary,
+    wordBreak: 'keep-all',
+  },
+]);
 
 export const rewardGrid = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-  gap: '12px',
-  marginTop: '24px',
+  gap: '1rem',
+  margin: '2.8rem 0 3rem',
 });
 
 export const rewardCard = style({
   display: 'grid',
   justifyItems: 'center',
-  gap: '8px',
-  minHeight: '124px',
-  padding: '16px 10px',
-  borderRadius: vars.radius.lg,
-  background: 'rgba(240, 243, 251, 0.96)',
-  color: semanticVars.color.textPrimary,
+  gap: '1.1rem',
+  minHeight: '12.2rem',
+  padding: '1.8rem 0.8rem 1.6rem',
+  borderRadius: '1.8rem',
+  background: '#EEF2FB',
 });
 
 export const rewardDone = style({
-  background: 'rgba(236, 228, 255, 0.98)',
-  color: semanticVars.color.accentPrimary,
+  background: '#EEE5FF',
 });
 
-export const rewardLabel = style({
-  fontSize: '0.95rem',
-  lineHeight: 1,
-  letterSpacing: '-0.04em',
-});
-
-export const rewardMeta = style({
-  color: semanticVars.color.textSecondary,
-  fontSize: '0.8rem',
-  fontWeight: 700,
+export const rewardActive = style({
+  boxShadow: `inset 0 0 0 0.2rem ${semanticVars.color.accentPrimary}`,
 });
 
 export const rewardIcon = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: '52px',
-  height: '52px',
-  borderRadius: vars.radius.md,
-  background: 'rgba(255, 255, 255, 0.88)',
-  color: 'currentColor',
+  display: 'grid',
+  placeItems: 'center',
+  width: '5.2rem',
+  height: '5.2rem',
+  color: semanticVars.color.accentPrimary,
+});
+
+export const rewardIconPopcorn = style({
+  color: '#D7CEF8',
+});
+
+export const rewardGlyph = style({
+  width: '3.8rem',
+  height: '3.8rem',
+});
+
+export const rewardLabel = style([
+  subtitle1,
+  {
+    color: semanticVars.color.textPrimary,
+    textAlign: 'center',
+  },
+]);
+
+export const sheetConfirmButton = style({
+  width: '100%',
+  height: '6.6rem',
+  border: 0,
+  borderRadius: '2rem',
+  background: semanticVars.gradient.brandPrimary,
+  color: semanticVars.color.textInverse,
+  fontSize: '2rem',
+  fontWeight: vars.font.weightBold,
 });

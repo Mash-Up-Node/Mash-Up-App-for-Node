@@ -29,7 +29,11 @@ export type CameraCapture = {
 
 export type SeminarBadgeTone = 'sky' | 'violet';
 
-export type WeeklyScheduleStatusTone = 'attend' | 'late' | 'absent' | 'inactive';
+export type WeeklyScheduleStatusTone =
+  | 'attend'
+  | 'late'
+  | 'absent'
+  | 'inactive';
 
 export type WeeklyScheduleStep = {
   stageLabel: string;
@@ -118,9 +122,17 @@ export type ScheduleDetail = {
   agenda: ScheduleAgendaGroup[];
 };
 
-export type AttendanceOverviewStatus = 'before' | 'live' | 'processing' | 'complete';
+export type AttendanceOverviewStatus =
+  | 'before'
+  | 'live'
+  | 'processing'
+  | 'complete';
 
-export type AttendanceMetricTone = 'positive' | 'warning' | 'negative' | 'muted';
+export type AttendanceMetricTone =
+  | 'positive'
+  | 'warning'
+  | 'negative'
+  | 'muted';
 
 export type AttendancePlatformId =
   | 'product-design'
@@ -225,7 +237,13 @@ export type ProfileIntro = {
   chips: ProfileChip[];
 };
 
-export type ActivityCardTheme = 'violet' | 'crimson' | 'gold' | 'teal' | 'green' | 'blue';
+export type ActivityCardTheme =
+  | 'violet'
+  | 'crimson'
+  | 'gold'
+  | 'teal'
+  | 'green'
+  | 'blue';
 
 export type ActivityCardArtVariant =
   | 'sunglasses'
@@ -260,7 +278,12 @@ export type MyPageSnapshot = {
   editableCard: ActivityCardDraft;
 };
 
-export type MoreMenuKey = 'birthday' | 'mascot' | 'carrot' | 'notifications' | 'settings';
+export type MoreMenuKey =
+  | 'birthday'
+  | 'mascot'
+  | 'carrot'
+  | 'notifications'
+  | 'settings';
 
 export type MoreMenuItem = {
   key: MoreMenuKey;
@@ -294,33 +317,98 @@ export type BirthdayPerson = {
   messagePlaceholder: string;
 };
 
+export type MascotVisitRewardKind = 'attendance' | 'popcorn';
+
 export type MascotVisitReward = {
-  title: string;
+  id: string;
+  label: string;
   valueLabel: string;
+  kind: MascotVisitRewardKind;
   done: boolean;
 };
 
-export type MascotSnapshot = {
-  daysGrown: number;
-  platformLabel: string;
-  level: number;
-  levelLabel: string;
-  pointsLeft: number;
-  popcornOwned: number;
-  visitRewards: MascotVisitReward[];
+export type MascotRoomTheme =
+  | 'design'
+  | 'ios'
+  | 'web'
+  | 'android'
+  | 'spring'
+  | 'node';
+
+export type MascotRoomPeriod =
+  | 'morning'
+  | 'afternoon'
+  | 'evening'
+  | 'late-night';
+
+export type MascotRoomMood = 'idle' | 'working' | 'feeding' | 'trophy';
+
+export type MascotPhrase = {
+  text: string;
+  mood: MascotRoomMood;
 };
 
-export type MascotMissionIcon = 'attendance' | 'fire' | 'carrot' | 'popcorn';
+export type MascotSnapshot = {
+  id: number;
+  score: number;
+  missionPopcornCount: number;
+  platformLabel: string;
+  roomTheme: MascotRoomTheme;
+  roomPeriod: MascotRoomPeriod;
+  roomMood: MascotRoomMood;
+  speech: string;
+  level: number;
+  maxLevel: number;
+  levelLabel: string;
+  pointsLeft: number;
+  progress: number;
+  popcornOwned: number;
+  visitRewards: MascotVisitReward[];
+  idlePhrases: MascotPhrase[];
+  feedPhrases: MascotPhrase[];
+  missionPolicyLabel: string;
+};
+
+export type MascotMissionIcon =
+  | 'attendance'
+  | 'fire'
+  | 'carrot'
+  | 'popcorn'
+  | 'target'
+  | 'surprise';
+
+export type MascotMissionState = 'active' | 'claimable' | 'completed';
 
 export type MascotMission = {
+  id: string;
   title: string;
-  rewardLabel: string;
+  rewardCount: number;
   progress: number;
   icon: MascotMissionIcon;
+  state: MascotMissionState;
+  timerLabel?: string;
+  completeLabel?: string;
 };
 
 export type MascotMissionGroup = {
+  key: 'daily' | 'personal' | 'team';
   title: string;
   subtitle: string;
   missions: MascotMission[];
+};
+
+export type MascotSurpriseMission = {
+  id: string;
+  title: string;
+  rewardCount: number;
+  timerLabel: string;
+  icon: 'surprise';
+};
+
+export type MascotMissionRewardPopup = {
+  missionId: string;
+  title: string;
+  description: string;
+  rewardCount: number;
+  art: 'popcorn' | 'trophy';
 };
