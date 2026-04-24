@@ -1,6 +1,7 @@
 import { apiPath, http } from '../../../shared/api/http';
 import type {
   ApiResponseDto,
+  CheckAttendanceRequestDto,
   CheckAttendanceResponseDto,
   ClaimMissionRequestDto,
   ClaimMissionResponseDto,
@@ -8,51 +9,53 @@ import type {
   FeedPopcornResponseDto,
   GetMashongRequestDto,
   GetMashongResponseDto,
+  GetMissionsRequestDto,
   GetMissionsResponseDto,
+  GetPopcornRequestDto,
   GetPopcornResponseDto,
 } from './contracts';
 
 export const mascotApi = {
-  getMashong(platform: GetMashongRequestDto['platform']) {
+  getMashong(request: GetMashongRequestDto) {
     return http
-      .get(apiPath(`mashong/${platform}`))
+      .get(apiPath(`mashong/${request.platform}`))
       .json<ApiResponseDto<GetMashongResponseDto>>();
   },
 
-  checkAttendance() {
+  checkAttendance(_request: CheckAttendanceRequestDto = {}) {
     return http
       .post(apiPath('mashong/attendance'))
       .json<ApiResponseDto<CheckAttendanceResponseDto>>();
   },
 
-  getPopcorn(mashongId: number) {
+  getPopcorn(request: GetPopcornRequestDto) {
     return http
-      .get(apiPath(`mashong/${mashongId}/popcorn`))
+      .get(apiPath(`mashong/${request.mashongId}/popcorn`))
       .json<ApiResponseDto<GetPopcornResponseDto>>();
   },
 
-  feedPopcorn(mashongId: number, popcorn: number) {
-    const body: FeedPopcornRequestDto = { popcorn };
+  feedPopcorn(request: FeedPopcornRequestDto) {
+    const body = {
+      popcorn: request.popcorn,
+    } satisfies Pick<FeedPopcornRequestDto, 'popcorn'>;
 
     return http
-      .post(apiPath(`mashong/${mashongId}/popcorn`), {
+      .post(apiPath(`mashong/${request.mashongId}/popcorn`), {
         json: body,
       })
       .json<ApiResponseDto<FeedPopcornResponseDto>>();
   },
 
-  getMissions() {
+  getMissions(_request: GetMissionsRequestDto = {}) {
     return http
       .get(apiPath('mashong/mission'))
       .json<ApiResponseDto<GetMissionsResponseDto>>();
   },
 
-  claimMission(missionId: number) {
-    const body: ClaimMissionRequestDto = { missionId };
-
+  claimMission(request: ClaimMissionRequestDto) {
     return http
-      .post(apiPath('mashong/misson'), {
-        json: body,
+      .post(apiPath('mashong/mission'), {
+        json: request,
       })
       .json<ApiResponseDto<ClaimMissionResponseDto>>();
   },

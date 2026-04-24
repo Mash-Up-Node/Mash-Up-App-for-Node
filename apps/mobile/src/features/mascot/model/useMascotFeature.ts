@@ -7,17 +7,19 @@ import type {
   MascotSnapshot,
   MascotSurpriseMission,
 } from '../../../app/types';
-import { mascotApi } from '../api/client';
 import {
+  DEFAULT_ATTENDANCE_SEQ,
   createFallbackMascotSnapshot,
   createFallbackMissionGroups,
   createMissionRewardPopup,
-  mapAttendanceSnapshot,
-  mapMascotSnapshot,
-  mapMissionGroups,
-} from '../api/mappers';
-
-const MASCOT_PLATFORM = 'NODE' as const;
+} from './mappers';
+import {
+  checkMascotAttendance,
+  claimMascotMission,
+  feedMascotPopcorn,
+  fetchMascotHome,
+  fetchMascotMissionGroups,
+} from './service';
 
 type UseMascotFeatureOptions = {
   showFlash: (tone: FlashTone, text: string) => void;
@@ -45,7 +47,9 @@ export function useMascotFeature(options: UseMascotFeatureOptions) {
   );
   const [surpriseMission, setSurpriseMission] =
     createSignal<MascotSurpriseMission | null>(null);
-  const [attendanceSeq, setAttendanceSeq] = createSignal(2);
+  const [attendanceSeq, setAttendanceSeq] = createSignal(
+    DEFAULT_ATTENDANCE_SEQ,
+  );
   const [rewardPopup, setRewardPopup] =
     createSignal<MascotMissionRewardPopup | null>(null);
   const [attendanceOpen, setAttendanceOpen] = createSignal(false);
@@ -59,29 +63,23 @@ export function useMascotFeature(options: UseMascotFeatureOptions) {
     nextAttendanceSeq?: number;
     preserveMood?: boolean;
   } = {}) => {
-    const mashongResponse = await mascotApi.getMashong(MASCOT_PLATFORM);
-    const popcornResponse = await mascotApi.getPopcorn(mashongResponse.data.id);
-    const nextSnapshot = mapMascotSnapshot({
-      mashong: mashongResponse.data,
-      popcorn: popcornResponse.data,
+    const home = await fetchMascotHome({
       attendanceSeq: nextAttendanceSeq,
     });
 
     setSnapshot((current) =>
       preserveMood
         ? {
-            ...nextSnapshot,
+            ...home.snapshot,
             roomMood: current.roomMood,
             speech: current.speech,
           }
-        : nextSnapshot,
+        : home.snapshot,
     );
   };
 
   const refreshMissions = async () => {
-    const missionsResponse = await mascotApi.getMissions();
-
-    setMissionGroups(mapMissionGroups(missionsResponse.data));
+    setMissionGroups(await fetchMascotMissionGroups());
   };
 
   const refreshAll = async () => {
@@ -98,11 +96,11 @@ export function useMascotFeature(options: UseMascotFeatureOptions) {
 
   const confirmAttendance = async () => {
     try {
-      const attendanceResponse = await mascotApi.checkAttendance();
-      const attendance = attendanceResponse.data;
+      const result = await checkMascotAttendance(snapshot());
+      const attendance = result.attendance;
 
       setAttendanceSeq(attendance.attendanceSeq);
-      setSnapshot((current) => mapAttendanceSnapshot(current, attendance));
+      setSnapshot(result.snapshot);
       await refreshHome({ nextAttendanceSeq: attendance.attendanceSeq });
 
       if (!attendance.isChecked) {
@@ -171,7 +169,7 @@ export function useMascotFeature(options: UseMascotFeatureOptions) {
     }));
 
     try {
-      await mascotApi.feedPopcorn(mashongId, 1);
+      await feedMascotPopcorn({ mashongId, popcorn: 1 });
       await refreshHome();
       options.showFlash('info', '매숑이가 팝콘 1개를 냠냠했어요');
     } catch {
@@ -226,7 +224,7 @@ export function useMascotFeature(options: UseMascotFeatureOptions) {
     }
 
     try {
-      await mascotApi.claimMission(Number(popup.missionId));
+      await claimMascotMission(popup.missionId);
       await refreshAll();
     } catch {
       options.showFlash('error', '미션 보상 수령에 실패했어요.');

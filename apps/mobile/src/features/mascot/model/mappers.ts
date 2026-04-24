@@ -9,13 +9,16 @@ import type {
 } from '../../../app/types';
 import type {
   CheckAttendanceResponseDto,
-  GetMashongRequestDto,
   GetMashongResponseDto,
   GetMissionsResponseDto,
   GetPopcornResponseDto,
+  MashongPlatform,
   MissionResponseDto,
   MissionTypeResponseDto,
-} from './contracts';
+} from '../api/contracts';
+
+export const DEFAULT_MASCOT_PLATFORM = 'NODE' satisfies MashongPlatform;
+export const DEFAULT_ATTENDANCE_SEQ = 2;
 
 const MAX_LEVEL = 10;
 const DAYS_TOGETHER = 55;
@@ -35,7 +38,7 @@ const levelLabels = [
 ] as const;
 
 const platformView: Record<
-  GetMashongRequestDto['platform'],
+  MashongPlatform,
   { label: string; theme: MascotRoomTheme }
 > = {
   PRODUCT_DESIGN: { label: 'Product Design', theme: 'design' },
@@ -78,7 +81,7 @@ const missionViewByType: Record<
 
 const fallbackMashong: GetMashongResponseDto = {
   id: 1,
-  platform: 'NODE',
+  platform: DEFAULT_MASCOT_PLATFORM,
   level: 3,
   accumulatedPopcorn: 142,
   lastPopcorn: 358,
@@ -94,16 +97,20 @@ export function createFallbackMascotSnapshot() {
   return mapMascotSnapshot({
     mashong: fallbackMashong,
     popcorn: fallbackPopcorn,
-    attendanceSeq: 2,
+    attendanceSeq: DEFAULT_ATTENDANCE_SEQ,
   });
 }
 
 export function createFallbackMissionGroups(): MascotMissionGroup[] {
-  return [
-    { key: 'daily', ...missionGroupMeta.daily, missions: [] },
-    { key: 'personal', ...missionGroupMeta.personal, missions: [] },
-    { key: 'team', ...missionGroupMeta.team, missions: [] },
-  ];
+  return createEmptyMissionGroups();
+}
+
+export function createEmptyMissionGroups(): MascotMissionGroup[] {
+  return (['daily', 'personal', 'team'] as const).map((key) => ({
+    key,
+    ...missionGroupMeta[key],
+    missions: [],
+  }));
 }
 
 export function mapMascotSnapshot({

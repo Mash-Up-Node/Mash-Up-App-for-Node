@@ -20,7 +20,7 @@ export const mascotHandlers = [
     }),
   ),
 
-  http.post('*/mashong/misson', async ({ request }) => {
+  http.post('*/mashong/mission', async ({ request }) => {
     const body = (await request.json()) as Partial<ClaimMissionRequestDto>;
     const mission = mascotMockState.missions.find(
       (item) => item.id === body.missionId,
@@ -78,7 +78,9 @@ export const mascotHandlers = [
   http.get('*/mashong/:id/popcorn', () => json(mascotMockState.popcorn)),
 
   http.post('*/mashong/:id/popcorn', async ({ request }) => {
-    const body = (await request.json()) as Partial<FeedPopcornRequestDto>;
+    const body = (await request.json()) as Partial<
+      Pick<FeedPopcornRequestDto, 'popcorn'>
+    >;
     const popcorn = Math.max(0, body.popcorn ?? 0);
     const consumed = Math.min(popcorn, mascotMockState.popcorn.popcorn);
 

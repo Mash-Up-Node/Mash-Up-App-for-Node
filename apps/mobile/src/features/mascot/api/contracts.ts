@@ -13,7 +13,7 @@ export type ApiErrorResponseDto = {
   message: string;
 };
 
-type MashongPlatform =
+export type MashongPlatform =
   | 'PRODUCT_DESIGN'
   | 'ANDROID'
   | 'IOS'
@@ -40,12 +40,19 @@ export type CheckAttendanceResponseDto = {
   attendanceSeq: number;
 };
 
+export type CheckAttendanceRequestDto = Record<string, never>;
+
+export type GetPopcornRequestDto = {
+  mashongId: number;
+};
+
 export type GetPopcornResponseDto = {
   memberId: number;
   popcorn: number;
 };
 
 export type FeedPopcornRequestDto = {
+  mashongId: number;
   popcorn: number;
 };
 
@@ -67,8 +74,10 @@ export type MissionResponseDto = {
   reward: number;
   currentScore: number;
   goal: number;
-  isRewarded: number;
+  isRewarded: 0 | 1;
 };
+
+export type GetMissionsRequestDto = Record<string, never>;
 
 export type GetMissionsResponseDto = {
   missions: MissionResponseDto[];
