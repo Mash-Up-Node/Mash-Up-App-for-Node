@@ -1,15 +1,15 @@
 import type {
-  MashongDto,
-  MissionDto,
-  PopcornDto,
+  GetMashongResponseDto,
+  GetPopcornResponseDto,
+  MissionResponseDto,
 } from '../../features/mascot/api/contracts';
 
 export type MascotMockState = {
   memberId: number;
   attendanceSeq: number;
-  mashong: MashongDto;
-  popcorn: PopcornDto;
-  missions: MissionDto[];
+  mashong: GetMashongResponseDto;
+  popcorn: GetPopcornResponseDto;
+  missions: MissionResponseDto[];
 };
 
 export const mascotMockState: MascotMockState = {

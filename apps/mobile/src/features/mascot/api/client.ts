@@ -1,53 +1,59 @@
 import { apiPath, http } from '../../../shared/api/http';
 import type {
-  ApiEnvelope,
-  AttendanceDto,
-  MashongDto,
-  MashongPlatformDto,
-  MissionsDto,
-  PopcornDto,
+  ApiResponseDto,
+  CheckAttendanceResponseDto,
+  ClaimMissionRequestDto,
+  ClaimMissionResponseDto,
+  FeedPopcornRequestDto,
+  FeedPopcornResponseDto,
+  GetMashongRequestDto,
+  GetMashongResponseDto,
+  GetMissionsResponseDto,
+  GetPopcornResponseDto,
 } from './contracts';
 
-const EMPTY_BODY = {} as Record<string, never>;
-
 export const mascotApi = {
-  getMashong(platform: MashongPlatformDto) {
+  getMashong(platform: GetMashongRequestDto['platform']) {
     return http
       .get(apiPath(`mashong/${platform}`))
-      .json<ApiEnvelope<MashongDto>>();
+      .json<ApiResponseDto<GetMashongResponseDto>>();
   },
 
   checkAttendance() {
     return http
       .post(apiPath('mashong/attendance'))
-      .json<ApiEnvelope<AttendanceDto>>();
+      .json<ApiResponseDto<CheckAttendanceResponseDto>>();
   },
 
   getPopcorn(mashongId: number) {
     return http
       .get(apiPath(`mashong/${mashongId}/popcorn`))
-      .json<ApiEnvelope<PopcornDto>>();
+      .json<ApiResponseDto<GetPopcornResponseDto>>();
   },
 
   feedPopcorn(mashongId: number, popcorn: number) {
+    const body: FeedPopcornRequestDto = { popcorn };
+
     return http
       .post(apiPath(`mashong/${mashongId}/popcorn`), {
-        json: { popcorn },
+        json: body,
       })
-      .json<ApiEnvelope<typeof EMPTY_BODY>>();
+      .json<ApiResponseDto<FeedPopcornResponseDto>>();
   },
 
   getMissions() {
     return http
       .get(apiPath('mashong/mission'))
-      .json<ApiEnvelope<MissionsDto>>();
+      .json<ApiResponseDto<GetMissionsResponseDto>>();
   },
 
   claimMission(missionId: number) {
+    const body: ClaimMissionRequestDto = { missionId };
+
     return http
       .post(apiPath('mashong/misson'), {
-        json: { missionId },
+        json: body,
       })
-      .json<ApiEnvelope<typeof EMPTY_BODY>>();
+      .json<ApiResponseDto<ClaimMissionResponseDto>>();
   },
 };

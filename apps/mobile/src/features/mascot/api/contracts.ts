@@ -1,4 +1,4 @@
-export type ApiEnvelope<TData> = {
+export type ApiResponseDto<TData> = {
   data: TData;
 };
 
@@ -8,12 +8,12 @@ export type ApiErrorCode =
   | 'MASHONG_NOT_FOUND'
   | 'REWARDS_ALREADY_RECEIVRD';
 
-export type ApiErrorBody = {
+export type ApiErrorResponseDto = {
   code: ApiErrorCode;
   message: string;
 };
 
-export type MashongPlatformDto =
+type MashongPlatform =
   | 'PRODUCT_DESIGN'
   | 'ANDROID'
   | 'IOS'
@@ -21,27 +21,37 @@ export type MashongPlatformDto =
   | 'SPRING'
   | 'NODE';
 
-export type MashongDto = {
+export type GetMashongRequestDto = {
+  platform: MashongPlatform;
+};
+
+export type GetMashongResponseDto = {
   id: number;
-  platform: MashongPlatformDto;
+  platform: MashongPlatform;
   level: number;
   accumulatedPopcorn: number;
   lastPopcorn: number;
   goalPopcorn: number;
 };
 
-export type AttendanceDto = {
+export type CheckAttendanceResponseDto = {
   memberId: number;
   isChecked: boolean;
   attendanceSeq: number;
 };
 
-export type PopcornDto = {
+export type GetPopcornResponseDto = {
   memberId: number;
   popcorn: number;
 };
 
-export type MissionTypeDto =
+export type FeedPopcornRequestDto = {
+  popcorn: number;
+};
+
+export type FeedPopcornResponseDto = Record<string, never>;
+
+export type MissionTypeResponseDto =
   | 'DAILY_ATTENDANCE'
   | 'DAILY_PLATFORM_ATTENDANCE'
   | 'PERSONAL_CARROT'
@@ -49,9 +59,9 @@ export type MissionTypeDto =
   | 'TEAM_PLATFORM_CARROT'
   | 'TEAM_LEVEL_UP';
 
-export type MissionDto = {
+export type MissionResponseDto = {
   id: number;
-  missionType: MissionTypeDto;
+  missionType: MissionTypeResponseDto;
   isRepeated: boolean;
   title: string;
   reward: number;
@@ -60,6 +70,12 @@ export type MissionDto = {
   isRewarded: number;
 };
 
-export type MissionsDto = {
-  missions: MissionDto[];
+export type GetMissionsResponseDto = {
+  missions: MissionResponseDto[];
 };
+
+export type ClaimMissionRequestDto = {
+  missionId: number;
+};
+
+export type ClaimMissionResponseDto = Record<string, never>;

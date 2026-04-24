@@ -1,14 +1,16 @@
 import { HttpResponse, http } from 'msw';
 import type {
-  ApiEnvelope,
-  ApiErrorBody,
+  ApiErrorResponseDto,
+  ApiResponseDto,
+  ClaimMissionRequestDto,
+  FeedPopcornRequestDto,
 } from '../../features/mascot/api/contracts';
 import { mascotMockState } from '../fixtures/mascot';
 
 const json = <TData>(data: TData) =>
-  HttpResponse.json<ApiEnvelope<TData>>({ data });
+  HttpResponse.json<ApiResponseDto<TData>>({ data });
 
-const errorJson = (body: ApiErrorBody, status: number) =>
+const errorJson = (body: ApiErrorResponseDto, status: number) =>
   HttpResponse.json(body, { status });
 
 export const mascotHandlers = [
@@ -19,7 +21,7 @@ export const mascotHandlers = [
   ),
 
   http.post('*/mashong/misson', async ({ request }) => {
-    const body = (await request.json()) as { missionId?: number };
+    const body = (await request.json()) as Partial<ClaimMissionRequestDto>;
     const mission = mascotMockState.missions.find(
       (item) => item.id === body.missionId,
     );
@@ -76,7 +78,7 @@ export const mascotHandlers = [
   http.get('*/mashong/:id/popcorn', () => json(mascotMockState.popcorn)),
 
   http.post('*/mashong/:id/popcorn', async ({ request }) => {
-    const body = (await request.json()) as { popcorn?: number };
+    const body = (await request.json()) as Partial<FeedPopcornRequestDto>;
     const popcorn = Math.max(0, body.popcorn ?? 0);
     const consumed = Math.min(popcorn, mascotMockState.popcorn.popcorn);
 

@@ -1,7 +1,7 @@
 import { useNavigate } from '@solidjs/router';
 import { routes } from './routes';
 
-export function useBackNavigation(fallbackPath = routes.seminar) {
+export function useBackNavigation(fallbackPath: string = routes.seminar) {
   const navigate = useNavigate();
 
   return () => {

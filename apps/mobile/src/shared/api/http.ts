@@ -6,7 +6,7 @@ export const http = ky.create({
   ...(API_BASE_URL ? { prefixUrl: API_BASE_URL } : {}),
   hooks: {
     beforeRequest: [
-      (request) => {
+      ({ request }) => {
         const accessToken = window.localStorage.getItem('accessToken');
 
         if (accessToken) {

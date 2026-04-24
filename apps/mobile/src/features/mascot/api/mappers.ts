@@ -8,13 +8,13 @@ import type {
   MascotVisitReward,
 } from '../../../app/types';
 import type {
-  AttendanceDto,
-  MashongDto,
-  MashongPlatformDto,
-  MissionDto,
-  MissionTypeDto,
-  MissionsDto,
-  PopcornDto,
+  CheckAttendanceResponseDto,
+  GetMashongRequestDto,
+  GetMashongResponseDto,
+  GetMissionsResponseDto,
+  GetPopcornResponseDto,
+  MissionResponseDto,
+  MissionTypeResponseDto,
 } from './contracts';
 
 const MAX_LEVEL = 10;
@@ -35,7 +35,7 @@ const levelLabels = [
 ] as const;
 
 const platformView: Record<
-  MashongPlatformDto,
+  GetMashongRequestDto['platform'],
   { label: string; theme: MascotRoomTheme }
 > = {
   PRODUCT_DESIGN: { label: 'Product Design', theme: 'design' },
@@ -65,7 +65,7 @@ const missionGroupMeta: Record<
 };
 
 const missionViewByType: Record<
-  MissionTypeDto,
+  MissionTypeResponseDto,
   { groupKey: MascotMissionGroup['key']; icon: MascotMissionIcon }
 > = {
   DAILY_ATTENDANCE: { groupKey: 'daily', icon: 'attendance' },
@@ -76,7 +76,7 @@ const missionViewByType: Record<
   TEAM_LEVEL_UP: { groupKey: 'team', icon: 'target' },
 };
 
-const fallbackMashong: MashongDto = {
+const fallbackMashong: GetMashongResponseDto = {
   id: 1,
   platform: 'NODE',
   level: 3,
@@ -85,7 +85,7 @@ const fallbackMashong: MashongDto = {
   goalPopcorn: 500,
 };
 
-const fallbackPopcorn: PopcornDto = {
+const fallbackPopcorn: GetPopcornResponseDto = {
   memberId: 1,
   popcorn: 1,
 };
@@ -111,8 +111,8 @@ export function mapMascotSnapshot({
   popcorn,
   attendanceSeq,
 }: {
-  mashong: MashongDto;
-  popcorn: PopcornDto;
+  mashong: GetMashongResponseDto;
+  popcorn: GetPopcornResponseDto;
   attendanceSeq: number;
 }): MascotSnapshot {
   const platform = platformView[mashong.platform] ?? platformView.NODE;
@@ -153,7 +153,9 @@ export function mapMascotSnapshot({
   };
 }
 
-export function mapMissionGroups(response: MissionsDto): MascotMissionGroup[] {
+export function mapMissionGroups(
+  response: GetMissionsResponseDto,
+): MascotMissionGroup[] {
   const grouped: Record<MascotMissionGroup['key'], MascotMission[]> = {
     daily: [],
     personal: [],
@@ -191,7 +193,7 @@ export function createMissionRewardPopup(
 
 export function mapAttendanceSnapshot(
   snapshot: MascotSnapshot,
-  attendance: AttendanceDto,
+  attendance: CheckAttendanceResponseDto,
 ): MascotSnapshot {
   return {
     ...snapshot,
@@ -200,7 +202,7 @@ export function mapAttendanceSnapshot(
 }
 
 function mapMission(
-  mission: MissionDto,
+  mission: MissionResponseDto,
   icon: MascotMissionIcon,
 ): MascotMission {
   const isRewarded = mission.isRewarded === 1;
