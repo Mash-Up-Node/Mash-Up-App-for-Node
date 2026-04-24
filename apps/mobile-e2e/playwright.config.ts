@@ -24,27 +24,28 @@ export default defineConfig({
   },
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'pnpm nx run @mashup/mobile:preview',
+    command:
+      'NX_SKIP_NX_CACHE=true VITE_ENABLE_MSW=true pnpm nx run @mashup/mobile:build && pnpm nx run @mashup/mobile:preview',
     url: 'http://localhost:4310',
-    reuseExistingServer: !process.env['CI'],
-    cwd: workspaceRoot
+    reuseExistingServer: false,
+    cwd: workspaceRoot,
   },
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
     },
 
     {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
     },
 
     {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
     },
-    
+
     // Uncomment for mobile browsers support
     /* {
       name: 'Mobile Chrome',
