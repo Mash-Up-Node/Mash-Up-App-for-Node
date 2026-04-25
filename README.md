@@ -78,6 +78,27 @@ apps/mobile/src/
 
 ## 핵심 개념
 
+### 실행 페이즈
+
+현재 앱은 API 연결 방식에 따라 세 가지 페이즈를 사용합니다.
+
+- `mock`: 앱 내부 mock adapter를 사용합니다.
+- `development`: 로컬에서 띄운 백엔드 서버에 연결합니다.
+- `production`: 배포 또는 외부 서버에 연결합니다.
+
+```bash
+pnpm web:mock
+pnpm web:development
+pnpm web:production
+```
+
+로컬 백엔드 서버 기본 주소는 다음과 같습니다.
+
+- 브라우저/iOS 시뮬레이터: `http://localhost:3000`
+- Android 에뮬레이터: `http://10.0.2.2:3000`
+
+Android 에뮬레이터는 `localhost`가 Mac이 아니라 에뮬레이터 자신을 가리키기 때문에 별도 development 빌드 명령을 사용합니다.
+
 ### `build`
 
 웹 앱을 실제 배포 산출물로 만듭니다.
@@ -455,28 +476,3 @@ pnpm --filter @mashup/mobile exec cap sync
 - Signing 확인
 - Archive
 - App Store Connect 업로드 또는 IPA export
-
----
-
-Archive가 뭐냐면, Xcode가 배포용으로 보관하는 앱 빌드 묶음입니다. Apple 문서 설명대로, 디버깅 정보까지 포함한 빌드를 번들로 저장해두고, 이후 선택한 배포 방식에 맞게 Xcode가 다시 포장합니다. 그래서 TestFlight 업로드, App Store 업로드, Ad Hoc 배포, IPA export 같은 건 보통 Archive가 먼저 필요하고, 내가 Xcode에서 바로 Run 해서 테스트하는 건 Archive가 필요 없습니다. Sources: Distributing your app for beta testing and releases, Xcode Help Topics
-
-네 iPhone에서만 테스트하려면 가장 간단한 건 Xcode에서 직접 실행입니다. 흐름은 이렇습니다.
-
-iPhone에서 Developer Mode 활성화
-아이폰을 Mac에 연결하거나 Xcode와 페어링
-Xcode Settings > Accounts에 Apple 계정 추가
-프로젝트 Signing & Capabilities에서 팀 선택
-실행 대상(run destination)으로 네 iPhone 선택
-Run
-Xcode는 자동 서명이 켜져 있으면 개발용 프로비저닝 프로파일을 만들어줍니다. 무료 Apple 계정(Personal Team)으로도 개인용 온디바이스 테스트는 가능하지만, Apple 기준 제한이 있습니다: 등록 가능한 App ID와 기기 수가 적고, 프로비저닝이 7일마다 만료될 수 있습니다. Sources: Running your app in Simulator or on a device, Devices and Simulator, Choosing a Membership
-다른 사람 폰에서도 테스트하려면 보통 두 방법이 있습니다.
-
-TestFlight
-가장 권장입니다. Archive 후 App Store Connect에 업로드해서 배포합니다. 외부 테스터는 최대 10,000명까지 가능하고, 링크나 이메일로 초대할 수 있습니다. 다만 이건 Apple Developer Program 유료 멤버십이 필요하고, 외부 테스터는 첫 빌드에서 Beta App Review가 걸릴 수 있습니다.
-Ad Hoc 배포
-소수 인원에게 직접 .ipa를 배포하는 방식입니다. 이것도 유료 멤버십이 필요하고, 상대방 기기 UDID를 등록하고 Ad Hoc provisioning profile을 만들어야 합니다. Apple은 기기 등록을 제품군당 연 100대까지 허용합니다. 소규모 폐쇄 테스트엔 가능하지만, 운영은 TestFlight보다 번거롭습니다.
-정리하면:
-
-내 폰 테스트: Xcode Run, Archive 불필요
-다른 사람 폰 테스트: 보통 TestFlight, 이때는 Archive 필요
-IPA가 꼭 필요한 경우: Ad Hoc 같은 수동 배포 때
