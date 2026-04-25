@@ -5,13 +5,8 @@ import type {
   CarrotTab,
 } from '../../app/types';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
-import {
-  icon16,
-  icon18,
-  icon24,
-  icon26,
-} from '../../shared/ui/icon-styles.css';
-import { IconArrowLeft, IconCarrot, IconQuestion } from '../../shared/ui/icons';
+import { icon16, icon18, icon26 } from '../../shared/ui/icon-styles.css';
+import { IconArrowLeft, IconCarrot } from '../../shared/ui/icons';
 import * as layout from '../../shared/ui/layout/PageLayout.css';
 import { CarrotHeroArt } from '../../shared/ui/illustrations';
 import { cx } from '../../shared/utils/cx';
@@ -23,7 +18,10 @@ type CarrotPageProps = {
   tab: CarrotTab;
   onBack: () => void;
   onTabChange: (tab: CarrotTab) => void;
-  onShake?: () => Promise<void>;
+  onShake?: () => void;
+  isFeverActive?: boolean;
+  feverCountdown?: number | null;
+  isShakeSubmitting?: boolean;
 };
 
 type RankedRow =
@@ -62,6 +60,13 @@ const CARROT_PARTICLES = [
   { left: '31%', top: '57%', rotate: '15deg', scale: 0.32, delay: '0.18s' },
   { left: '64%', top: '54%', rotate: '-22deg', scale: 0.4, delay: '0.26s' },
   { left: '89%', top: '63%', rotate: '13deg', scale: 0.34, delay: '0.14s' },
+];
+const FEVER_PARTICLES = [
+  { left: '8%', top: '12%', rotate: '-28deg', scale: 0.48, delay: '0s' },
+  { left: '28%', top: '4%', rotate: '18deg', scale: 0.36, delay: '0.12s' },
+  { left: '68%', top: '16%', rotate: '-18deg', scale: 0.42, delay: '0.24s' },
+  { left: '80%', top: '48%', rotate: '22deg', scale: 0.4, delay: '0.08s' },
+  { left: '16%', top: '70%', rotate: '-14deg', scale: 0.34, delay: '0.18s' },
 ];
 
 function formatScore(score: number) {
@@ -139,6 +144,17 @@ export function CarrotPage(props: CarrotPageProps) {
   const showMyRankCard = createMemo(
     () => myRankValue() != null && myScoreValue() != null,
   );
+  const ctaLabel = createMemo(() => {
+    if (props.isFeverActive) {
+      return '피버 당근 흔들기';
+    }
+
+    if (props.isShakeSubmitting) {
+      return '점수 반영 중...';
+    }
+
+    return '당근 더 흔들기';
+  });
 
   const scrollToTop = () => {
     rootRef?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -151,7 +167,7 @@ export function CarrotPage(props: CarrotPageProps) {
       window.clearTimeout(showerTimer);
     }
 
-    scrollToTop();
+    // scrollToTop();
     setShowerActive(true);
     setQuoteIndex((current) => current + 1);
     void props.onShake?.();
@@ -216,6 +232,27 @@ export function CarrotPage(props: CarrotPageProps) {
         </div>
       </Show>
 
+      <Show when={props.isFeverActive}>
+        <div class={styles.feverLayer} aria-live="polite">
+          <For each={FEVER_PARTICLES}>
+            {(particle) => (
+              <div
+                class={styles.feverParticle}
+                style={`left:${particle.left};top:${particle.top};transform:rotate(${particle.rotate}) scale(${particle.scale});animation-delay:${particle.delay};`}
+              >
+                <CarrotHeroArt />
+              </div>
+            )}
+          </For>
+          <div class={styles.feverCopy}>
+            <strong class={styles.feverTitle}>Fever Time</strong>
+            <span class={styles.feverCountdown}>
+              {props.feverCountdown ?? 3}
+            </span>
+          </div>
+        </div>
+      </Show>
+
       <header
         class={cx(
           layout.subPageHeader,
@@ -233,7 +270,7 @@ export function CarrotPage(props: CarrotPageProps) {
           <IconArrowLeft class={icon26} />
         </IconButton>
         <strong class={layout.subPageTitle}>당근 흔들기</strong>
-        <IconButton
+        {/* <IconButton
           type="button"
           tone="question"
           size="md"
@@ -241,7 +278,8 @@ export function CarrotPage(props: CarrotPageProps) {
           aria-label="도움말 보기"
         >
           <IconQuestion class={icon24} />
-        </IconButton>
+        </IconButton> */}
+        <span class={layout.subPageSpacer} aria-hidden="true" />
       </header>
 
       <section class={styles.heroSection}>
@@ -389,7 +427,7 @@ export function CarrotPage(props: CarrotPageProps) {
             class={styles.ctaButton}
             onClick={triggerCarrotShower}
           >
-            당근 더 흔들기
+            {ctaLabel()}
           </button>
         </Show>
       </section>

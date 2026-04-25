@@ -6,7 +6,7 @@ import type {
   VerifyInviteCodeResponseDto,
 } from '../../features/auth/api/contracts';
 
-export const validInviteCode = 'NOABWOSN';
+export const validInviteCode = 'MASHNODE';
 
 export const signupRequiredMockResponse: NaverLoginSignupRequiredResponseDto = {
   memberId: 1,

@@ -30,6 +30,29 @@ const carrotRain = keyframes({
   },
 });
 
+const feverFloat = keyframes({
+  '0%': {
+    opacity: 0,
+    transform: 'translate3d(0, 2rem, 0) scale(0.78) rotate(-8deg)',
+  },
+  '20%': {
+    opacity: 1,
+  },
+  '100%': {
+    opacity: 0.22,
+    transform: 'translate3d(0, -14rem, 0) scale(1.08) rotate(16deg)',
+  },
+});
+
+const feverPulse = keyframes({
+  '0%, 100%': {
+    transform: 'scale(1)',
+  },
+  '50%': {
+    transform: 'scale(1.07)',
+  },
+});
+
 export const root = style([
   subScreen,
   {
@@ -82,6 +105,54 @@ export const carrotParticle = style({
   animation: `${carrotRain} 1.2s ease-out forwards`,
 });
 
+export const feverLayer = style({
+  position: 'absolute',
+  inset: 0,
+  zIndex: 15,
+  display: 'grid',
+  placeItems: 'center',
+  pointerEvents: 'none',
+  overflow: 'hidden',
+  background:
+    'radial-gradient(circle at 50% 36%, rgba(255,255,255,0.1), rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.9) 100%)',
+});
+
+export const feverParticle = style({
+  position: 'absolute',
+  width: '8rem',
+  height: '8rem',
+  opacity: 0,
+  filter: 'drop-shadow(0 0 1.6rem rgba(255, 255, 255, 0.9))',
+  animation: `${feverFloat} 3s ease-out infinite`,
+});
+
+export const feverCopy = style({
+  position: 'relative',
+  zIndex: 1,
+  display: 'grid',
+  justifyItems: 'center',
+  gap: '1.2rem',
+  color: semanticVars.color.textInverse,
+  textAlign: 'center',
+  animation: `${feverPulse} 900ms ease-in-out infinite`,
+});
+
+export const feverTitle = style({
+  fontSize: '4.4rem',
+  fontWeight: vars.font.weightBold,
+  letterSpacing: '-0.08em',
+  textShadow:
+    '0 0 0.4rem #ffffff, 0 0 1.2rem rgba(255,255,255,0.8), 0.4rem 0.4rem 0 rgba(37, 39, 46, 0.95)',
+});
+
+export const feverCountdown = style({
+  fontSize: '5.6rem',
+  fontWeight: vars.font.weightBold,
+  lineHeight: 1,
+  textShadow:
+    '0 0 0.4rem #ffffff, 0 0 1.2rem rgba(255,255,255,0.8), 0.4rem 0.4rem 0 rgba(37, 39, 46, 0.95)',
+});
+
 globalStyle(`${heroArtFrame} > *`, {
   width: '100%',
   height: '100%',
@@ -89,6 +160,12 @@ globalStyle(`${heroArtFrame} > *`, {
 });
 
 globalStyle(`${carrotParticle} > *`, {
+  width: '100%',
+  height: '100%',
+  objectFit: 'contain',
+});
+
+globalStyle(`${feverParticle} > *`, {
   width: '100%',
   height: '100%',
   objectFit: 'contain',

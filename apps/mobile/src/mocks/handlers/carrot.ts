@@ -22,6 +22,8 @@ function isKnownRound(roundId: number | undefined) {
   return danggnRoundsMockResponse.some((round) => round.roundId === roundId);
 }
 
+let feverRequestCount = 0;
+
 export const carrotHandlers = [
   http.get('*/danggns/rounds', () => json(danggnRoundsMockResponse)),
 
@@ -54,8 +56,10 @@ export const carrotHandlers = [
       );
     }
 
+    feverRequestCount += 1;
+
     return json({
-      isFeverAllowed: false,
+      isFeverAllowed: feverRequestCount % 2 === 0,
       remainingCooltime: 0,
     });
   }),

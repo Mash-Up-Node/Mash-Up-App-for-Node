@@ -1,5 +1,6 @@
 import type { CarrotRankingSnapshot } from '../../../app/types';
 import { carrotApi } from '../api/client';
+import type { CreateDanggnShakeResponseDto } from '../api/contracts';
 import { mapCarrotRankingSnapshot } from './mappers';
 
 export type FetchCurrentDanggnRoundResult = {
@@ -35,16 +36,21 @@ export async function refreshDanggnRound(
   return mapCarrotRankingSnapshot(roundResponse.data);
 }
 
-export async function shakeDanggn(roundId: number) {
-  const feverResponse = await carrotApi
-    .requestFever({ roundId })
-    .then((response) => response.data)
-    .catch(() => ({ isFeverAllowed: false, remainingCooltime: 0 }));
+export async function requestDanggnFever(roundId: number) {
+  const feverResponse = await carrotApi.requestFever({ roundId });
 
+  return feverResponse.data;
+}
+
+export async function submitDanggnShakeBatch(request: {
+  roundId: number;
+  shakeCount: number;
+  isFever: boolean;
+}): Promise<CreateDanggnShakeResponseDto> {
   const shakeResponse = await carrotApi.shake({
-    roundId,
-    shakeCount: feverResponse.isFeverAllowed ? 2 : 1,
-    isFever: feverResponse.isFeverAllowed,
+    roundId: request.roundId,
+    shakeCount: request.shakeCount,
+    isFever: request.isFever,
     sentAt: new Date().toISOString(),
   });
 

@@ -83,6 +83,8 @@ function isKnownDanggnRound(roundId: number | undefined) {
   return danggnRoundsMockResponse.some((round) => round.roundId === roundId);
 }
 
+let danggnFeverRequestCount = 0;
+
 function getSeminarDetail(seminarId: string) {
   return seminarDetailsMockResponse[seminarId] ?? null;
 }
@@ -355,8 +357,10 @@ async function resolveCarrot(request: Request, _url: URL, path: string) {
       );
     }
 
+    danggnFeverRequestCount += 1;
+
     return json({
-      isFeverAllowed: false,
+      isFeverAllowed: danggnFeverRequestCount % 2 === 0,
       remainingCooltime: 0,
     });
   }

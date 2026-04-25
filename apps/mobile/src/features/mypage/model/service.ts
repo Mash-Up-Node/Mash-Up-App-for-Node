@@ -13,7 +13,7 @@ export async function fetchMyPage(): Promise<FetchMyPageResult> {
       setTimeout(resolve, ms);
     });
   }
-  await wait(1000);
+  await wait(300);
   const profileResponse = await mypageApi.getMe();
   const profile = profileResponse.data;
   const historyResponse = await mypageApi.getScoreHistories({

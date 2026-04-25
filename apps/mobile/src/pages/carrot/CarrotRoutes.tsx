@@ -6,8 +6,8 @@ import { useAppServices } from '../../app/providers/AppServicesProvider';
 import {
   fetchCurrentDanggnRound,
   refreshDanggnRound,
-  shakeDanggn,
 } from '../../features/carrot/model/service';
+import { useDanggnShakeBatch } from '../../features/carrot/model/useDanggnShakeBatch';
 import { carrotRankingSnapshot } from '../../shared/mocks/demo-data';
 import { CarrotPage } from './CarrotPage';
 
@@ -26,21 +26,19 @@ export function CarrotRoute() {
     setSnapshot(await refreshDanggnRound(targetRoundId));
   };
 
-  const handleShake = async () => {
-    const currentRoundId = roundId();
-
-    if (!currentRoundId) {
-      return;
-    }
-
-    try {
-      const result = await shakeDanggn(currentRoundId);
-      await refreshRound(currentRoundId);
-      showFlash('success', `당근 점수 +${result.appliedScore}`);
-    } catch {
-      showFlash('error', '당근 흔들기에 실패했어요.');
-    }
-  };
+  const shakeBatch = useDanggnShakeBatch({
+    getRoundId: roundId,
+    showFlash,
+    onBatchApplied: async (result, context) => {
+      await refreshRound();
+      showFlash(
+        result.isFeverApplied ? 'success' : 'info',
+        context.isFever
+          ? `피버 점수 +${result.appliedScore}`
+          : `당근 점수 +${result.appliedScore}`,
+      );
+    },
+  });
 
   onMount(() => {
     void fetchCurrentDanggnRound()
@@ -59,7 +57,10 @@ export function CarrotRoute() {
       tab={carrotTab()}
       onBack={goBack}
       onTabChange={setCarrotTab}
-      onShake={handleShake}
+      onShake={shakeBatch.registerShake}
+      isFeverActive={shakeBatch.isFeverActive()}
+      feverCountdown={shakeBatch.feverCountdown()}
+      isShakeSubmitting={shakeBatch.isSubmitting()}
     />
   );
 }
