@@ -346,7 +346,7 @@ export function AuthProvider(props: { children: JSX.Element }) {
     const currentSession = session();
 
     try {
-      if (currentSession) {
+      if (currentSession?.refreshToken) {
         await authApi.logout({ refreshToken: currentSession.refreshToken });
       }
     } catch {

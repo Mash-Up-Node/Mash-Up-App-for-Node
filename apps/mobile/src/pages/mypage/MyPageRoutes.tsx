@@ -1,8 +1,10 @@
 import type { RouteSectionProps } from '@solidjs/router';
 import { useNavigate } from '@solidjs/router';
 import {
+  Match,
   type Accessor,
   type JSX,
+  Switch,
   createContext,
   createMemo,
   createSignal,
@@ -10,17 +12,27 @@ import {
   useContext,
 } from 'solid-js';
 import { routes } from '../../app/navigation/routes';
+import {
+  getRouteErrorMessage,
+  routeError,
+  routeLoading,
+  routeSuccess,
+  type RouteLoadState,
+} from '../../app/navigation/route-state';
 import { useBackNavigation } from '../../app/navigation/useBackNavigation';
 import { useAppServices } from '../../app/providers/AppServicesProvider';
-import { useProfile } from '../../app/providers/ProfileProvider';
 import type {
   ActivityCardDraft,
   ActivityCardSnapshot,
   ActivityEntry,
   MyPageSnapshot,
 } from '../../app/types';
-import { fetchMyPage } from '../../features/mypage/model/service';
+import {
+  fetchMyPage,
+  type FetchMyPageResult,
+} from '../../features/mypage/model/service';
 import { activityHistory, myPageSnapshot } from '../../shared/mocks/demo-data';
+import { RouteStatusPage } from '../../shared/ui/route-status/RouteStatusPage';
 import { ActivityCardEditPage } from './ActivityCardEditPage';
 import { ActivityCardPreviewPage } from './ActivityCardPreviewPage';
 import { MyPage } from './MyPage';
@@ -60,8 +72,11 @@ function useMyPageFlow() {
 }
 
 export function MyPageRoutes(props: RouteSectionProps) {
-  const profile = useProfile();
   const { showFlash } = useAppServices();
+  const [pageState, setPageState] =
+    createSignal<RouteLoadState<FetchMyPageResult>>(
+      routeLoading<FetchMyPageResult>(),
+    );
   const [snapshot, setSnapshot] = createSignal<MyPageSnapshot>(myPageSnapshot);
   const [history, setHistory] = createSignal<ActivityEntry[]>(activityHistory);
   const [activityCardIndex, setActivityCardIndex] = createSignal(0);
@@ -128,41 +143,64 @@ export function MyPageRoutes(props: RouteSectionProps) {
     }));
   };
 
-  onMount(() => {
+  const loadMyPage = () => {
+    setPageState(routeLoading<FetchMyPageResult>());
+
     void fetchMyPage()
       .then((result) => {
         setSnapshot(result.snapshot);
         setHistory(result.history);
         setActivityCardDraft(result.snapshot.editableCard);
-        profile.setNickname(result.snapshot.nickname);
-
-        const platformLabel = result.snapshot.editableCard.platformLabel;
-        const studyKey = result.snapshot.editableCard.generationLabel;
-
-        profile.setPlatform(platformLabel);
-        profile.setStudyKey(studyKey);
+        setPageState(routeSuccess(result));
       })
       .catch(() => {
+        setPageState(
+          routeError<FetchMyPageResult>(
+            '마이페이지 정보를 다시 불러와야 할 것 같아요.',
+          ),
+        );
         showFlash('error', '마이페이지 정보를 불러오지 못했어요.');
       });
+  };
+
+  onMount(() => {
+    loadMyPage();
   });
 
   return (
-    <MyPageFlowContext.Provider
-      value={{
-        snapshot,
-        history,
-        activityCardIndex,
-        activityCardDraft,
-        activityCards,
-        activeActivityCard,
-        canSaveActivityCard,
-        setActivityCardIndex,
-        cycleActivityCardField,
-      }}
-    >
-      {props.children as JSX.Element}
-    </MyPageFlowContext.Provider>
+    <Switch>
+      <Match when={pageState().status === 'loading'}>
+        <RouteStatusPage isLoading />
+      </Match>
+      <Match when={pageState().status === 'error'}>
+        <RouteStatusPage
+          title="마이페이지를 불러오지 못했어요"
+          message={getRouteErrorMessage(
+            pageState(),
+            '잠시 후 다시 시도해주세요.',
+          )}
+          actionLabel="다시 불러오기"
+          onAction={loadMyPage}
+        />
+      </Match>
+      <Match when={pageState().status === 'success'}>
+        <MyPageFlowContext.Provider
+          value={{
+            snapshot,
+            history,
+            activityCardIndex,
+            activityCardDraft,
+            activityCards,
+            activeActivityCard,
+            canSaveActivityCard,
+            setActivityCardIndex,
+            cycleActivityCardField,
+          }}
+        >
+          {props.children as JSX.Element}
+        </MyPageFlowContext.Provider>
+      </Match>
+    </Switch>
   );
 }
 
@@ -190,7 +228,6 @@ export function MyPageHomeRoute() {
 
 export function ActivityCardPreviewRoute() {
   const navigate = useNavigate();
-  const profile = useProfile();
   const flow = useMyPageFlow();
   const { showFlash } = useAppServices();
   const goBack = useBackNavigation(routes.mypage);
@@ -198,7 +235,7 @@ export function ActivityCardPreviewRoute() {
   return (
     <ActivityCardPreviewPage
       card={flow.activeActivityCard()}
-      nickname={profile.displayName()}
+      nickname={flow.snapshot().nickname}
       onBack={goBack}
       onDownload={() =>
         showFlash('info', '다운로드 기능은 다음 단계에서 이어서 연결할게요.')

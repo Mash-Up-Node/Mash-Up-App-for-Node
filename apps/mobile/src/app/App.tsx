@@ -197,6 +197,7 @@ function AuthProfileBridge() {
     const member = auth.member();
 
     if (!member) {
+      profile.resetProfile();
       return;
     }
 

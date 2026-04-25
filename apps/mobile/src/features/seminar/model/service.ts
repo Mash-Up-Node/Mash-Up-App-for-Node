@@ -22,6 +22,12 @@ export type FetchSeminarHomeResult = {
 };
 
 export async function fetchSeminarHome(): Promise<FetchSeminarHomeResult> {
+  function wait(ms: number) {
+    return new Promise<void>((resolve) => {
+      setTimeout(resolve, ms);
+    });
+  }
+  await wait(1000);
   const [weeklyResponse, seminarsResponse] = await Promise.all([
     seminarApi.getWeekly(),
     seminarApi.getSeminars(),

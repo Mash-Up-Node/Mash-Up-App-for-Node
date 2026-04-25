@@ -6,7 +6,6 @@ import {
   createSignal,
   useContext,
 } from 'solid-js';
-import { defaultProfile } from '../../shared/mocks/demo-data';
 
 type ProfileState = {
   nickname: Accessor<string>;
@@ -16,17 +15,21 @@ type ProfileState = {
   setNickname: (value: string) => void;
   setPlatform: (value: string) => void;
   setStudyKey: (value: string) => void;
+  resetProfile: () => void;
 };
 
 const ProfileContext = createContext<ProfileState>();
 
 export function ProfileProvider(props: { children: JSX.Element }) {
-  const [nickname, setNickname] = createSignal(defaultProfile.nickname);
-  const [platform, setPlatform] = createSignal(defaultProfile.platform);
-  const [studyKey, setStudyKey] = createSignal(defaultProfile.studyKey);
-  const displayName = createMemo(
-    () => nickname().trim() || defaultProfile.nickname,
-  );
+  const [nickname, setNickname] = createSignal('');
+  const [platform, setPlatform] = createSignal('');
+  const [studyKey, setStudyKey] = createSignal('');
+  const displayName = createMemo(() => nickname().trim());
+  const resetProfile = () => {
+    setNickname('');
+    setPlatform('');
+    setStudyKey('');
+  };
 
   return (
     <ProfileContext.Provider
@@ -38,6 +41,7 @@ export function ProfileProvider(props: { children: JSX.Element }) {
         setNickname,
         setPlatform,
         setStudyKey,
+        resetProfile,
       }}
     >
       {props.children}

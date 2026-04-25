@@ -8,6 +8,12 @@ export type FetchMyPageResult = {
 };
 
 export async function fetchMyPage(): Promise<FetchMyPageResult> {
+  function wait(ms: number) {
+    return new Promise<void>((resolve) => {
+      setTimeout(resolve, ms);
+    });
+  }
+  await wait(1000);
   const profileResponse = await mypageApi.getMe();
   const profile = profileResponse.data;
   const historyResponse = await mypageApi.getScoreHistories({
