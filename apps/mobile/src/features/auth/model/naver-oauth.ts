@@ -1,3 +1,5 @@
+import { getApiMode, shouldEnableMsw } from '../../../shared/api/mode';
+
 const NAVER_AUTHORIZE_URL = 'https://nid.naver.com/oauth2.0/authorize';
 const NAVER_OAUTH_STATE_KEY = 'mashup.auth.naverState';
 
@@ -23,11 +25,11 @@ export function getNaverRedirectUri() {
 }
 
 export function shouldUseMockNaverLogin() {
-  const mswEnabled =
-    import.meta.env.VITE_ENABLE_MSW === 'true' ||
-    (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false');
-
-  return mswEnabled || !import.meta.env.VITE_NAVER_CLIENT_ID;
+  return (
+    getApiMode() === 'mock' ||
+    shouldEnableMsw() ||
+    !import.meta.env.VITE_NAVER_CLIENT_ID
+  );
 }
 
 export function createNaverOauthState() {

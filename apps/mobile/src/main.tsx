@@ -13,11 +13,21 @@ if (!root) {
 }
 
 async function enableMocking() {
-  const shouldEnableMocking =
-    import.meta.env.VITE_ENABLE_MSW === 'true' ||
-    (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false');
+  if (import.meta.env.VITE_API_MODE === 'mock') {
+    const { installNativeMockAdapter } = await import('./mocks/native');
 
-  if (!shouldEnableMocking) {
+    installNativeMockAdapter();
+
+    return;
+  }
+
+  const apiMode = import.meta.env.VITE_API_MODE;
+  const shouldEnableMsw =
+    (!apiMode || apiMode === 'msw') &&
+    (import.meta.env.VITE_ENABLE_MSW === 'true' ||
+      (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false'));
+
+  if (!shouldEnableMsw) {
     return;
   }
 
