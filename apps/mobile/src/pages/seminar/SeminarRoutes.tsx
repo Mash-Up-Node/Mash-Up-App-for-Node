@@ -1,12 +1,23 @@
 import { useNavigate, useParams, useSearchParams } from '@solidjs/router';
-import { createMemo } from 'solid-js';
-import type { ScheduleDetail, ScheduleTab } from '../../app/types';
+import { createEffect, createMemo, createSignal, onMount } from 'solid-js';
+import type {
+  ScheduleDetail,
+  ScheduleGroup,
+  ScheduleTab,
+  WeeklyScheduleCard,
+} from '../../app/types';
 import { routes } from '../../app/navigation/routes';
 import { useBackNavigation } from '../../app/navigation/useBackNavigation';
 import { useAppServices } from '../../app/providers/AppServicesProvider';
 import {
+  fetchScheduleDetail,
+  fetchSeminarHome,
+} from '../../features/seminar/model/service';
+import {
   defaultScheduleId,
+  scheduleGroups,
   scheduleDetails,
+  weeklySchedule,
 } from '../../shared/mocks/demo-data';
 import { scheduleMascotFeedingReminder } from '../../shared/native/notifications';
 import { ScheduleDetailPage } from './ScheduleDetailPage';
@@ -37,6 +48,11 @@ export function SeminarRoute() {
   const [searchParams, setSearchParams] =
     useSearchParams<SeminarSearchParams>();
   const { showFlash } = useAppServices();
+  const [daysUntilNextSeminar, setDaysUntilNextSeminar] = createSignal(11);
+  const [weeklyScheduleSnapshot, setWeeklyScheduleSnapshot] =
+    createSignal<WeeklyScheduleCard | null>(weeklySchedule);
+  const [scheduleGroupSnapshots, setScheduleGroupSnapshots] =
+    createSignal<ScheduleGroup[]>(scheduleGroups);
 
   const tab = createMemo<ScheduleTab>(() =>
     searchParams.tab === 'all' ? 'all' : 'week',
@@ -51,17 +67,27 @@ export function SeminarRoute() {
   };
 
   const openScheduleDetail = (scheduleId: string) => {
-    if (!(scheduleId in scheduleDetails)) {
-      showFlash('error', '선택한 일정을 찾지 못했어요.');
-      return;
-    }
-
     navigate(routes.scheduleDetail(scheduleId));
   };
+
+  onMount(() => {
+    void fetchSeminarHome()
+      .then((result) => {
+        setDaysUntilNextSeminar(result.daysUntilNextSeminar);
+        setWeeklyScheduleSnapshot(result.weeklySchedule);
+        setScheduleGroupSnapshots(result.scheduleGroups);
+      })
+      .catch(() => {
+        showFlash('error', '세미나 일정을 불러오지 못했어요.');
+      });
+  });
 
   return (
     <SeminarPage
       tab={tab()}
+      daysUntilNextSeminar={daysUntilNextSeminar()}
+      weeklySchedule={weeklyScheduleSnapshot()}
+      scheduleGroups={scheduleGroupSnapshots()}
       onTabChange={(nextTab) =>
         setSearchParams(
           { tab: nextTab === 'week' ? null : nextTab },
@@ -81,10 +107,21 @@ export function ScheduleDetailRoute() {
   const goBack = useBackNavigation(routes.seminar);
   const { showFlash } = useAppServices();
 
-  const detail = createMemo<ScheduleDetail>(
-    () =>
-      scheduleDetails[params.scheduleId] ?? scheduleDetails[defaultScheduleId],
-  );
+  const getFallbackDetail = () =>
+    scheduleDetails[params.scheduleId] ?? scheduleDetails[defaultScheduleId];
+  const [detail, setDetail] = createSignal<ScheduleDetail>(getFallbackDetail());
+
+  createEffect(() => {
+    const scheduleId = params.scheduleId;
+
+    setDetail(getFallbackDetail());
+
+    void fetchScheduleDetail(scheduleId)
+      .then(setDetail)
+      .catch(() => {
+        showFlash('error', '상세 스케줄을 불러오지 못했어요.');
+      });
+  });
 
   const copyAddress = async () => {
     try {

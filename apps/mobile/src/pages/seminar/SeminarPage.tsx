@@ -1,6 +1,9 @@
 import { Show, type Accessor } from 'solid-js';
-import type { ScheduleTab } from '../../app/types';
-import { weeklySchedule } from '../../shared/mocks/demo-data';
+import type {
+  ScheduleGroup,
+  ScheduleTab,
+  WeeklyScheduleCard as WeeklyScheduleCardModel,
+} from '../../app/types';
 import { Button } from '../../shared/ui/button/Button';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
 import { icon24 } from '../../shared/ui/icon-styles.css';
@@ -14,6 +17,9 @@ import { WeeklyScheduleCard } from './WeeklyScheduleCard';
 
 type SeminarPageProps = {
   tab: ScheduleTab;
+  daysUntilNextSeminar: number;
+  weeklySchedule: WeeklyScheduleCardModel | null;
+  scheduleGroups: ScheduleGroup[];
   onTabChange: (tab: ScheduleTab) => void;
   onOpenMore: () => void;
   onFeedMascot: () => void;
@@ -28,7 +34,10 @@ export function SeminarPage(props: SeminarPageProps) {
           <h1 class={styles.heroTitle}>
             다음 세미나 일정까지
             <br />
-            <span class={styles.heroAccent}>11일</span> 남았습니다!
+            <span class={styles.heroAccent}>
+              {props.daysUntilNextSeminar}일
+            </span>{' '}
+            남았습니다!
           </h1>
         </div>
 
@@ -70,13 +79,16 @@ export function SeminarPage(props: SeminarPageProps) {
         when={props.tab === 'week'}
         fallback={
           <div class={styles.allPanel}>
-            <ScheduleTimeline onSelectSchedule={props.onOpenScheduleDetail} />
+            <ScheduleTimeline
+              groups={props.scheduleGroups}
+              onSelectSchedule={props.onOpenScheduleDetail}
+            />
           </div>
         }
       >
         <section class={styles.weekPanel}>
           <Show
-            when={weeklySchedule}
+            when={props.weeklySchedule}
             fallback={
               <div class={styles.freeState}>
                 <div class={styles.freeIllustrationFrame}>
@@ -106,7 +118,7 @@ export function SeminarPage(props: SeminarPageProps) {
               </div>
             }
           >
-            {(schedule: Accessor<NonNullable<typeof weeklySchedule>>) => (
+            {(schedule: Accessor<WeeklyScheduleCardModel>) => (
               <WeeklyScheduleCard
                 schedule={schedule()}
                 onOpen={props.onOpenScheduleDetail}

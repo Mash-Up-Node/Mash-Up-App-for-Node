@@ -1,5 +1,5 @@
 import { For, Show } from 'solid-js';
-import { scheduleGroups } from '../../shared/mocks/demo-data';
+import type { ScheduleGroup } from '../../app/types';
 import { icon18 } from '../../shared/ui/icon-styles.css';
 import { MascotHeroArt } from '../../shared/ui/illustrations';
 import { IconClock, IconPin } from '../../shared/ui/icons';
@@ -8,6 +8,7 @@ import { SeminarAssetImage, seminarAssetPaths } from './seminarAssets';
 import * as styles from './ScheduleTimeline.css';
 
 type ScheduleTimelineProps = {
+  groups: ScheduleGroup[];
   onSelectSchedule: (scheduleId: string) => void;
 };
 
@@ -15,7 +16,7 @@ export function ScheduleTimeline(props: ScheduleTimelineProps) {
   return (
     <div class={styles.root}>
       <Show
-        when={scheduleGroups.length > 0}
+        when={props.groups.length > 0}
         fallback={
           <div class={styles.emptyState}>
             <SeminarAssetImage
@@ -35,9 +36,11 @@ export function ScheduleTimeline(props: ScheduleTimelineProps) {
           </div>
         }
       >
-        <For each={scheduleGroups}>
+        <For each={props.groups}>
           {(group) => (
-            <section class={cx(styles.monthSection, styles.monthSectionSpacing)}>
+            <section
+              class={cx(styles.monthSection, styles.monthSectionSpacing)}
+            >
               <h2 class={styles.monthTitle}>{group.month}</h2>
               <div class={styles.list}>
                 <For each={group.items}>
@@ -51,7 +54,9 @@ export function ScheduleTimeline(props: ScheduleTimelineProps) {
                         type="button"
                         class={cx(
                           styles.cardButton,
-                          styles.cardTone[item.highlighted ? 'highlighted' : 'default'],
+                          styles.cardTone[
+                            item.highlighted ? 'highlighted' : 'default'
+                          ],
                         )}
                         onClick={() => props.onSelectSchedule(item.id)}
                       >
