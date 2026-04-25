@@ -1,181 +1,97 @@
-import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
+import { style } from '@vanilla-extract/css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
 import { vars } from '../../shared/styles/tokens.css';
-import { body1, body2, body4, caption1, header1, title1 } from '../../shared/styles/typography.css';
+import {
+  caption1,
+  header1,
+  subtitle2,
+} from '../../shared/styles/typography.css';
 
 export const root = style({
   position: 'relative',
   zIndex: 1,
   display: 'flex',
+  minHeight: '100vh',
   flexDirection: 'column',
   justifyContent: 'space-between',
-  gap: '28px',
-  minHeight: '100vh',
-  padding: '34px 24px 32px',
-  '@media': {
-    'screen and (max-width: 480px)': {
-      paddingLeft: '24px',
-      paddingRight: '24px',
-    },
-  },
+  gap: '3.2rem',
+  padding: '8.4rem 2rem 3.2rem',
 });
 
-export const top = style({
+export const hero = style({
   display: 'grid',
-  gap: '18px',
+  justifyItems: 'center',
+  gap: '1.6rem',
+  textAlign: 'center',
 });
 
-export const brandBadge = style([
+export const brandMark = style({
+  display: 'inline-flex',
+  width: '7.2rem',
+  height: '7.2rem',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: '2.4rem',
+  background: semanticVars.gradient.brandPrimary,
+  color: semanticVars.color.textInverse,
+  fontSize: '3rem',
+  fontWeight: vars.font.weightBold,
+  boxShadow: semanticVars.shadow.fab,
+});
+
+export const brandLabel = style([
   caption1,
   {
-    width: 'fit-content',
-    padding: '10px 14px',
-    border: `1px solid rgba(106, 54, 255, 0.12)`,
-    borderRadius: vars.radius.round,
-    background: 'rgba(255, 255, 255, 0.72)',
+    margin: 0,
     color: semanticVars.color.accentPrimary,
-    boxShadow: '0 10px 24px rgba(106, 54, 255, 0.08)',
   },
 ]);
 
 export const title = style([
   header1,
   {
-    margin: 0,
-    fontSize: 'clamp(2.6rem, 11vw, 4.5rem)',
-    lineHeight: 0.95,
-    letterSpacing: '-0.05em',
+    margin: '1.4rem 0 0',
+    color: semanticVars.color.textPrimary,
+    fontSize: '3.2rem',
+    lineHeight: 1.18,
+    letterSpacing: '-0.04em',
     wordBreak: 'keep-all',
   },
 ]);
 
-export const copy = style([
-  body1,
-  {
-    margin: 0,
-    maxWidth: '31ch',
-    color: semanticVars.color.textSecondary,
-  },
-]);
-
-export const previewGrid = style({
+export const panel = style({
   display: 'grid',
-  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-  gap: '14px',
+  gap: '1.4rem',
 });
 
-export const previewCard = style({
-  position: 'relative',
-  overflow: 'hidden',
-  padding: '18px',
-  border: `1px solid rgba(255, 255, 255, 0.6)`,
-  borderRadius: '28px',
-  color: semanticVars.color.textInverse,
-  boxShadow: '0 18px 32px rgba(110, 101, 186, 0.16)',
-  selectors: {
-    '&::after': {
-      content: '""',
-      position: 'absolute',
-      inset: 'auto -26px -26px auto',
-      width: '120px',
-      height: '120px',
-      borderRadius: '50%',
-      background: 'rgba(255, 255, 255, 0.12)',
+export const naverButton = style([
+  subtitle2,
+  {
+    minHeight: '5.8rem',
+    borderRadius: '1.8rem',
+    background: '#03C75A',
+    color: semanticVars.color.textInverse,
+    boxShadow: '0 1.2rem 2.4rem rgba(3, 199, 90, 0.18)',
+    selectors: {
+      '&:not(:disabled):active': {
+        transform: 'translateY(0.1rem) scale(0.99)',
+      },
+      '&:disabled': {
+        background: '#8BDFAF',
+      },
     },
   },
-});
-
-export const previewTone = styleVariants({
-  primary: {
-    background: 'linear-gradient(145deg, #885fff 0%, #5ea0ff 100%)',
-  },
-  secondary: {
-    background: 'linear-gradient(145deg, #272d38 0%, #4a5672 100%)',
-  },
-});
-
-export const previewEyebrow = style({
-  position: 'relative',
-  zIndex: 1,
-  display: 'block',
-  fontSize: vars.font.sizeCaption1,
-  fontWeight: vars.font.weightMedium,
-  opacity: 0.8,
-});
-
-export const previewValue = style([
-  title1,
-  {
-    position: 'relative',
-    zIndex: 1,
-    display: 'block',
-    marginTop: '14px',
-    fontSize: '2rem',
-    lineHeight: 1,
-  },
 ]);
 
-export const previewMeta = style([
-  caption1,
-  {
-    position: 'relative',
-    zIndex: 1,
-    margin: '12px 0 0',
-    opacity: 0.88,
-  },
-]);
-
-export const panel = style({
-  padding: '24px',
-  border: `1px solid rgba(255, 255, 255, 0.82)`,
-  borderRadius: '32px',
-  background: 'rgba(255, 255, 255, 0.82)',
-  backdropFilter: 'blur(16px)',
-  boxShadow: '0 18px 40px rgba(110, 101, 186, 0.12)',
-});
-
-export const panelHead = style({});
-
-export const panelTitle = style([
-  title1,
-  {
-    margin: 0,
-    fontSize: '1.45rem',
-    letterSpacing: '-0.06em',
-  },
-]);
-
-export const panelCopy = style([
-  body2,
-  {
-    margin: '8px 0 0',
-    color: semanticVars.color.textSecondary,
-  },
-]);
-
-export const field = style({
-  display: 'grid',
-  gap: '10px',
-  marginTop: '18px',
-});
-
-export const fieldLabel = style([
-  body4,
-  {
-    color: semanticVars.color.textSecondary,
-    fontWeight: vars.font.weightBold,
-  },
-]);
-
-export const input = style({
-  padding: '16px 18px',
-  border: `1px solid ${semanticVars.border.subtle}`,
-  borderRadius: vars.radius.md,
-  background: semanticVars.color.fieldSurface,
-  color: semanticVars.color.textPrimary,
-  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.66)',
-});
-
-globalStyle(`${input}::placeholder`, {
-  color: '#b4bccb',
+export const naverSymbol = style({
+  display: 'inline-flex',
+  width: '2.2rem',
+  height: '2.2rem',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: '0.6rem',
+  background: semanticVars.color.textInverse,
+  color: '#03C75A',
+  fontSize: vars.font.sizeSubtitle3,
+  fontWeight: vars.font.weightBold,
 });

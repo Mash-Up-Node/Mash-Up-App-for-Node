@@ -1,17 +1,56 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function enterApp(page: Page) {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '네이버로 시작하기' }).click();
+  await expect(page.getByRole('heading', { name: '회원가입' })).toBeVisible();
+  await page.getByPlaceholder('NOABWOSN').fill('NOABWOSN');
+  await page.getByRole('button', { name: '완료' }).click();
+
+  await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
+}
 
 test('shows the login flow entry screen', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('h1')).toContainText('서버 스터디용 테스트');
-  await expect(page.locator('h1')).toContainText('모바일 웹');
-  await expect(page.getByRole('button', { name: '테스트 시작하기' })).toBeVisible();
+  await expect(page.locator('h1')).toContainText('매쉬업 출첵앱에');
+  await expect(page.locator('h1')).toContainText('오신 걸 환영해요');
+  await expect(
+    page.getByRole('button', { name: '네이버로 시작하기' }),
+  ).toBeVisible();
 });
 
-test('shows the seminar weekly card after entering the demo', async ({ page }) => {
+test('redirects protected routes to login when unauthenticated', async ({
+  page,
+}) => {
+  await page.goto('/mypage');
+
+  await expect(
+    page.getByRole('button', { name: '네이버로 시작하기' }),
+  ).toBeVisible();
+});
+
+test('completes signup with an invite code', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
+  await page.getByRole('button', { name: '네이버로 시작하기' }).click();
+  await expect(page.getByRole('heading', { name: '회원가입' })).toBeVisible();
+  await expect(page.getByText('가입코드를 입력해주세요')).toBeVisible();
+
+  await page.getByPlaceholder('NOABWOSN').fill('QOETRYE');
+  await page.getByRole('button', { name: '완료' }).click();
+  await expect(page.getByText('가입코드가 일치하지 않아요.')).toBeVisible();
+
+  await page.getByPlaceholder('NOABWOSN').fill('NOABWOSN');
+  await page.getByRole('button', { name: '완료' }).click();
+  await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
+});
+
+test('shows the seminar weekly card after entering the demo', async ({
+  page,
+}) => {
+  await enterApp(page);
 
   await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
   await expect(page.getByText('홍길동님의 현재 출석현황이에요')).toBeVisible();
@@ -19,9 +58,8 @@ test('shows the seminar weekly card after entering the demo', async ({ page }) =
 });
 
 test('opens the more page and carrot ranking flow', async ({ page }) => {
-  await page.goto('/');
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: '메뉴 열기' }).click();
 
   await expect(page.getByText('더 보기')).toBeVisible();
@@ -35,9 +73,8 @@ test('opens the more page and carrot ranking flow', async ({ page }) => {
 });
 
 test('opens the birthday empty state page from more', async ({ page }) => {
-  await page.goto('/');
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: '메뉴 열기' }).click();
   await page.getByRole('button', { name: '생일 축하' }).click();
 
@@ -46,13 +83,14 @@ test('opens the birthday empty state page from more', async ({ page }) => {
 });
 
 test('opens the mascot flow and mission page', async ({ page }) => {
-  await page.goto('/');
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: '메뉴 열기' }).click();
   await page.getByRole('button', { name: '매숑이 키우기' }).click();
 
-  await expect(page.getByText('하루에 4번 매숑이를 만나러 와주세요!')).toBeVisible();
+  await expect(
+    page.getByText('하루에 4번 매숑이를 만나러 와주세요!'),
+  ).toBeVisible();
   await page.getByRole('button', { name: '확인' }).click();
 
   await expect(page.getByText('유치원 매숑')).toBeVisible();
@@ -71,9 +109,8 @@ test('opens the mascot flow and mission page', async ({ page }) => {
 });
 
 test('opens and edits the mypage activity card flow', async ({ page }) => {
-  await page.goto('/');
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: '마이페이지' }).click();
 
   await expect(page.getByText('활동 카드')).toBeVisible();
@@ -86,7 +123,9 @@ test('opens and edits the mypage activity card flow', async ({ page }) => {
   await page.getByRole('button', { name: /프로젝트 팀/ }).click();
   await page.getByRole('button', { name: /스태프/ }).click();
 
-  await expect(page.getByRole('heading', { name: '활동 카드 편집' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: '활동 카드 편집' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: '저장' }).click();
 
   await expect(page.getByText('저장 완료!')).toBeVisible();
@@ -95,23 +134,32 @@ test('opens and edits the mypage activity card flow', async ({ page }) => {
 });
 
 test('opens a schedule detail from the all schedule list', async ({ page }) => {
-  await page.goto('/');
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: '전체 일정' }).click();
-  await page.getByRole('button', { name: /프로덕트 디자인팀 세미나/ }).first().click();
+  await page
+    .getByRole('button', { name: /프로덕트 디자인팀 세미나/ })
+    .first()
+    .click();
 
   await expect(page.getByText('상세 스케줄')).toBeVisible();
-  await expect(page.getByRole('heading', { name: '프로덕트 디자인팀 세미나' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '주소 복사하기' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: '프로덕트 디자인팀 세미나' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: '주소 복사하기' }),
+  ).toBeVisible();
   await expect(page.getByText('공지')).toBeVisible();
 });
 
-test('returns to the weekly tab after opening a weekly schedule detail', async ({ page }) => {
-  await page.goto('/');
+test('returns to the weekly tab after opening a weekly schedule detail', async ({
+  page,
+}) => {
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
-  await expect(page.getByRole('button', { name: '이번 주 일정' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: '이번 주 일정' }),
+  ).toBeVisible();
   await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
 
   await page.getByRole('button', { name: /1차 정기 세미나 - \(OT\)/ }).click();
@@ -120,27 +168,34 @@ test('returns to the weekly tab after opening a weekly schedule detail', async (
 
   await page.getByRole('button', { name: '이전 화면으로 돌아가기' }).click();
 
-  await expect(page.getByRole('button', { name: '이번 주 일정' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: '이번 주 일정' }),
+  ).toBeVisible();
   await expect(page.getByRole('button', { name: '전체 일정' })).toBeVisible();
   await expect(page.getByText('1차 정기 세미나 - (OT)')).toBeVisible();
   await expect(page.getByText('2024년 5월')).toHaveCount(0);
 });
 
-test('opens platform attendance overview and member summary sheet', async ({ page }) => {
-  await page.goto('/');
+test('opens platform attendance overview and member summary sheet', async ({
+  page,
+}) => {
+  await enterApp(page);
 
-  await page.getByRole('button', { name: '테스트 시작하기' }).click();
   await page.getByRole('button', { name: /1차 정기 세미나 - \(OT\)/ }).click();
 
   await expect(page.getByText('상세 스케줄')).toBeVisible();
   await page.getByRole('button', { name: '플랫폼 출석현황 보러가기' }).click();
 
-  await expect(page.getByRole('heading', { name: '플랫폼별 출석현황' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: '플랫폼별 출석현황' }),
+  ).toBeVisible();
   await expect(page.getByText('출석체크가 완료되었어요')).toBeVisible();
 
   await page.getByRole('button', { name: 'Android 출석현황 보기' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Android(20명)' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Android(20명)' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: '가길동 출석 정보 보기' }).click();
 
   await expect(page.getByText('활동 점수')).toBeVisible();

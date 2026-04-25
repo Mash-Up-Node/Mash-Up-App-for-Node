@@ -2,7 +2,14 @@ import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Router, useLocation, useNavigate } from '@solidjs/router';
-import { type Accessor, Show, createMemo, onCleanup, onMount } from 'solid-js';
+import {
+  type Accessor,
+  Show,
+  createEffect,
+  createMemo,
+  onCleanup,
+  onMount,
+} from 'solid-js';
 import { AppRoutes } from './AppRoutes';
 import { isBottomNavRoute, isRootRoute, routes } from './navigation/routes';
 import {
@@ -10,7 +17,8 @@ import {
   CAMERA_HISTORY_KEY,
   useAppServices,
 } from './providers/AppServicesProvider';
-import { ProfileProvider } from './providers/ProfileProvider';
+import { AuthProvider, useAuth } from './providers/AuthProvider';
+import { ProfileProvider, useProfile } from './providers/ProfileProvider';
 import { CameraPreviewSheet } from '../features/camera/CameraPreviewSheet';
 import { BottomNav } from '../features/navigation/BottomNav';
 import {
@@ -126,7 +134,9 @@ function AppShell(props: { children?: import('solid-js').JSX.Element }) {
       <div
         class={cx(
           styles.phoneShell,
-          location.pathname === routes.login && styles.phoneShellLogin,
+          (location.pathname === routes.login ||
+            location.pathname === routes.signup) &&
+            styles.phoneShellLogin,
         )}
       >
         <Show when={services.flash()}>
@@ -169,11 +179,39 @@ function AppShell(props: { children?: import('solid-js').JSX.Element }) {
 function AppRoot(props: { children?: import('solid-js').JSX.Element }) {
   return (
     <AppServicesProvider>
-      <ProfileProvider>
-        <AppShell>{props.children}</AppShell>
-      </ProfileProvider>
+      <AuthProvider>
+        <ProfileProvider>
+          <AuthProfileBridge />
+          <AppShell>{props.children}</AppShell>
+        </ProfileProvider>
+      </AuthProvider>
     </AppServicesProvider>
   );
+}
+
+function AuthProfileBridge() {
+  const auth = useAuth();
+  const profile = useProfile();
+
+  createEffect(() => {
+    const member = auth.member();
+
+    if (!member) {
+      return;
+    }
+
+    profile.setNickname(member.name);
+
+    if (member.platformLabel) {
+      profile.setPlatform(member.platformLabel);
+    }
+
+    if (member.generationNumber) {
+      profile.setStudyKey(`${member.generationNumber}기`);
+    }
+  });
+
+  return null;
 }
 
 export function App() {

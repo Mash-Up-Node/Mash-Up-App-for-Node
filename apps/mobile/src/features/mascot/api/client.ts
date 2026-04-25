@@ -1,6 +1,6 @@
 import { apiPath, http } from '../../../shared/api/http';
+import type { ApiResponseDto } from '../../../shared/api/contracts';
 import type {
-  ApiResponseDto,
   CheckAttendanceRequestDto,
   CheckAttendanceResponseDto,
   ClaimMissionRequestDto,

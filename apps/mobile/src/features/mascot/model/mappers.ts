@@ -41,9 +41,9 @@ const platformView: Record<
   MashongPlatform,
   { label: string; theme: MascotRoomTheme }
 > = {
-  PRODUCT_DESIGN: { label: 'Product Design', theme: 'design' },
+  DESIGN: { label: 'Product Design', theme: 'design' },
   ANDROID: { label: 'Android', theme: 'android' },
-  IOS: { label: 'iOS', theme: 'ios' },
+  iOS: { label: 'iOS', theme: 'ios' },
   WEB: { label: 'Web', theme: 'web' },
   SPRING: { label: 'Spring', theme: 'spring' },
   NODE: { label: 'Node', theme: 'node' },

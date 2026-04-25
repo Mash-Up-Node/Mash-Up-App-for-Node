@@ -13,8 +13,8 @@ describe('App', () => {
 
     render(() => <App />, host);
 
-    expect(document.body.textContent).toContain('서버 스터디용 테스트');
-    expect(document.body.textContent).toContain('모바일 웹');
-    expect(document.body.textContent).toContain('로그인');
+    expect(document.body.textContent).toContain('매쉬업 출첵앱에');
+    expect(document.body.textContent).toContain('오신 걸 환영해요');
+    expect(document.body.textContent).toContain('네이버로 시작하기');
   });
 });

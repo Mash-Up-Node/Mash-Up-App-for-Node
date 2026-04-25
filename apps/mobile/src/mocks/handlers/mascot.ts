@@ -2,6 +2,8 @@ import { HttpResponse, http } from 'msw';
 import type {
   ApiErrorResponseDto,
   ApiResponseDto,
+} from '../../shared/api/contracts';
+import type {
   ClaimMissionRequestDto,
   FeedPopcornRequestDto,
 } from '../../features/mascot/api/contracts';

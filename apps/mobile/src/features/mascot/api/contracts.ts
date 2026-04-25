@@ -1,22 +1,13 @@
-export type ApiResponseDto<TData> = {
-  data: TData;
-};
-
 export type ApiErrorCode =
   | 'UNAUTHORIZED'
   | 'MEMBER_NOT_FOUND'
   | 'MASHONG_NOT_FOUND'
   | 'REWARDS_ALREADY_RECEIVRD';
 
-export type ApiErrorResponseDto = {
-  code: ApiErrorCode;
-  message: string;
-};
-
 export type MashongPlatform =
-  | 'PRODUCT_DESIGN'
+  | 'DESIGN'
   | 'ANDROID'
-  | 'IOS'
+  | 'iOS'
   | 'WEB'
   | 'SPRING'
   | 'NODE';

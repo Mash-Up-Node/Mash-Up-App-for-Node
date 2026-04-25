@@ -2,6 +2,7 @@ import type { AttendancePlatformId } from '../types';
 
 export const routes = {
   login: '/',
+  signup: '/signup',
   seminar: '/seminar',
   mypage: '/mypage',
   mypageCard: '/mypage/card',

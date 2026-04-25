@@ -1,3 +1,4 @@
+import { authHandlers } from './handlers/auth';
 import { mascotHandlers } from './handlers/mascot';
 
-export const handlers = [...mascotHandlers];
+export const handlers = [...authHandlers, ...mascotHandlers];
