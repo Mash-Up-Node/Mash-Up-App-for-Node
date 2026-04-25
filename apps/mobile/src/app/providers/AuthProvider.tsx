@@ -5,6 +5,8 @@ import {
   createSignal,
   useContext,
 } from 'solid-js';
+import { Browser } from '@capacitor/browser';
+import { Capacitor } from '@capacitor/core';
 import { authApi } from '../../features/auth/api/client';
 import type {
   AuthPlatformResponseDto,
@@ -300,11 +302,14 @@ export function AuthProvider(props: { children: JSX.Element }) {
       });
     }
 
-    window.location.assign(
-      createNaverAuthorizationUrl({
-        state,
-      }),
-    );
+    const authorizationUrl = createNaverAuthorizationUrl({ state });
+
+    if (Capacitor.isNativePlatform()) {
+      await Browser.open({ url: authorizationUrl });
+      return null;
+    }
+
+    window.location.assign(authorizationUrl);
 
     return null;
   };

@@ -2,6 +2,7 @@ import type { AttendancePlatformId } from '../types';
 
 export const routes = {
   login: '/',
+  naverCallback: '/auth/naver/callback',
   signup: '/signup',
   seminar: '/seminar',
   mypage: '/mypage',

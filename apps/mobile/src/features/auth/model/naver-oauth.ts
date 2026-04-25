@@ -1,7 +1,9 @@
+import { Capacitor } from '@capacitor/core';
 import { getApiMode, shouldEnableMsw } from '../../../shared/api/mode';
 
 const NAVER_AUTHORIZE_URL = 'https://nid.naver.com/oauth2.0/authorize';
 const NAVER_OAUTH_STATE_KEY = 'mashup.auth.naverState';
+export const NAVER_CALLBACK_PATH = '/auth/naver/callback';
 
 export type NaverCallbackSearchParams = {
   code?: string;
@@ -20,8 +22,26 @@ function getStorage() {
   }
 }
 
+function getRequiredEnvValue(key: string, value: string | undefined) {
+  if (value) {
+    return value;
+  }
+
+  throw new Error(`${key} is required for Naver OAuth.`);
+}
+
 export function getNaverRedirectUri() {
-  return import.meta.env.VITE_NAVER_REDIRECT_URI || window.location.origin;
+  if (Capacitor.isNativePlatform()) {
+    return getRequiredEnvValue(
+      'VITE_NAVER_NATIVE_REDIRECT_URI',
+      import.meta.env.VITE_NAVER_NATIVE_REDIRECT_URI,
+    );
+  }
+
+  return getRequiredEnvValue(
+    'VITE_NAVER_REDIRECT_URI',
+    import.meta.env.VITE_NAVER_REDIRECT_URI,
+  );
 }
 
 export function shouldUseMockNaverLogin() {

@@ -1,4 +1,5 @@
 import { App as CapacitorApp } from '@capacitor/app';
+import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Router, useLocation, useNavigate } from '@solidjs/router';
@@ -25,6 +26,7 @@ import {
   openNativeCamera,
   restoreCameraCapture,
 } from '../shared/native/camera';
+import { NAVER_CALLBACK_PATH } from '../features/auth/model/naver-oauth';
 import { cx } from '../shared/utils/cx';
 import type { FlashTone, RootScreen } from './types';
 import * as styles from './App.css';
@@ -70,6 +72,7 @@ function AppShell(props: { children?: import('solid-js').JSX.Element }) {
     let restoredListener: { remove: () => Promise<void> } | undefined;
     let notificationListener: { remove: () => Promise<void> } | undefined;
     let backButtonListener: { remove: () => Promise<void> } | undefined;
+    let appUrlOpenListener: { remove: () => Promise<void> } | undefined;
 
     if (Capacitor.isNativePlatform()) {
       void CapacitorApp.addListener('backButton', () => {
@@ -89,6 +92,23 @@ function AppShell(props: { children?: import('solid-js').JSX.Element }) {
         navigate(-1);
       }).then((listener) => {
         backButtonListener = listener;
+      });
+
+      void CapacitorApp.addListener('appUrlOpen', (event) => {
+        const callbackUrl = new URL(event.url);
+        const pathname = `/${callbackUrl.host}${callbackUrl.pathname}`;
+
+        if (pathname !== NAVER_CALLBACK_PATH) {
+          return;
+        }
+
+        void Browser.close().catch(() => undefined);
+
+        navigate(`${routes.naverCallback}${callbackUrl.search}`, {
+          replace: true,
+        });
+      }).then((listener) => {
+        appUrlOpenListener = listener;
       });
 
       void CapacitorApp.addListener('appRestoredResult', (event) => {
@@ -124,6 +144,7 @@ function AppShell(props: { children?: import('solid-js').JSX.Element }) {
     onCleanup(() => {
       window.removeEventListener('popstate', handlePopState);
       void backButtonListener?.remove();
+      void appUrlOpenListener?.remove();
       void restoredListener?.remove();
       void notificationListener?.remove();
     });
@@ -135,6 +156,7 @@ function AppShell(props: { children?: import('solid-js').JSX.Element }) {
         class={cx(
           styles.phoneShell,
           (location.pathname === routes.login ||
+            location.pathname === routes.naverCallback ||
             location.pathname === routes.signup) &&
             styles.phoneShellLogin,
         )}

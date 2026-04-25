@@ -61,6 +61,7 @@ export function AppRoutes() {
   return (
     <>
       <Route path={routes.login} component={LoginRoute} />
+      <Route path={routes.naverCallback} component={LoginRoute} />
       <Route
         path={routes.signup}
         component={() => (
