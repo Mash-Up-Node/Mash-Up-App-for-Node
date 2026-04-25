@@ -1,6 +1,5 @@
 import { For, Show } from 'solid-js';
 import type { ActivityCardSnapshot, ActivityEntry, MyPageSnapshot } from '../../app/types';
-import { Button } from '../../shared/ui/button/Button';
 import { IconButton } from '../../shared/ui/icon-button/IconButton';
 import { icon16, icon24 } from '../../shared/ui/icon-styles.css';
 import { IconCake, IconGear } from '../../shared/ui/icons';
@@ -18,7 +17,6 @@ type MyPageProps = {
   onOpenSettings: () => void;
   onOpenActivityCard: () => void;
   onSelectActivityCard: (index: number) => void;
-  onEditIntro: () => void;
 };
 
 export function MyPage(props: MyPageProps) {
@@ -38,16 +36,6 @@ export function MyPage(props: MyPageProps) {
       <section class={styles.introSection}>
         <div class={styles.introHeader}>
           <h2 class={styles.sectionTitle}>내 소개</h2>
-          <Button
-            type="button"
-            tone="subtle"
-            size="compact"
-            fullWidth={false}
-            class={styles.editButton}
-            onClick={props.onEditIntro}
-          >
-            편집
-          </Button>
         </div>
 
         <Show

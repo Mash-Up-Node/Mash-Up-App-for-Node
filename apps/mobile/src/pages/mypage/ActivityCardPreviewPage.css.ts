@@ -31,8 +31,6 @@ export const card = style({
 
 export const actions = style({
   display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  gap: '0.8rem',
   marginTop: '3.2rem',
   paddingBottom: 'calc(2.4rem + env(safe-area-inset-bottom))',
 });
@@ -40,10 +38,6 @@ export const actions = style({
 export const downloadButton = style({
   background: vars.color.gray800,
   color: semanticVars.color.textInverse,
-  boxShadow: 'none',
-});
-
-export const editButton = style({
   boxShadow: 'none',
 });
 

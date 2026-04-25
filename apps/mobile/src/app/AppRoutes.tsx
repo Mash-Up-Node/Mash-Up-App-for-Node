@@ -23,6 +23,7 @@ import {
   ScheduleDetailRoute,
   SeminarRoute,
 } from '../pages/seminar/SeminarRoutes';
+import { SettingsRoute } from '../pages/settings/SettingsRoutes';
 import { routes } from './navigation/routes';
 import { useAuth } from './providers/AuthProvider';
 
@@ -105,6 +106,14 @@ export function AppRoutes() {
         component={() => (
           <RequireAuth>
             <MoreRoute />
+          </RequireAuth>
+        )}
+      />
+      <Route
+        path={routes.settings}
+        component={() => (
+          <RequireAuth>
+            <SettingsRoute />
           </RequireAuth>
         )}
       />

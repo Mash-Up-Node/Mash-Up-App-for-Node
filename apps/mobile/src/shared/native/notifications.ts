@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core';
+import type { PermissionState } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 type NativeActionFeedback = {
@@ -6,14 +7,75 @@ type NativeActionFeedback = {
   message: string;
 };
 
+export type NotificationPermissionSnapshot = {
+  display: PermissionState;
+  enabled: boolean;
+  canRequest: boolean;
+};
+
 const REMINDER_CHANNEL_ID = 'mashup-reminders';
 
 let channelReady = false;
 
+function createNotificationPermissionSnapshot(
+  display: PermissionState,
+): NotificationPermissionSnapshot {
+  return {
+    display,
+    enabled: display === 'granted',
+    canRequest: display !== 'granted',
+  };
+}
+
+export async function getNotificationPermissionSnapshot(): Promise<NotificationPermissionSnapshot> {
+  try {
+    const permission = await LocalNotifications.checkPermissions();
+
+    return createNotificationPermissionSnapshot(permission.display);
+  } catch {
+    return createNotificationPermissionSnapshot('denied');
+  }
+}
+
+export async function requestNotificationPermission(): Promise<
+  NativeActionFeedback & { permission: NotificationPermissionSnapshot }
+> {
+  try {
+    const permission = await LocalNotifications.requestPermissions();
+    const snapshot = createNotificationPermissionSnapshot(permission.display);
+
+    if (!snapshot.enabled) {
+      return {
+        ok: false,
+        message:
+          '알림 권한이 꺼져 있어요. 기기 설정에서 알림을 허용해 주세요.',
+        permission: snapshot,
+      };
+    }
+
+    return {
+      ok: true,
+      message: '알림 권한이 켜졌어요.',
+      permission: snapshot,
+    };
+  } catch {
+    const snapshot = createNotificationPermissionSnapshot('denied');
+
+    return {
+      ok: false,
+      message: '알림 권한을 요청하지 못했어요. 기기 설정을 확인해 주세요.',
+      permission: snapshot,
+    };
+  }
+}
+
 async function ensureDisplayPermission() {
   const current = await LocalNotifications.checkPermissions();
 
-  if (current.display === 'prompt') {
+  if (
+    current.display === 'prompt' ||
+    current.display === 'prompt-with-rationale'
+  ) {
     return LocalNotifications.requestPermissions();
   }
 

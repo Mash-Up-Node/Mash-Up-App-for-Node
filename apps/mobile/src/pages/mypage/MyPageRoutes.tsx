@@ -207,7 +207,6 @@ export function MyPageRoutes(props: RouteSectionProps) {
 export function MyPageHomeRoute() {
   const navigate = useNavigate();
   const flow = useMyPageFlow();
-  const { showFlash } = useAppServices();
 
   return (
     <MyPage
@@ -216,18 +215,14 @@ export function MyPageHomeRoute() {
       cards={flow.activityCards()}
       activeCardIndex={flow.activityCardIndex()}
       history={flow.history()}
-      onOpenSettings={() => navigate(routes.more)}
+      onOpenSettings={() => navigate(routes.settings)}
       onOpenActivityCard={() => navigate(routes.mypageCard)}
       onSelectActivityCard={flow.setActivityCardIndex}
-      onEditIntro={() =>
-        showFlash('info', '소개 편집은 다음 단계에서 이어서 연결할게요.')
-      }
     />
   );
 }
 
 export function ActivityCardPreviewRoute() {
-  const navigate = useNavigate();
   const flow = useMyPageFlow();
   const { showFlash } = useAppServices();
   const goBack = useBackNavigation(routes.mypage);
@@ -240,7 +235,6 @@ export function ActivityCardPreviewRoute() {
       onDownload={() =>
         showFlash('info', '다운로드 기능은 다음 단계에서 이어서 연결할게요.')
       }
-      onEdit={() => navigate(routes.mypageCardEdit)}
     />
   );
 }

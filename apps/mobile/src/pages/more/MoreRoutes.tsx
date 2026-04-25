@@ -20,7 +20,7 @@ export function MoreRoute() {
             navigate(routes.carrot);
             return;
           case 'birthday':
-            navigate(routes.birthday);
+            showFlash('info', '생일 축하 페이지는 다음 단계에서 열어둘게요.');
             return;
           case 'mascot':
             navigate(routes.mascot, {
@@ -28,13 +28,10 @@ export function MoreRoute() {
             });
             return;
           case 'notifications':
-            showFlash(
-              'info',
-              '알림 설정은 네이티브 설정 화면과 이어서 붙일 수 있어요.',
-            );
+            showFlash('info', '알림함은 다음 단계에서 연결할게요.');
             return;
           case 'settings':
-            showFlash('info', '설정 화면은 다음 단계에서 확장할게요.');
+            navigate(routes.settings);
         }
       }}
     />

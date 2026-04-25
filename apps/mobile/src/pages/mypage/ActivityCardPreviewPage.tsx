@@ -11,7 +11,6 @@ type ActivityCardPreviewPageProps = {
   nickname: string;
   onBack: () => void;
   onDownload: () => void;
-  onEdit: () => void;
 };
 
 export function ActivityCardPreviewPage(props: ActivityCardPreviewPageProps) {
@@ -32,9 +31,6 @@ export function ActivityCardPreviewPage(props: ActivityCardPreviewPageProps) {
       <div class={styles.actions}>
         <Button type="button" tone="secondary" size="hero" class={styles.downloadButton} onClick={props.onDownload}>
           다운로드
-        </Button>
-        <Button type="button" tone="gradient" size="hero" class={styles.editButton} onClick={props.onEdit}>
-          편집
         </Button>
       </div>
     </section>

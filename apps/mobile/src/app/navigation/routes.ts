@@ -8,6 +8,7 @@ export const routes = {
   mypageCard: '/mypage/card',
   mypageCardEdit: '/mypage/card/edit',
   more: '/more',
+  settings: '/settings',
   carrot: '/carrot',
   birthday: '/birthday',
   mascot: '/mascot',
