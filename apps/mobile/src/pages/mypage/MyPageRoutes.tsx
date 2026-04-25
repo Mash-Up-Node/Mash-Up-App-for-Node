@@ -6,13 +6,20 @@ import {
   createContext,
   createMemo,
   createSignal,
+  onMount,
   useContext,
 } from 'solid-js';
 import { routes } from '../../app/navigation/routes';
 import { useBackNavigation } from '../../app/navigation/useBackNavigation';
 import { useAppServices } from '../../app/providers/AppServicesProvider';
 import { useProfile } from '../../app/providers/ProfileProvider';
-import type { ActivityCardDraft, ActivityCardSnapshot } from '../../app/types';
+import type {
+  ActivityCardDraft,
+  ActivityCardSnapshot,
+  ActivityEntry,
+  MyPageSnapshot,
+} from '../../app/types';
+import { fetchMyPage } from '../../features/mypage/model/service';
 import { activityHistory, myPageSnapshot } from '../../shared/mocks/demo-data';
 import { ActivityCardEditPage } from './ActivityCardEditPage';
 import { ActivityCardPreviewPage } from './ActivityCardPreviewPage';
@@ -29,6 +36,8 @@ const CARD_EDIT_OPTIONS: Record<
 };
 
 type MyPageFlowState = {
+  snapshot: Accessor<MyPageSnapshot>;
+  history: Accessor<ActivityEntry[]>;
   activityCardIndex: Accessor<number>;
   activityCardDraft: Accessor<ActivityCardDraft>;
   activityCards: Accessor<ActivityCardSnapshot[]>;
@@ -51,6 +60,10 @@ function useMyPageFlow() {
 }
 
 export function MyPageRoutes(props: RouteSectionProps) {
+  const profile = useProfile();
+  const { showFlash } = useAppServices();
+  const [snapshot, setSnapshot] = createSignal<MyPageSnapshot>(myPageSnapshot);
+  const [history, setHistory] = createSignal<ActivityEntry[]>(activityHistory);
   const [activityCardIndex, setActivityCardIndex] = createSignal(0);
   const [activityCardDraft, setActivityCardDraft] =
     createSignal<ActivityCardDraft>(myPageSnapshot.editableCard);
@@ -58,7 +71,7 @@ export function MyPageRoutes(props: RouteSectionProps) {
   const activityCards = createMemo<ActivityCardSnapshot[]>(() => {
     const draft = activityCardDraft();
 
-    return myPageSnapshot.activityCards.map((card, index) => {
+    return snapshot().activityCards.map((card, index) => {
       const chips = card.chips.map((chip) => {
         if (chip === 'Platform' || chip === 'Product Design') {
           return draft.platformLabel;
@@ -115,9 +128,30 @@ export function MyPageRoutes(props: RouteSectionProps) {
     }));
   };
 
+  onMount(() => {
+    void fetchMyPage()
+      .then((result) => {
+        setSnapshot(result.snapshot);
+        setHistory(result.history);
+        setActivityCardDraft(result.snapshot.editableCard);
+        profile.setNickname(result.snapshot.nickname);
+
+        const platformLabel = result.snapshot.editableCard.platformLabel;
+        const studyKey = result.snapshot.editableCard.generationLabel;
+
+        profile.setPlatform(platformLabel);
+        profile.setStudyKey(studyKey);
+      })
+      .catch(() => {
+        showFlash('error', '마이페이지 정보를 불러오지 못했어요.');
+      });
+  });
+
   return (
     <MyPageFlowContext.Provider
       value={{
+        snapshot,
+        history,
         activityCardIndex,
         activityCardDraft,
         activityCards,
@@ -134,17 +168,16 @@ export function MyPageRoutes(props: RouteSectionProps) {
 
 export function MyPageHomeRoute() {
   const navigate = useNavigate();
-  const profile = useProfile();
   const flow = useMyPageFlow();
   const { showFlash } = useAppServices();
 
   return (
     <MyPage
-      snapshot={myPageSnapshot}
-      nickname={profile.displayName()}
+      snapshot={flow.snapshot()}
+      nickname={flow.snapshot().nickname}
       cards={flow.activityCards()}
       activeCardIndex={flow.activityCardIndex()}
-      history={activityHistory}
+      history={flow.history()}
       onOpenSettings={() => navigate(routes.more)}
       onOpenActivityCard={() => navigate(routes.mypageCard)}
       onSelectActivityCard={flow.setActivityCardIndex}

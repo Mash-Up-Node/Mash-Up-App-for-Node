@@ -23,6 +23,7 @@ type CarrotPageProps = {
   tab: CarrotTab;
   onBack: () => void;
   onTabChange: (tab: CarrotTab) => void;
+  onShake?: () => Promise<void>;
 };
 
 type RankedRow =
@@ -153,6 +154,7 @@ export function CarrotPage(props: CarrotPageProps) {
     scrollToTop();
     setShowerActive(true);
     setQuoteIndex((current) => current + 1);
+    void props.onShake?.();
     showerTimer = window.setTimeout(() => setShowerActive(false), 1400);
   };
 
