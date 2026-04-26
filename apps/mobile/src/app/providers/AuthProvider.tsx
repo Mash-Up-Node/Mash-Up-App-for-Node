@@ -83,6 +83,10 @@ const AUTH_SESSION_KEY = 'mashup.auth.session';
 const PENDING_SIGNUP_KEY = 'mashup.auth.pendingSignup';
 const MOCK_NAVER_CODE = 'mock-naver-authorization-code';
 const DEFAULT_SIGNUP_NAME = '김매숑';
+// TEMP: Local backend integration can start before OAuth/signup endpoints are ready.
+// Remove this flag path once /auth/naver/login and /auth/signup/complete are wired.
+const SHOULD_BYPASS_AUTH_API =
+  import.meta.env.VITE_TEMP_AUTH_BYPASS === 'true';
 
 const platformLabelByValue: Record<AuthPlatformResponseDto, string> = {
   DESIGN: 'Product Design',
@@ -202,6 +206,24 @@ function mapSessionFromNaverLogin(
   };
 }
 
+function createTemporarySignupResponse(): CompleteSignupResponseDto {
+  return {
+    memberId: 1,
+    signupCompleted: true,
+    generation: {
+      id: 15,
+      number: 15,
+    },
+    activity: {
+      platform: 'NODE',
+      role: 'MEMBER',
+      status: 'ACTIVE',
+    },
+    accessToken: 'local-dev-access-token',
+    refreshToken: 'local-dev-refresh-token',
+  };
+}
+
 export function AuthProvider(props: { children: JSX.Element }) {
   const [session, setSession] = createSignal<AuthSession | null>(
     loadStoredSession(),
@@ -291,6 +313,20 @@ export function AuthProvider(props: { children: JSX.Element }) {
   const signInWithNaver = async () => {
     setStatus('signing-in');
 
+    if (SHOULD_BYPASS_AUTH_API) {
+      // TEMP: Treat Naver login as successful but signup-incomplete for local
+      // server testing until the real OAuth endpoint is available.
+      const nextPendingSignup = persistPendingSignup({
+        memberId: 1,
+        name: DEFAULT_SIGNUP_NAME,
+      });
+
+      return {
+        status: 'signup-required',
+        pendingSignup: nextPendingSignup,
+      } satisfies NaverLoginResult;
+    }
+
     const state = createNaverOauthState();
 
     savePendingNaverState(state);
@@ -328,6 +364,17 @@ export function AuthProvider(props: { children: JSX.Element }) {
     }
 
     setStatus('signing-in');
+
+    if (SHOULD_BYPASS_AUTH_API) {
+      // TEMP: Accept any non-empty invite code in local server mode so the app
+      // can test authenticated screens before signup APIs are implemented.
+      return persistSession(
+        mapSessionFromSignup(
+          createTemporarySignupResponse(),
+          currentPendingSignup.name,
+        ),
+      );
+    }
 
     try {
       const verifiedInvite = await verifyInviteCode(inviteCode);
