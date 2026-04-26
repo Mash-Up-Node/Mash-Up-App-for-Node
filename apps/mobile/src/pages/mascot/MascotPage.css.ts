@@ -1,6 +1,12 @@
 import { style } from '@vanilla-extract/css';
-import { body1, body4, subtitle1, subtitle2, title1 } from '../../shared/styles/typography.css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
+import {
+  body1,
+  body4,
+  subtitle1,
+  subtitle2,
+  title1,
+} from '../../shared/styles/typography.css';
 import { vars } from '../../shared/styles/tokens.css';
 
 export const root = style({
@@ -101,6 +107,13 @@ export const shortcutIconMuted = style({
   color: '#C7B8F7',
 });
 
+export const shortcutAssetIcon = style({
+  width: '5.4rem',
+  height: '5.4rem',
+  objectFit: 'contain',
+  filter: 'drop-shadow(0 0.8rem 1.4rem rgba(106, 54, 255, 0.08))',
+});
+
 export const shortcutLabel = style([
   subtitle1,
   {
@@ -119,8 +132,10 @@ export const stage = style({
 export const sceneArt = style({
   display: 'block',
   width: '100%',
-  maxWidth: '34rem',
+  maxWidth: '35rem',
   margin: '0 auto',
+  objectFit: 'contain',
+  filter: 'drop-shadow(0 1.8rem 2.8rem rgba(45, 48, 74, 0.06))',
 });
 
 export const speechBubble = style([
@@ -351,8 +366,10 @@ export const rewardIconPopcorn = style({
 });
 
 export const rewardGlyph = style({
-  width: '3.8rem',
-  height: '3.8rem',
+  width: '4.8rem',
+  height: '4.8rem',
+  objectFit: 'contain',
+  filter: 'drop-shadow(0 0.6rem 1.2rem rgba(106, 54, 255, 0.08))',
 });
 
 export const rewardLabel = style([

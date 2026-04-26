@@ -1,7 +1,16 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { body1, body4, body5, subtitle1, subtitle2, title1 } from '../../shared/styles/typography.css';
 import { semanticVars } from '../../shared/styles/semantic-tokens.css';
+import {
+  body1,
+  body4,
+  body5,
+  subtitle1,
+  subtitle2,
+  title1,
+} from '../../shared/styles/typography.css';
 import { vars } from '../../shared/styles/tokens.css';
+
+const missionHeaderHeight = 'calc(6.2rem + env(safe-area-inset-top))';
 
 export const root = style({
   minHeight: '100vh',
@@ -10,8 +19,8 @@ export const root = style({
 
 export const hero = style({
   position: 'relative',
-  paddingBottom: '14rem',
-  background: 'linear-gradient(180deg, #6434F5 0%, #7A45FF 100%)',
+  paddingBottom: '12rem',
+  background: vars.color.brand500,
   color: semanticVars.color.textInverse,
   overflow: 'hidden',
 });
@@ -19,12 +28,13 @@ export const hero = style({
 export const heroHeader = style({
   position: 'sticky',
   top: 0,
-  zIndex: 4,
+  zIndex: 12,
   display: 'grid',
   gridTemplateColumns: '4.4rem 1fr 4.4rem',
   alignItems: 'center',
+  minHeight: missionHeaderHeight,
   padding: `calc(1.8rem + env(safe-area-inset-top)) 2rem 0`,
-  background: 'linear-gradient(180deg, rgba(100, 52, 245, 0.98) 0%, rgba(122, 69, 255, 0.96) 100%)',
+  background: vars.color.brand500,
 });
 
 export const headerBackButton = style({
@@ -66,9 +76,9 @@ export const carrotIcon = style({
 export const heroBody = style({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr) auto',
-  gap: '2.4rem',
+  gap: '1.6rem',
   alignItems: 'end',
-  padding: '5.4rem 2rem 0',
+  padding: '3.4rem 2rem 0',
 });
 
 export const heroCopy = style({
@@ -79,9 +89,9 @@ export const heroTitle = style([
   title1,
   {
     margin: 0,
-    fontSize: '5.2rem',
-    lineHeight: 1.1,
-    letterSpacing: '-0.05em',
+    fontSize: '2.8rem',
+    lineHeight: 1.18,
+    letterSpacing: '-0.04em',
     color: semanticVars.color.textInverse,
     wordBreak: 'keep-all',
   },
@@ -90,7 +100,8 @@ export const heroTitle = style([
 export const heroText = style([
   body1,
   {
-    margin: '2rem 0 0',
+    margin: '1.2rem 0 0',
+    fontSize: '1.5rem',
     color: 'rgba(255, 255, 255, 0.9)',
   },
 ]);
@@ -102,19 +113,33 @@ export const heroIllustration = style({
 });
 
 export const heroPopcornIcon = style({
-  width: '10.6rem',
-  height: '10.6rem',
-  color: '#D0C0FF',
+  width: '8.8rem',
+  height: '8.8rem',
+  objectFit: 'contain',
   filter: 'drop-shadow(0 1.2rem 2.4rem rgba(58, 33, 148, 0.16))',
 });
 
 export const sheet = style({
-  position: 'relative',
+  position: 'sticky',
+  top: missionHeaderHeight,
   zIndex: 2,
-  marginTop: '-7.2rem',
-  padding: '3.8rem 2rem calc(4rem + env(safe-area-inset-bottom))',
+  marginTop: '-6.2rem',
+  padding: '3.2rem 2rem calc(4rem + env(safe-area-inset-bottom))',
   borderRadius: '4rem 4rem 0 0',
   background: semanticVars.color.pageBackground,
+  overflow: 'visible',
+});
+
+export const sheetPinned = style({
+  maxHeight: `calc(100dvh - ${missionHeaderHeight})`,
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
+  selectors: {
+    '&::-webkit-scrollbar': {
+      display: 'none',
+    },
+  },
+  scrollbarWidth: 'none',
 });
 
 export const surpriseCard = style({
@@ -177,7 +202,7 @@ export const groupTitle = style([
   subtitle1,
   {
     margin: 0,
-    fontSize: '2rem',
+    fontSize: '1.8rem',
     color: semanticVars.color.textPrimary,
   },
 ]);
@@ -197,11 +222,11 @@ export const cardList = style({
 
 export const card = style({
   display: 'grid',
-  gridTemplateColumns: '7.6rem minmax(0, 1fr)',
+  gridTemplateColumns: '6.8rem minmax(0, 1fr)',
   alignItems: 'center',
-  gap: '2rem',
+  gap: '1.6rem',
   width: '100%',
-  padding: '2.4rem 2rem 2rem',
+  padding: '2rem 1.8rem 1.8rem',
   border: `0.1rem solid ${semanticVars.border.whiteSoft}`,
   borderRadius: '2.6rem',
   background: semanticVars.color.cardSurface,
@@ -227,8 +252,8 @@ export const cardCompleted = style({
 export const cardIcon = style({
   display: 'grid',
   placeItems: 'center',
-  width: '7.6rem',
-  height: '7.6rem',
+  width: '6.8rem',
+  height: '6.8rem',
   borderRadius: '2rem',
   color: semanticVars.color.accentPrimary,
 });
@@ -239,6 +264,13 @@ export const cardIconClaimable = style({
 
 export const cardIconCompleted = style({
   color: '#C2B4F7',
+});
+
+export const cardAssetIcon = style({
+  width: '4.8rem',
+  height: '4.8rem',
+  objectFit: 'contain',
+  filter: 'drop-shadow(0 0.8rem 1.4rem rgba(106, 54, 255, 0.08))',
 });
 
 export const cardIconTone = styleVariants({
@@ -275,7 +307,7 @@ export const cardCopy = style({
 export const cardTitle = style([
   subtitle2,
   {
-    fontSize: '2rem',
+    fontSize: '1.6rem',
     color: semanticVars.color.textPrimary,
     wordBreak: 'keep-all',
   },
@@ -284,7 +316,7 @@ export const cardTitle = style([
 export const rewardLabel = style([
   body4,
   {
-    fontSize: '1.6rem',
+    fontSize: '1.4rem',
     color: semanticVars.color.textSecondary,
   },
 ]);
@@ -316,15 +348,18 @@ export const fill = style({
 export const popupScrim = style({
   position: 'fixed',
   inset: 0,
-  zIndex: 20,
-  background: semanticVars.color.overlay,
+  zIndex: 40,
+  background: 'rgba(18, 20, 28, 0.8)',
+  backdropFilter: 'blur(0.3rem)',
+  WebkitBackdropFilter: 'blur(0.3rem)',
+  touchAction: 'none',
 });
 
 export const popup = style({
   position: 'fixed',
   left: '50%',
   top: '50%',
-  zIndex: 21,
+  zIndex: 41,
   display: 'grid',
   justifyItems: 'center',
   width: 'min(calc(100% - 4rem), 32.8rem)',
@@ -332,11 +367,19 @@ export const popup = style({
   borderRadius: '3rem',
   background: 'transparent',
   transform: 'translate(-50%, -50%)',
+  pointerEvents: 'auto',
 });
 
 export const popupArt = style({
   width: '19rem',
   marginBottom: '1rem',
+  objectFit: 'contain',
+  filter: 'drop-shadow(0 1.8rem 3rem rgba(0, 0, 0, 0.28))',
+});
+
+export const popupButton = style({
+  width: '12.8rem',
+  borderRadius: '1.2rem',
 });
 
 export const popupTitle = style([
@@ -347,6 +390,7 @@ export const popupTitle = style([
     color: semanticVars.color.textInverse,
     whiteSpace: 'pre-line',
     wordBreak: 'keep-all',
+    textShadow: '0 0.2rem 1.2rem rgba(0, 0, 0, 0.55)',
   },
 ]);
 
@@ -357,5 +401,6 @@ export const popupDescription = style([
     textAlign: 'center',
     color: 'rgba(255, 255, 255, 0.9)',
     whiteSpace: 'pre-line',
+    textShadow: '0 0.2rem 1rem rgba(0, 0, 0, 0.5)',
   },
 ]);

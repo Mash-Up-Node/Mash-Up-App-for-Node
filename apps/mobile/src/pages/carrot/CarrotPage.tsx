@@ -156,11 +156,11 @@ export function CarrotPage(props: CarrotPageProps) {
     return '당근 더 흔들기';
   });
 
-  const scrollToTop = () => {
-    rootRef?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    const scroller = document.scrollingElement ?? document.documentElement;
-    scroller.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  // const scrollToTop = () => {
+  //   rootRef?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  //   const scroller = document.scrollingElement ?? document.documentElement;
+  //   scroller.scrollTo({ top: 0, behavior: 'smooth' });
+  // };
 
   const triggerCarrotShower = () => {
     if (showerTimer) {
